@@ -9,6 +9,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="format-detection" content="telephone=no">
     <title>Abhyudayans Sports Fest App</title>
+    <link rel="preload" as="image" href="https://i.ibb.co/ycqDZxwN/IMG-5850.png" crossorigin="anonymous" fetchpriority="high">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3313,506 +3314,398 @@
 
 
         /* ============================================================
-           TEAMS PAGE SCOPED STYLES
-        ============================================================ */
-        #teams {
-            --team-r: 0;
-            --team-g: 0;
-            --team-b: 0;
-            background: linear-gradient(to bottom,
-                    #000000 0%,
-                    #000000 40%,
-                    rgb(var(--team-r, 0), var(--team-g, 0), var(--team-b, 0)) 200%) !important;
-            transition: background 0.3s ease;
-            font-family: 'Oswald', 'Impact', 'Arial Narrow', sans-serif;
-
-            width: 100%;
-            height: 100%;
-            position: relative;
-            overflow: hidden;
-        }
-
-        #teams .teams-scroll-inner {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow-y: scroll;
-            overflow-x: hidden;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            z-index: 1;
-        }
-
-        #teams .teams-scroll-inner::-webkit-scrollbar {
-            display: none !important;
-        }
-
-        #teams .viewport-lock {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        #teams .bg-container {
-            position: absolute;
-            top: -20%;
-            left: -20%;
-            width: 140%;
-            height: 140%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            transform: rotate(-8deg);
-            z-index: 1;
-            will-change: opacity;
-        }
-
-        #teams .bg-row {
-            font-size: 25vh;
-            font-weight: bold;
-            color: #2cb34a;
-            white-space: nowrap;
-            letter-spacing: -0.0em;
-            line-height: 0.78;
-            text-transform: uppercase;
-            width: 200%;
-            will-change: transform;
-        }
-
-        #teams .bg-row:nth-child(odd) {
-            animation: teamsSyncSlideLeft 2s infinite ease-in-out;
-        }
-
-        #teams .bg-row:nth-child(even) {
-            animation: teamsSyncSlideRight 2s infinite ease-in-out;
-        }
-
-        @keyframes teamsSyncSlideLeft {
-
-            0%,
-            35% {
-                transform: translateX(-5%);
-            }
-
-            50%,
-            85% {
-                transform: translateX(-12%);
-            }
-
-            100% {
-                transform: translateX(-5%);
-            }
-        }
-
-        @keyframes teamsSyncSlideRight {
-
-            0%,
-            35% {
-                transform: translateX(-15%);
-            }
-
-            50%,
-            85% {
-                transform: translateX(-8%);
-            }
-
-            100% {
-                transform: translateX(-15%);
-            }
-        }
-
-        #teams .title-container {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            transform-origin: center center;
-            z-index: 10;
-            text-align: center;
-            will-change: transform;
-        }
-
-        #teams .main-title {
-            color: #ffffff;
-            font-size: 14vw;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            line-height: 1;
-            display: inline-block;
-            filter: drop-shadow(0px 0px 30px rgba(0, 0, 0, 0.95)) drop-shadow(0px 0px 10px rgba(0, 0, 0, 0.8));
-            animation: teamsSyncItalian 2s infinite ease-in-out;
-            will-change: transform;
-        }
-
-        @keyframes teamsSyncItalian {
-
-            0%,
-            35% {
-                transform: skewX(0deg);
-            }
-
-            50%,
-            85% {
-                transform: skewX(-15deg);
-            }
-
-            100% {
-                transform: skewX(0deg);
-            }
-        }
-
-        #teams .scroll-indicator {
-            position: absolute;
-            bottom: 6dvh;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 15;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            opacity: 1;
-            will-change: opacity;
-            animation: teamsBounceArrow 2s infinite ease-in-out;
-        }
-
-        #teams .arrow-chevron {
-            width: 24px;
-            height: 24px;
-            border-right: 4px solid #ffffff;
-            border-bottom: 4px solid #ffffff;
-            transform: rotate(45deg);
-        }
-
-        @keyframes teamsBounceArrow {
-
-            0%,
-            100% {
-                transform: translate(-50%, 0);
-            }
-
-            50% {
-                transform: translate(-50%, 12px);
-            }
-        }
-
-        #teams .logo-slider {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            display: flex;
-            flex-direction: row;
-            overflow-x: auto;
-            overflow-y: hidden;
-            scroll-snap-type: x mandatory;
-            scroll-snap-stop: always;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-            z-index: 8;
-            touch-action: pan-x pan-y;
-        }
-
-        #teams .logo-slider::-webkit-scrollbar {
-            display: none;
-        }
-
-        #teams .logo-slider.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        #teams .logo-viewport {
-            scroll-snap-align: center;
-            scroll-snap-stop: always;
-            flex: 0 0 100%;
-            height: 100%;
-            overflow-x: hidden;
-            overflow-y: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 100px;
-            padding-bottom: 80px;
-            perspective: 1000px;
-            position: relative;
-            touch-action: pan-y;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        #teams .logo-viewport::-webkit-scrollbar {
-            display: none;
-        }
-
-        #teams .logo-3d-wrap {
-    width: 190px;
-    height: 190px;
-    max-width: 65vw;
-    max-height: 65vw;
-    margin-top: 20px;
-    margin-left: -50px;
-    transform-style: preserve-3d;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    pointer-events: auto;
-    flex-shrink: 0;
-    cursor: pointer;
-}
-
-#teams .logo-img-3d {
+   TEAMS PAGE — HUB (liquid reveal) + ROSTER
+============================================================ */
+#teams {
+    --th-grass: #3fae29;      /* colour of the big background letters */
+    --th-nudge: -0.04em;      /* moves the big letters up (-) or down (+) inside their row */
+    background: #000000;
+    font-family: 'Oswald', 'Impact', 'Arial Narrow', sans-serif;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    pointer-events: none;
-    user-select: none;
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
     position: relative;
-    z-index: 3;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* ---------- HUB ---------- */
+#teams .th-hub {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 0 20px 0;
+    box-sizing: border-box;
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s;
+}
+
+#teams .th-hub.is-away {
+    opacity: 0;
+    transform: scale(1.04);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+}
+
+#teams .th-hub.is-away .th-track {
+    animation-play-state: paused;
+}
+
+/* ---------- 3 ROWS OF BIG GREEN TEXT ---------- */
+#teams .th-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    container-type: size;
+    pointer-events: none;
+}
+
+#teams .th-row {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#teams .th-swap {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    will-change: transform;
+}
+
+#teams .th-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: thSlideRight 7s ease-in-out infinite alternate;
+}
+
+/* row 2 = opposite direction */
+#teams .th-row:nth-child(2) .th-track {
+    animation-name: thSlideLeft;
+}
+
+/* row 3 = same direction as row 1 but a different phase */
+#teams .th-row:nth-child(3) .th-track {
+    animation-delay: -3.5s;
+}
+
+#teams .th-track span {
+    display: block;
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: 34vh;                         /* fallback */
+    font-size: calc(100cqh / 2.7);           /* 3 rows fill the screen height. Smaller number = bigger letters */
+    line-height: 1;
+    letter-spacing: 0.01em;                  /* letter gap: raise for airier, lower for tighter */
+    padding-right: 0.3em;                    /* gap between repeated words */
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--th-grass);
+    transform: translateY(var(--th-nudge));
+}
+
+@keyframes thSlideRight {
+    from { transform: translate3d(calc(var(--th-travel, 300px) * -1), 0, 0); }
+    to   { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes thSlideLeft {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(calc(var(--th-travel, 300px) * -1), 0, 0); }
+}
+
+/* ---------- CENTRE STACK ---------- */
+#teams .th-stack {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+#teams .th-glass {
+    width: min(78vw, 330px);
+    padding: 10px;
+    box-sizing: border-box;
+    border-radius: 36px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+#teams .th-inner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #0b0b0d;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
+#teams .th-inner canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: pointer;
+    touch-action: none;               /* so dragging inside the box never scrolls the page */
+    -webkit-touch-callout: none;
+}
+
+#teams .th-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#teams .th-btn {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+#teams .th-btn:active { transform: scale(0.9); }
+
+#teams .th-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
     transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-#teams .jersey-img-3d {
-    width: 65%;
-    height: 65%;
-    object-fit: contain;
-    pointer-events: none;
-    user-select: none;
+#teams .th-btn.th-flip { width: 64px; height: 64px; }
+#teams .th-btn.th-flip svg { width: 28px; height: 28px; }
+
+#teams .th-btn.th-flip.is-on {          /* lit up while the jersey is on top */
+    background: rgba(255, 255, 255, 0.28);
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+#teams .th-enter {
+    min-width: 170px;
+    padding: 13px 34px;
+    border: none;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #000000;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.12s ease;
+}
+
+#teams .th-enter:active { transform: scale(0.95); }
+
+/* short phones */
+@media (max-height: 700px) {
+    #teams .th-glass { width: min(70vw, 270px); }
+    #teams .th-stack { gap: 14px; }
+}
+@media (max-height: 580px) {
+    #teams .th-glass { width: min(60vw, 220px); }
+}
+
+/* ---------- ROSTER (one team's player list) ---------- */
+#teams .th-roster {
     position: absolute;
-    top: 17.5%;
-    left: 65%;
-    /* margin-left: 45px; */
-    z-index: 2;
-    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.6));
-    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    inset: 0;
+    z-index: 5;
+    background: linear-gradient(to bottom, #000000 0%, #000000 40%, rgb(var(--roster-rgb, 0, 0, 0)) 200%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(18px);
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s linear 0.4s;
 }
 
-/* SPLIT STATE — tap to separate */
-/* SPLIT STATE — tap to separate */
-/* SPLIT STATE — tap to separate */
-#teams .logo-3d-wrap.split .logo-img-3d {
-    transform: translateX(-15%) scale(0.95);
+#teams .th-roster.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s;
 }
 
-#teams .logo-3d-wrap.split .jersey-img-3d {
-    transform: translateX(15%) scale(0.95);
+#teams .th-back {
+    position: absolute;
+    top: 21px;
+    left: 20px;
+    z-index: 10;
+    height: 44px;
+    padding: 0 18px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
 }
 
-        /* @keyframes teamsFloatAndRotate3D {
-            0% {
-                transform: rotateY(-18deg) rotateX(8deg) translateY(0px);
-            }
+#teams .th-back svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
 
-            50% {
-                transform: rotateY(18deg) rotateX(-8deg) translateY(-12px);
-            }
+#teams .logo-viewport {
+    display: none;
+    position: absolute;
+    inset: 0;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 90px 0 80px 0;
+    box-sizing: border-box;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+}
 
-            100% {
-                transform: rotateY(-18deg) rotateX(8deg) translateY(0px);
-            }
-        } */
+#teams .logo-viewport::-webkit-scrollbar { display: none; }
+#teams .logo-viewport.active { display: flex; }
 
-        /* #teams .logo-bg-ring {
-            position: absolute;
-            width: 280px;
-            height: 280px;
-            max-width: 68vw;
-            max-height: 68vw;
-            border: 1px dashed currentColor;
-            border-radius: 50%;
-            opacity: 2;
-            transform-style: preserve-3d;
-            animation: teamsRotateRing3D 15s infinite linear;
-            pointer-events: none;
-        } */
+#teams .roster-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
 
-        /* @keyframes teamsRotateRing3D {
-            0% {
-                transform: rotateY(0deg) rotateX(75deg);
-            }
+#teams .roster-logo {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+}
 
-            100% {
-                transform: rotateY(360deg) rotateX(75deg);
-            }
-        } */
+#teams .roster-name {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
 
-        #teams .team-content-box {
-            width: 320px;
-            max-width: 88vw;
-            margin-top: 28px;
-            pointer-events: auto;
-            flex-shrink: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            opacity: 1;
-        }
+/* ---- player list styles (unchanged from your old code) ---- */
+#teams .team-content-box {
+    width: 320px;
+    max-width: 88vw;
+    margin-top: 28px;
+    pointer-events: auto;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 1;
+}
 
-        #teams .sport-box {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.10);
-            border-radius: 10px;
-            padding: 10px 12px 12px 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
+#teams .sport-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 10px;
+    padding: 10px 12px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
 
-        #teams .sport-box-title {
-            font-family: 'Oswald', 'Impact', 'Arial Narrow', sans-serif;
-            font-size: 22px;
-            font-weight: 100;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.9);
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.227);
-            text-align: center;
-            margin-bottom: 7px;
-        }
+#teams .sport-box-title {
+    font-family: 'Oswald', 'Impact', 'Arial Narrow', sans-serif;
+    font-size: 22px;
+    font-weight: 100;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.227);
+    text-align: center;
+    margin-bottom: 7px;
+}
 
-        #teams .sport-box-divider {
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
-            margin-bottom: 8px;
-        }
+#teams .sport-box-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    margin-bottom: 8px;
+}
 
-        #teams .sport-player {
-            font-family: system-ui, sans-serif;
-            font-size: 18px;
-            color: rgba(255, 255, 255, 0.65);
-            text-align: center;
-            letter-spacing: 0.3px;
-            line-height: 1.3;
-            font-weight: 400;
-        }
+#teams .sport-player {
+    font-family: system-ui, sans-serif;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.65);
+    text-align: center;
+    letter-spacing: 0.3px;
+    line-height: 1.3;
+    font-weight: 400;
+}
 
-        #teams .sport-player .first-name {
-            font-weight: 300;
-        }
+#teams .sport-player .first-name { font-weight: 300; }
+#teams .sport-player .last-name { font-weight: 700; color: rgba(255, 255, 255, 0.9); }
+#teams .sport-player.alter .first-name { font-weight: 700; color: rgba(255, 255, 255, 0.9); }
+#teams .sport-player.alter .last-name { font-weight: 300; color: rgba(255, 255, 255, 0.65); }
 
-        #teams .sport-player .last-name {
-            font-weight: 700;
-            color: rgba(255, 255, 255, 0.9);
-        }
+/* ---------- LOW-END MODE: plain black bg (no green text), no blur ---------- */
+body.perf-mode #teams .th-bg { display: none !important; }
 
-        #teams .sport-player.alter .first-name {
-            font-weight: 700;
-            color: rgba(255, 255, 255, 0.9);
-        }
+body.perf-mode #teams .th-glass,
+body.perf-mode #teams .th-btn,
+body.perf-mode #teams .th-back {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+}
 
-        #teams .sport-player.alter .last-name {
-            font-weight: 300;
-            color: rgba(255, 255, 255, 0.65);
-        }
-
-        #teams .theme-emerald { color: #8B1A1A; }
-#teams .theme-violet  { color: #0A1F5C; }
-#teams .theme-ruby    { color: #B8860B; }
-#teams .theme-amber   { color: #1A4A1A; }
-#teams .theme-white   { color: #ffffff; }
-
-        #teams .nav-arrow {
-            position: absolute;
-            top: 240px;
-            transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            font-size: 32px;
-            line-height: 46px;
-            text-align: center;
-            cursor: pointer;
-            z-index: 12;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), background 0.3s ease, border-color 0.3s ease;
-            user-select: none;
-        }
-
-        #teams .nav-arrow:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.3);
-        }
-
-        #teams .left-arrow {
-            left: 20px;
-        }
-
-        #teams .right-arrow {
-            right: 20px;
-        }
-
-        #teams .logo-slider.active~.nav-arrow {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        #teams .scroll-spacer {
-            height: 600px;
-            position: relative;
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        @media (max-width: 768px) {
-            #teams .bg-container {
-                transform: rotate(-10deg);
-                top: -20%;
-                left: -30%;
-                width: 160%;
-            }
-
-            #teams .bg-row {
-                font-size: 45vw;
-                line-height: 0.88;
-            }
-
-            #teams .main-title {
-                font-size: 24vw;
-            }
-
-            #teams .logo-slider {
-                top: 40px;
-            }
-
-            #teams .nav-arrow {
-                width: 40px;
-                height: 40px;
-                font-size: 24px;
-                line-height: 36px;
-                top: 230px;
-            }
-
-            #teams .left-arrow {
-                left: 10px;
-            }
-
-            #teams .right-arrow {
-                right: 10px;
-            }
-        }
+body.perf-mode #teams .th-btn.th-flip.is-on { background: rgba(255, 255, 255, 0.25) !important; }
+body.perf-mode #teams .th-hub,
+body.perf-mode #teams .th-roster { transition: none !important; }
 
         img.emoji {
             height: 1em;
@@ -5415,10 +5308,161 @@
             color: #111111;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23111'/%3E%3C/svg%3E");
         }
+
+        /* ============================================================
+   PAGE REFRESH BUTTON (Results + Standings)
+============================================================ */
+.page-refresh-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+    z-index: 500;                    /* above every asset on the page */
+    display: flex;
+    justify-content: center;
+    pointer-events: none;            /* only the button itself catches touches */
+}
+
+.page-refresh-btn {
+    pointer-events: auto;
+    background: rgba(20, 20, 28, 0.72);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50px;
+    padding: 10px 26px;
+    color: rgba(255, 255, 255, 0.75);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    touch-action: manipulation;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.page-refresh-btn:hover {
+    background: rgba(30, 30, 42, 0.88);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.page-refresh-btn .pr-icon {
+    display: inline-block;
+    font-size: 14px;
+}
+
+.page-refresh-btn.is-spinning .pr-icon {
+    animation: prSpin 0.8s linear infinite;
+}
+
+@keyframes prSpin { to { transform: rotate(360deg); } }
+
+body.perf-mode .page-refresh-btn {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(20, 20, 28, 0.9);
+}
+/* ---------- Teams: touch-to-reveal prompt ---------- */
+#teams .th-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 7%;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+}
+
+#teams .th-hint.is-gone { opacity: 0; }
+
+#teams .th-hint-text {
+    font-family: 'Oswald', 'Impact', 'Arial Narrow', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+    animation: thHintPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes thHintPulse {
+    0%, 100% { opacity: 0.35; }
+    50%      { opacity: 0.9; }
+}
+/* ============================================================
+   LOADING SCREEN
+============================================================ */
+#appLoader {
+    --ld-red: #d4141c;                 /* loading screen colour */
+    --ld-logo-w: min(56vw, 260px);     /* logo size */
+    --ld-ratio: 1;                     /* set automatically from the logo */
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform, opacity;
+}
+
+#appLoader .ld-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--ld-red);
+}
+
+/* high-end only: lets the red layer get a logo-shaped hole for the zoom reveal */
+#appLoader.ld-maskable .ld-bg {
+    -webkit-mask-image: url('https://i.ibb.co/ycqDZxwN/IMG-5850.png'), linear-gradient(#000, #000);
+    mask-image: url('https://i.ibb.co/ycqDZxwN/IMG-5850.png'), linear-gradient(#000, #000);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: 0px 0px, 100% 100%;
+    mask-size: 0px 0px, 100% 100%;
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+#appLoader .ld-logo {
+    position: relative;
+    width: var(--ld-logo-w);
+    height: calc(var(--ld-logo-w) * var(--ld-ratio));
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+#appLoader.ld-ready .ld-logo { opacity: 1; }
+
+#appLoader .ld-logo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+#appLoader .ld-sil  { filter: brightness(0); }                                   /* full black silhouette */
+#appLoader .ld-fill { clip-path: inset(100% 0 0 0); -webkit-clip-path: inset(100% 0 0 0); }  /* real logo, revealed bottom to top */
     </style>
 
-    <script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
 
 </head>
 
@@ -5445,6 +5489,241 @@
                 document.body.classList.add('perf-mode');
             }
         })();
+    </script>
+
+        <!-- ================= LOADING SCREEN ================= -->
+    <div id="appLoader" aria-hidden="true">
+        <div class="ld-bg" id="ldBg"></div>
+        <div class="ld-logo" id="ldLogo">
+            <img class="ld-sil"  id="ldSil"  src="https://i.ibb.co/ycqDZxwN/IMG-5850.png" crossorigin="anonymous" fetchpriority="high" alt="" draggable="false">
+            <img class="ld-fill" id="ldFill" src="https://i.ibb.co/ycqDZxwN/IMG-5850.png" crossorigin="anonymous" fetchpriority="high" alt="" draggable="false">
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        /* ===== EDITABLE SETTINGS ===== */
+        var LOGO_URL     = 'https://i.ibb.co/ycqDZxwN/IMG-5850.png';
+        var FILL_MIN_MS  = 1100;    // fastest the logo can fill (even when everything is cached)
+        var HOLD_MS      = 100;     // short pause on the full logo
+        var REVEAL_MS    = 800;     // reveal animation   (1100 + 100 + 800 = 2 s minimum in total)
+        var MAX_WAIT_MS  = 15000;   // hard limit: after this the site opens anyway
+        var ITEM_TIMEOUT = 9000;    // give up on ONE slow file after this
+        var PARALLEL     = 6;       // files downloading at the same time
+        var LOGO_WAIT_MS = 3500;    // how long to wait for the loader logo itself
+        /* ============================= */
+
+        // safety net: the loader can never get stuck on screen
+        setTimeout(function () {
+            var l = document.getElementById('appLoader');
+            if (l) l.remove();
+        }, MAX_WAIT_MS + 4000);
+
+        var loader = document.getElementById('appLoader');
+        var bg = document.getElementById('ldBg');
+        var logoBox = document.getElementById('ldLogo');
+        var sil = document.getElementById('ldSil');
+        var fill = document.getElementById('ldFill');
+        var perf = document.body.classList.contains('perf-mode');
+        var useMask = !perf;        // zoom reveal on high-end, slide reveal on low-end
+        var keep = [];              // keeps preloaded images in memory
+
+        /* ---------- 1) LOADER LOGO FIRST ---------- */
+        var logoOK = false;
+        var logoReady = new Promise(function (resolve) {
+            function ready(img) {
+                if (img.naturalWidth) {
+                    loader.style.setProperty('--ld-ratio', (img.naturalHeight / img.naturalWidth).toFixed(4));
+                    logoOK = true;
+                }
+                resolve();
+            }
+            function arm(img, onReady) {
+                var retried = false;
+                function bad() {
+                    if (!retried && img.hasAttribute('crossorigin')) {
+                        // server refused CORS -> logo still shows, but the zoom (mask) reveal can't be used
+                        retried = true;
+                        useMask = false;
+                        img.removeAttribute('crossorigin');
+                        img.src = LOGO_URL;
+                    } else {
+                        onReady(img);
+                    }
+                }
+                img.addEventListener('load', function () { if (img.naturalWidth) onReady(img); });
+                img.addEventListener('error', bad);
+                if (img.complete) { if (img.naturalWidth) onReady(img); else bad(); }
+            }
+            arm(sil, ready);
+            arm(fill, function () {});
+        });
+
+        /* ---------- 2) WHAT TO PRELOAD (in priority order) ---------- */
+        var I = 'https://i.ibb.co/';
+        var items = [];
+        var dataItems = { ticker: { w: 2, done: false }, archive: { w: 2, done: false } };
+
+        function addImg(path, w, hi) {
+            var url = I + path;
+            items.push({ w: w, done: false, run: function () { return loadImage(url, hi); } });
+        }
+
+        // TIER 1: what you see the moment the site opens
+        addImg('nNH5wTtc/IMG-4243.png', 4, true);                          // LAKSHYA logo
+        addImg('j9sGJ2nr/5ab851abacae112f0c7b99432cc938d0.jpg', 3, true);  // home background
+
+        // TIER 2: team logos + jerseys + fonts
+        ['hFSd5QNH/IMG-4213.png', 'TDz9YxP3/IMG-4240.png', '6RdWHBQL/IMG-4241.png',
+         'FLvxMZgV/IMG-4242.png', 'bj6V2J0L/IMG-5755.png'].forEach(function (p) { addImg(p, 2, true); });
+        ['hR7thCZL/IMG-4260.png', 'ZzX0F03m/IMG-4258.png', '1tbrFm18/IMG-4261.png',
+         'nM2pV5h4/IMG-5858.png', 'tPXGHhH3/IMG-5756.png'].forEach(function (p) { addImg(p, 2, false); });
+        items.push({ w: 2, done: false, run: loadFonts });
+        addImg('VWdJm7SR/gems-removebg-preview.png', 1, false);
+
+        // TIER 3: everything else
+        addImg('4gJhQd43/Oriental-circular-pattern-round-baroque-frame-machine-embroidery-design-removebg-preview.png', 1, false);
+        addImg('4gPMHpHC/ad107168e5a856dd85b44d014ddde6f1.jpg', 1, false);   // live page background
+        if (perf) {                                                          // low-end menu pictures
+            ['Myk9gc0H/8b0ee16fd98c0f69d4452e542034dd9f.jpg', 'FLFRzpkj/545b977ac4cfd84446fc0075fc3761bd.jpg',
+             'Zz4j5Mjr/84eaeb559c2fcde8ff9c6cf4b704ab08.jpg', 'rGXvzbBL/1d8252e2a4ebf64f520447f903d46ace.jpg',
+             'prRfSH9w/79132ca25ed06540cc2d358e16fcda86.jpg', 'rf2xFRg4/76e1938860d221900ebc101b68a6c791.jpg'
+            ].forEach(function (p) { addImg(p, 1, false); });
+        }
+
+        var total = 0, loaded = 0, target = 0;
+        items.forEach(function (it) { total += it.w; });
+        for (var k in dataItems) total += dataItems[k].w;
+
+        function complete(it) {
+            if (it.done) return;
+            it.done = true;
+            loaded += it.w;
+            target = Math.min(100, loaded / total * 100);
+        }
+
+        // the home ticker + results data call this when their first fetch finishes
+        window.__ldMark = function (key) { if (dataItems[key]) complete(dataItems[key]); };
+
+        function loadImage(url, hi) {
+            return new Promise(function (resolve) {
+                var im = new Image(), done = false;
+                var timer = setTimeout(finish, ITEM_TIMEOUT);
+                function finish() { if (done) return; done = true; clearTimeout(timer); resolve(); }
+                if (hi && 'fetchPriority' in im) im.fetchPriority = 'high';
+                im.onload = function () { if (im.decode) im.decode().then(finish, finish); else finish(); };
+                im.onerror = finish;                       // a broken file never blocks the loading
+                im.src = url;
+                keep.push(im);
+            });
+        }
+
+        function loadFonts() {
+            if (!document.fonts || !document.fonts.load) return Promise.resolve();
+            var list = ['700 20px Cinzel', '600 20px Cinzel', '700 20px Oswald', '500 20px Oswald', 'italic 900 20px Archivo'];
+            return Promise.race([
+                Promise.all(list.map(function (f) { return document.fonts.load(f).catch(function () {}); }))
+                    .then(function () { return document.fonts.ready; }),
+                new Promise(function (r) { setTimeout(r, 6000); })
+            ]);
+        }
+
+        var qi = 0, running = 0;
+        function pump() {
+            while (running < PARALLEL && qi < items.length) {
+                (function (it) {
+                    running++;
+                    it.run().then(function () { running--; complete(it); pump(); });
+                })(items[qi++]);
+            }
+        }
+
+        /* ---------- 3) FILL ANIMATION ---------- */
+        var shown = 0, last = 0, forced = false, revealed = false;
+
+        function paint(p) {
+            var v = 'inset(' + (100 - p).toFixed(2) + '% 0 0 0)';
+            fill.style.clipPath = v;
+            fill.style.webkitClipPath = v;
+        }
+
+        function frame(now) {
+            if (!last) last = now;
+            var dt = Math.min(64, now - last); last = now;
+
+            if (!forced && now >= MAX_WAIT_MS) { forced = true; target = 100; }   // 15 s limit
+
+            var maxStep = 100 * dt / FILL_MIN_MS * (forced ? 3 : 1);
+            var step = target >= 100
+                ? maxStep
+                : Math.min(maxStep, (target - shown) * Math.min(1, dt / 140));
+            shown = Math.min(target, shown + Math.max(0, step));
+
+            paint(shown);
+            if (shown >= 100) { setTimeout(reveal, HOLD_MS); return; }
+            requestAnimationFrame(frame);
+        }
+
+        /* ---------- 4) REVEAL ---------- */
+        function reveal() {
+            if (revealed) return;
+            revealed = true;
+            if (useMask && logoOK && !document.body.classList.contains('perf-mode')) zoomReveal();
+            else slideReveal();
+        }
+
+        // HIGH-END: the logo becomes a window and grows until you see the website through it
+        function zoomReveal() {
+            var W = logoBox.offsetWidth, H = logoBox.offsetHeight;
+            var K = Math.max(8, Math.max(window.innerWidth, window.innerHeight) * 2.2 / W);
+            function size(m) {
+                var v = (W * m) + 'px ' + (H * m) + 'px, 100% 100%';
+                bg.style.webkitMaskSize = v;
+                bg.style.maskSize = v;
+            }
+            var ease = 'cubic-bezier(.62, 0, .86, .38)';
+
+            bg.style.transition = 'none';
+            size(1);                                   // hole = exact logo shape
+            void bg.offsetWidth;
+            bg.style.transition = '-webkit-mask-size ' + REVEAL_MS + 'ms ' + ease + ', mask-size ' + REVEAL_MS + 'ms ' + ease;
+            size(K);                                   // ...then it grows
+
+            logoBox.style.transition = 'opacity 200ms ease-out';
+            logoBox.style.opacity = '0';
+
+            // last part of the animation: whole screen fades out (cleans up any leftover red)
+            loader.style.transition = 'opacity ' + Math.round(REVEAL_MS * 0.35) + 'ms ease-out ' + Math.round(REVEAL_MS * 0.65) + 'ms';
+            loader.style.opacity = '0';
+            finish(REVEAL_MS + 80);
+        }
+
+        // LOW-END: the whole screen (red + logo) slides away to the left
+        function slideReveal() {
+            loader.style.transition = 'transform ' + REVEAL_MS + 'ms cubic-bezier(.77, 0, .18, 1)';
+            loader.style.transform = 'translate3d(-100%, 0, 0)';
+            finish(REVEAL_MS + 80);
+        }
+
+        function finish(ms) {
+            setTimeout(function () {
+                loader.remove();
+                window.dispatchEvent(new Event('appLoaderDone'));
+            }, ms);
+        }
+
+        /* ---------- 5) START ---------- */
+        Promise.race([
+            logoReady,
+            new Promise(function (r) { setTimeout(r, LOGO_WAIT_MS); })
+        ]).then(function () {
+            if (!logoOK) useMask = false;
+            loader.classList.add('ld-ready');
+            if (useMask) loader.classList.add('ld-maskable');
+            pump();                                   // everything else only starts AFTER the loader logo
+            requestAnimationFrame(frame);
+        });
+    })();
     </script>
 
     <div class="app-wrapper" id="appWrapper">
@@ -5612,27 +5891,27 @@
                                                 src="https://i.ibb.co/VWdJm7SR/gems-removebg-preview.png"
                                                 alt="GEMS College"></div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ document.getElementById('teamsLogoSlider').scrollTo({left:0,behavior:'smooth'}); },400);"
+                                            onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(0);; },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://i.ibb.co/hFSd5QNH/IMG-4213.png" alt="ABH">
                                         </div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth,behavior:'smooth'}); },400);"
+                                            onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(1); },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://i.ibb.co/TDz9YxP3/IMG-4240.png" alt="VYV">
                                         </div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth*2,behavior:'smooth'}); },400);"
+                                            onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(2); },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://i.ibb.co/6RdWHBQL/IMG-4241.png" alt="ADH">
                                         </div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth*3,behavior:'smooth'}); },400);"
+                                            onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(3); },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://i.ibb.co/FLvxMZgV/IMG-4242.png" alt="PRJ">
                                         </div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth*4,behavior:'smooth'}); },400);"
+                                            onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(4); },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://i.ibb.co/bj6V2J0L/IMG-5755.png" alt="SHO">
                                         </div>
@@ -6080,6 +6359,11 @@
                             <!-- Content is populated dynamically -->
                         </div>
                     </div>
+                    <div class="page-refresh-layer">
+                        <button type="button" class="page-refresh-btn" aria-label="Refresh">
+                            <span class="pr-icon">↻</span><span>Refresh</span>
+                        </button>
+                    </div>
                 </section><!-- /results -->
 
                 <!-- ================================================
@@ -6179,6 +6463,11 @@
                             </div>
                         </div>
                     </div>
+                    <div class="page-refresh-layer">
+                        <button type="button" class="page-refresh-btn" aria-label="Refresh">
+                            <span class="pr-icon">↻</span><span>Refresh</span>
+                        </button>
+                    </div>
 
                 </section><!-- /standings -->
 
@@ -6186,631 +6475,50 @@
                      PAGE 4 — INTEGRATED TEAMS
                 ================================================ -->
                 <section class="page-view" id="teams">
-                    <div class="teams-scroll-inner" id="teamsScrollInner">
-                        <div class="scroll-spacer"></div>
-                    </div>
 
-                    <div class="viewport-lock">
-                        <div class="bg-container" id="teamsBgContainer">
-                            <div class="bg-row">ABHYUDAYANS</div>
-                            <div class="bg-row">VYVDHYANS</div>
-                            <div class="bg-row">ADHIRANS</div>
-                            <div class="bg-row">ABHYUDAYANS</div>
-                            <div class="bg-row">PRAJVALYANS</div>
-                            <div class="bg-row">ADHIRANS</div>
-                        </div>
+    <!-- ===== HUB ===== -->
+    <div class="th-hub" id="teamsHub">
 
-                        <div class="title-container" id="teamsTitleContainer">
-                            <h1 class="main-title">Teams</h1>
-                        </div>
+        <div class="th-bg" id="thBg" aria-hidden="true">
+            <div class="th-row"><div class="th-swap"><div class="th-track"></div></div></div>
+            <div class="th-row"><div class="th-swap"><div class="th-track"></div></div></div>
+            <div class="th-row"><div class="th-swap"><div class="th-track"></div></div></div>
+        </div>
 
-                        <div class="logo-slider" id="teamsLogoSlider">
+        <div class="th-stack">
+            <div class="th-glass">
+                <div class="th-inner" id="thInner">
+                    <canvas id="thCanvas"></canvas>
+                    <div class="th-hint" id="thHint"><span class="th-hint-text">Touch to reveal</span></div>
+                </div>
+            </div>
 
-                            <!-- Slide 0: Abhyudayans (ABH) -->
-                            <div class="logo-viewport theme-emerald">
-                                <div class="logo-3d-wrap">
-    <div class="logo-bg-ring" style="color: #D4AF37;"></div>
-    <img class="jersey-img-3d"
-        src="https://i.ibb.co/hR7thCZL/IMG-4260.png"
-        alt="Abhyudayans Jersey">
-    <img class="logo-img-3d"
-        src="https://i.ibb.co/hFSd5QNH/IMG-4213.png"
-        alt="Abhyudayans Logo">
-</div>
-                                <div class="team-content-box">
-                                    <div class="team-content-box">
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Cricket Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Cricket Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Basketball Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Basketball Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Badminton Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Badminton Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Volleyball</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Throwball</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Tug of War</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+            <div class="th-controls">
+                <button type="button" class="th-btn" id="thPrev" aria-label="Previous team">
+                    <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button type="button" class="th-btn th-flip" id="thFlip" aria-label="Swap logo and jersey">
+                    <svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                </button>
+                <button type="button" class="th-btn" id="thNext" aria-label="Next team">
+                    <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
 
-                            <!-- Slide 1: Vyvdhyans (VYV) -->
-                            <div class="logo-viewport theme-violet">
-                                <div class="logo-3d-wrap">
-    <div class="logo-bg-ring" style="color: #2E7D32;"></div>
-    <img class="jersey-img-3d"
-        src="https://i.ibb.co/ZzX0F03m/IMG-4258.png"
-        alt="Vyvdhyans Jersey">
-    <img class="logo-img-3d"
-        src="https://i.ibb.co/TDz9YxP3/IMG-4240.png"
-        alt="Vyvdhyans Logo">
-</div>
-                                <div class="team-content-box">
+            <button type="button" class="th-enter" id="thEnter">Enter</button>
+        </div>
+    </div>
 
-                                    <div class="team-content-box">
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Cricket Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Cricket Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Basketball Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Basketball Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Badminton Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Badminton Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Volleyball</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Throwball</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Tug of War</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                    </div>
+    <!-- ===== ROSTER (shows ONE team at a time) ===== -->
+    <div class="th-roster" id="teamsRoster">
+        <button type="button" class="th-back" id="thBack">
+            <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg><span>Teams</span>
+        </button>
 
-                                </div>
-                            </div>
+        <!-- PASTE YOUR 5 .logo-viewport BLOCKS HERE, in this order: ABH, VYV, ADH, PRJ, SHO -->
 
-                            <!-- Slide 2: Adhirans (ADH) -->
-                            <div class="logo-viewport theme-ruby">
-                                <div class="logo-3d-wrap">
-    <div class="logo-bg-ring" style="color: #1565C0;"></div>
-    <img class="jersey-img-3d"
-        src="https://i.ibb.co/1tbrFm18/IMG-4261.png"
-        alt="Adhirans Jersey">
-    <img class="logo-img-3d"
-        src="https://i.ibb.co/6RdWHBQL/IMG-4241.png"
-        alt="Adhirans Logo">
-</div>
-                                <div class="team-content-box">
-
-                                    <div class="team-content-box">
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Cricket Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Cricket Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Basketball Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Basketball Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Badminton Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Badminton Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Volleyball</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Throwball</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Tug of War</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Slide 3: Prajvalyans (PRJ) -->
-                            <div class="logo-viewport theme-amber">
-                                <div class="logo-3d-wrap">
-    <div class="logo-bg-ring" style="color: #808080;"></div>
-    <img class="jersey-img-3d"
-        src="https://i.ibb.co/MkmYt1sv/IMG-4265.png"
-        alt="Prajvalyans Jersey">
-    <img class="logo-img-3d"
-        src="https://i.ibb.co/FLvxMZgV/IMG-4242.png"
-        alt="Prajvalyans Logo">
-</div>
-                                <div class="team-content-box">
-
-                                    <div class="team-content-box">
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Cricket Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Cricket Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Basketball Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Basketball Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Badminton Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Badminton Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Volleyball</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Throwball</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Tug of War</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span
-                                                    class="last-name">Last</span></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Slide 4: Shouryangans (SHO) -->
-                            <div class="logo-viewport theme-white">
-                                <div class="logo-3d-wrap">
-                                    <div class="logo-bg-ring" style="color: #ffffff;"></div>
-                                    <img class="jersey-img-3d"
-                                        src="https://i.ibb.co/tPXGHhH3/IMG-5756.png"
-                                        alt="Shouryangans Jersey">
-                                    <img class="logo-img-3d"
-                                        src="https://i.ibb.co/bj6V2J0L/IMG-5755.png"
-                                        alt="Shouryangans Logo">
-                                </div>
-                                <div class="team-content-box">
-                                    <div class="team-content-box">
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Cricket Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Cricket Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Basketball Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Basketball Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Badminton Boys</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Badminton Girls</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Volleyball</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Throwball</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                        </div>
-                                        <div class="sport-box">
-                                            <div class="sport-box-title">Tug of War</div>
-                                            <div class="sport-box-divider"></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                            <div class="sport-player"><span class="first-name">First</span> <span class="last-name">Last</span></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <!-- Navigation Arrows -->
-                        <button class="nav-arrow left-arrow" id="teamsPrevBtn"
-                            aria-label="Previous Team">&#x2039;</button>
-                        <button class="nav-arrow right-arrow" id="teamsNextBtn" aria-label="Next Team">&#x203A;</button>
-
-                        <div class="scroll-indicator" id="teamsScrollIndicator">
-                            <div class="arrow-chevron"></div>
-                        </div>
-                    </div>
-                </section><!-- /teams -->
+    </div>
+</section><!-- /teams -->
 
                 <!-- ================================================
                      PAGE 5 — INTEGRATED GALLERY
@@ -6953,6 +6661,7 @@
             });
 
             currentIndex = targetIndex;
+            window.dispatchEvent(new CustomEvent('appPageChanged', { detail: { index: targetIndex } }));
 
             const pageTitleLabel = document.getElementById('pageTitleLabel');
             if (pageTitleLabel) {
@@ -7283,16 +6992,24 @@
             requestAnimationFrame(drawShootingStarSystem);
         }
 
-        async function fetchLiveMatchesTicker() {
+        let lastTickerFetchTime = 0;
+
+        async function fetchLiveMatchesTicker(force = false) {
             const tickersContainer = document.getElementById('liveTickersContainer');
             if (!tickersContainer) return;
+
+            const now = Date.now();
+            if (!force && now - lastTickerFetchTime < 30000) return; // 30s cooldown
+            lastTickerFetchTime = now;
+
             const dbEndpoint = "https://sports-week-26-default-rtdb.asia-southeast1.firebasedatabase.app/matches.json";
             try {
                 const response = await fetch(dbEndpoint);
                 if (!response.ok) throw new Error("Firebase fetch failed");
                 const data = await response.json();
                 tickersContainer.innerHTML = "";
-                if (!data) return;
+                if (!data) { tickersContainer.style.display = 'none'; return; }
+
                 let foundAny = false;
                 for (const sportKey in data) {
                     const sportNode = data[sportKey];
@@ -7301,7 +7018,11 @@
                     const isLive = match.status && match.status.toString().trim().toUpperCase() === "LIVE";
                     if (!isLive) continue;
                     foundAny = true;
+
                     const sportLabel = sportKey.charAt(0).toUpperCase() + sportKey.slice(1);
+                    const t1Name = (match.team1Name || match.team1 || '---').replace(/-[BG]$/i, '');
+                    const t2Name = (match.team2Name || match.team2 || '---').replace(/-[BG]$/i, '');
+
                     const card = document.createElement('div');
                     card.className = 'live-ticker-card';
                     card.style.display = 'flex';
@@ -7316,13 +7037,13 @@
                         </div>
                         <div class="ticker-right-matchup">
                             <div class="ticker-team">
-                                ${match.team1Logo ? `<img src="${match.team1Logo}" alt="${match.team1Name || ''}">` : ''}
-                                <span class="ticker-team-name">${match.team1Name || '---'}</span>
+                                ${match.team1Logo ? `<img src="${match.team1Logo}" alt="${t1Name}">` : ''}
+                                <span class="ticker-team-name">${t1Name}</span>
                             </div>
                             <span class="ticker-vs">VS</span>
                             <div class="ticker-team">
-                                <span class="ticker-team-name">${match.team2Name || '---'}</span>
-                                ${match.team2Logo ? `<img src="${match.team2Logo}" alt="${match.team2Name || ''}">` : ''}
+                                <span class="ticker-team-name">${t2Name}</span>
+                                ${match.team2Logo ? `<img src="${match.team2Logo}" alt="${t2Name}">` : ''}
                             </div>
                         </div>`;
                     tickersContainer.appendChild(card);
@@ -7333,6 +7054,10 @@
             }
         }
 
+        window.addEventListener('appPageChanged', (e) => {
+            if (e.detail.index === 0) fetchLiveMatchesTicker(false);
+        });
+
         window.addEventListener('DOMContentLoaded', () => {
             resizeStarCanvas();
             updateScrollTransformations();
@@ -7340,8 +7065,7 @@
             requestAnimationFrame(drawLogoSparkles);
             requestAnimationFrame(updateLogoIdleMovement);
             requestAnimationFrame(drawShootingStarSystem);
-            fetchLiveMatchesTicker();
-            setInterval(fetchLiveMatchesTicker, 15000);
+            Promise.resolve(fetchLiveMatchesTicker(true)).finally(function () { if (window.__ldMark) window.__ldMark('ticker'); });
         });
     </script>
 
@@ -7784,264 +7508,430 @@
          INTEGRATED TEAMS SCRIPTS
     ============================================================ -->
     <script>
-        (function () {
-            const SCROLL_DISTANCE_FOR_EFFECT = 200;
-            const FINAL_TOP_PADDING = 50;
-            const FINAL_MINI_SCALE = 0.40;
-            const SNAP_SPEED = 380;
+(function () {
+    const page = document.getElementById('teams');
+    if (!page) return;
 
-            const TEAM_COLORS = [
-    [139, 26, 26],
-    [10, 31, 92],
-    [184, 134, 11],
-    [26, 74, 26],
-    [255, 255, 255]
-];
+    /* ============================================================
+       TEAM DATA — edit words / images / colours here
+       word = text for the green background rows
+       rgb  = roster page tint, glow = glow behind the logo/jersey
+    ============================================================ */
+    const TEAMS_HUB = [
+        { code: 'ABH', word: 'ABHYUDAYANS', rgb: '139,26,26',   glow: '220,60,60',
+          logo: 'https://i.ibb.co/hFSd5QNH/IMG-4213.png', jersey: 'https://i.ibb.co/hR7thCZL/IMG-4260.png' },
+        { code: 'VYV', word: 'VYVDHYANS',   rgb: '10,31,92',    glow: '60,110,230',
+          logo: 'https://i.ibb.co/TDz9YxP3/IMG-4240.png', jersey: 'https://i.ibb.co/ZzX0F03m/IMG-4258.png' },
+        { code: 'ADH', word: 'ADHIRANS',    rgb: '184,134,11',  glow: '230,170,30',
+          logo: 'https://i.ibb.co/6RdWHBQL/IMG-4241.png', jersey: 'https://i.ibb.co/1tbrFm18/IMG-4261.png' },
+        { code: 'PRJ', word: 'PRAJVALYANS', rgb: '26,74,26',    glow: '60,170,50',
+          logo: 'https://i.ibb.co/FLvxMZgV/IMG-4242.png', jersey: 'https://i.ibb.co/nM2pV5h4/IMG-5858.png' },
+        { code: 'SHO', word: 'SHOURYANGANS', rgb: '255,255,255', glow: '255,255,255',
+          logo: 'https://i.ibb.co/bj6V2J0L/IMG-5755.png', jersey: 'https://i.ibb.co/tPXGHhH3/IMG-5756.png' }
+    ];
+    const N = TEAMS_HUB.length;
 
-            const teamsPage = document.getElementById('teams');
-            const teamsScrollInner = document.getElementById('teamsScrollInner');
-            const bgContainer = document.getElementById('teamsBgContainer');
-            const titleContainer = document.getElementById('teamsTitleContainer');
-            const scrollIndicator = document.getElementById('teamsScrollIndicator');
-            const logoSlider = document.getElementById('teamsLogoSlider');
-            const prevBtn = document.getElementById('teamsPrevBtn');
-            const nextBtn = document.getElementById('teamsNextBtn');
+    /* ============================================================
+       LIQUID FEEL SETTINGS
+    ============================================================ */
+    const BLOB_SIZE = 0.17;          // size of the liquid blob (fraction of box width)
+    const FILL_SPEED = 0.24;         // how fast the blob grows while you hold
+    const HOLD_HALF_LIFE = 0.30;     // seconds: how slowly the trail behind your finger closes while touching
+    const RELEASE_HALF_LIFE = 0.07;  // seconds: how fast everything closes after you let go
+    const EDGE_LO = 0.36, EDGE_HI = 0.46;   // edge softness (closer together = crisper edge)
+    const FIELD_MAX = 1.25;          // cap on how much liquid one spot can hold
+    const SLIDE_MS = 460;            // team change slide time
+    const FLIP_MS = 560;             // logo<->jersey swap time
+    const ROW_REPEATS = 5;           // how many times the word repeats in a row (keeps rows always full)
 
-            let introCompleted = false;
-            let hasInitializedSlider = false;
-            let isAnimating = false;
+    const $ = id => document.getElementById(id);
+    const isPerf = () => document.body.classList.contains('perf-mode');
 
-            // Touch tracking
-            let touchStartY = 0;
-            let touchStartX = 0;
-            let isTouchVertical = null; // null = undecided, true = vertical, false = horizontal
+    const hub = $('teamsHub'), box = $('thInner'), canvas = $('thCanvas');
+    const roster = $('teamsRoster'), flipBtn = $('thFlip');
+    const ctx = canvas.getContext('2d');
+    const tmp = document.createElement('canvas'), tctx = tmp.getContext('2d');
+    const maskC = document.createElement('canvas'), mctx = maskC.getContext('2d');
+        /* touch-to-reveal prompt: disappears on first touch, only comes back after a site reload */
+    let hintEl = $('thHint');
+    function hideHint() {
+        if (!hintEl) return;
+        const h = hintEl; hintEl = null;
+        h.classList.add('is-gone');
+        setTimeout(() => h.remove(), 600);
+    }
 
-            // Virtual scroll progress (0 to SCROLL_DISTANCE_FOR_EFFECT)
-            let virtualScroll = 0;
+    let idx = 0, jerseyTop = false, rosterOpen = false, spins = 0;
+    let W = 0, H = 0, dpr = 1, gw = 0, gh = 0;
+    let field = null, field2 = null, maskImg = null, kern = null, kr = 0, kw = 0, blobR = 6;
+    let pressed = false, gx = 0, gy = 0, lsx = 0, lsy = 0;
+    let slide = null, flood = null, hasMask = false, fieldHasInk = false;
+    let raf = 0, last = 0;
 
-            function updateDynamicBackground() {
-                if (!introCompleted) {
-                    teamsPage.style.setProperty('--team-r', '0');
-                    teamsPage.style.setProperty('--team-g', '0');
-                    teamsPage.style.setProperty('--team-b', '0');
-                    return;
-                }
-                const scrollLeft = logoSlider.scrollLeft;
-                const width = logoSlider.offsetWidth || window.innerWidth;
-                if (width === 0) return;
-                const progress = Math.max(0, Math.min(3.999, scrollLeft / width));
-                const baseIndex = Math.floor(progress);
-                const percent = progress - baseIndex;
-                const c1 = TEAM_COLORS[baseIndex];
-                const c2 = TEAM_COLORS[(baseIndex + 1) % TEAM_COLORS.length];
-                teamsPage.style.setProperty('--team-r', Math.round(c1[0] + (c2[0] - c1[0]) * percent));
-                teamsPage.style.setProperty('--team-g', Math.round(c1[1] + (c2[1] - c1[1]) * percent));
-                teamsPage.style.setProperty('--team-b', Math.round(c1[2] + (c2[2] - c1[2]) * percent));
+    /* ============================================================
+       1) IMAGES + LAYER CACHE (each layer = dark panel + glow + image)
+    ============================================================ */
+    const layerCache = new Map();
+
+    function loadImg(src) {
+        const im = new Image();
+        im.onload = () => { layerCache.clear(); requestFrame(); };
+        im.src = src;
+        return im;
+    }
+    const imgs = TEAMS_HUB.map(t => ({ logo: loadImg(t.logo), jersey: loadImg(t.jersey) }));
+
+    function getLayer(i, kind) {
+        const key = i + kind;
+        let c = layerCache.get(key);
+        if (c) { layerCache.delete(key); layerCache.set(key, c); return c; }
+
+        c = document.createElement('canvas');
+        c.width = canvas.width; c.height = canvas.height;
+        const g = c.getContext('2d'), cw = c.width, ch = c.height, t = TEAMS_HUB[i];
+
+        g.fillStyle = '#0b0b0d';
+        g.fillRect(0, 0, cw, ch);
+        const grd = g.createRadialGradient(cw / 2, ch * 0.45, 0, cw / 2, ch * 0.5, Math.max(cw, ch) * 0.75);
+        grd.addColorStop(0, 'rgba(' + t.glow + ',' + (kind === 'logo' ? 0.28 : 0.45) + ')');
+        grd.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = grd;
+        g.fillRect(0, 0, cw, ch);
+
+        const im = imgs[i][kind];
+        if (im.complete && im.naturalWidth) {
+            const pad = kind === 'logo' ? 0.14 : 0.08;
+            const s = Math.min(cw * (1 - pad * 2) / im.naturalWidth, ch * (1 - pad * 2) / im.naturalHeight);
+            const dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+            g.shadowColor = 'rgba(0,0,0,0.6)';
+            g.shadowBlur = 28 * dpr;
+            g.shadowOffsetY = 10 * dpr;
+            g.drawImage(im, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+        }
+        layerCache.set(key, c);
+        if (layerCache.size > 6) layerCache.delete(layerCache.keys().next().value);
+        return c;
+    }
+
+    /* ============================================================
+       2) SIZING
+    ============================================================ */
+    function resize() {
+        const w = box.clientWidth, h = box.clientHeight;
+        if (!w || !h || (w === W && h === H)) return;
+        W = w; H = h;
+        dpr = Math.min(window.devicePixelRatio || 1, isPerf() ? 1.5 : 2);
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        tmp.width = canvas.width; tmp.height = canvas.height;
+
+        const div = isPerf() ? 5 : 3;                 // CSS px per grid cell (bigger = lighter)
+        gw = Math.max(20, Math.round(W / div));
+        gh = Math.max(20, Math.round(H / div));
+        maskC.width = gw; maskC.height = gh;
+        field = new Float32Array(gw * gh);
+        field2 = new Float32Array(gw * gh);
+        maskImg = mctx.createImageData(gw, gh);
+        for (let i = 0; i < gw * gh; i++) { const o = i * 4; maskImg.data[o] = maskImg.data[o + 1] = maskImg.data[o + 2] = 255; }
+
+        blobR = Math.max(6, gw * BLOB_SIZE);
+        kr = Math.ceil(blobR * 1.8); kw = kr * 2 + 1;
+        kern = new Float32Array(kw * kw);
+        const inv = 1 / (0.55 * blobR * blobR);
+        for (let j = 0; j < kw; j++) for (let i = 0; i < kw; i++) {
+            const dx = i - kr, dy = j - kr;
+            kern[j * kw + i] = Math.exp(-(dx * dx + dy * dy) * inv);
+        }
+        hasMask = false; fieldHasInk = false;
+        layerCache.clear();
+        requestFrame();
+    }
+
+    /* ============================================================
+       3) THE LIQUID FIELD
+    ============================================================ */
+    function splat(cx, cy, amt) {
+        const fx = Math.floor(cx), fy = Math.floor(cy);
+        const x0 = Math.max(0, fx - kr), x1 = Math.min(gw - 1, fx + kr);
+        const y0 = Math.max(0, fy - kr), y1 = Math.min(gh - 1, fy + kr);
+        for (let y = y0; y <= y1; y++) {
+            const kRow = (y - fy + kr) * kw - fx + kr, fRow = y * gw;
+            for (let x = x0; x <= x1; x++) {
+                const v = field[fRow + x] + amt * kern[kRow + x];
+                field[fRow + x] = v > FIELD_MAX ? FIELD_MAX : v;
             }
+        }
+    }
 
-            function applyIntroProgress(progress) {
-                // progress: 0 = start, 1 = complete
-                bgContainer.style.opacity = (1 - progress).toFixed(3);
-                scrollIndicator.style.opacity = Math.max(0, 1 - progress * 4.5).toFixed(3);
+    function runSplats(dt) {
+        const amt = FILL_SPEED * dt / 16.7;
+        const dx = gx - lsx, dy = gy - lsy, dist = Math.hypot(dx, dy);
+        const n = Math.ceil(dist / Math.max(1, blobR * 0.35));
+        for (let s = 1; s <= n; s++) splat(lsx + dx * s / n, lsy + dy * s / n, amt * 0.7);
+        lsx = gx; lsy = gy;
+        splat(gx, gy, amt);                 // keeps filling while you hold still
+    }
 
-                const halfH = teamsPage.offsetHeight / 2;
-                const titleH = titleContainer.offsetHeight;
-                const travel = halfH - FINAL_TOP_PADDING - (titleH * FINAL_MINI_SCALE / 2);
-                const yOffset = -(travel * progress);
-                const scale = 1 - ((1 - FINAL_MINI_SCALE) * progress);
-
-                titleContainer.style.transform = `translate(-50%, calc(-50% + ${yOffset}px)) scale(${scale})`;
-
-                if (progress >= 1) {
-                    if (!introCompleted) {
-                        introCompleted = true;
-                        logoSlider.classList.add('active');
-                        if (!hasInitializedSlider) {
-                            hasInitializedSlider = true;
-                            logoSlider.scrollLeft = 0;
-                        }
-                        updateDynamicBackground();
-                    }
-                } else {
-                    if (introCompleted) {
-                        introCompleted = false;
-                        logoSlider.classList.remove('active');
-                    }
-                    teamsPage.style.setProperty('--team-r', '0');
-                    teamsPage.style.setProperty('--team-g', '0');
-                    teamsPage.style.setProperty('--team-b', '0');
-                }
+    function runFlood(now) {                // automatic liquid wave used by the swap button
+        const p = Math.min(1, (now - flood.t0) / flood.dur);
+        const e = p * p * (3 - 2 * p);
+        const cx = gw / 2, cy = gh / 2, soft = 0.2 * gw, maxD = Math.hypot(cx, cy);
+        const R = e * (maxD + soft * 2.2), wob = soft * 0.35 * (1 - p), ph = now / 170;
+        for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+            const dx = x - cx, dy = y - cy;
+            const dist = Math.sqrt(dx * dx + dy * dy) + Math.sin(Math.atan2(dy, dx) * 5 + ph) * wob;
+            let v = (R - dist) / soft;
+            if (v > 0) {
+                if (v > FIELD_MAX) v = FIELD_MAX;
+                const i = y * gw + x;
+                if (v > field[i]) field[i] = v;
             }
+        }
+        if (p >= 1) {                       // jersey fully covers the logo: swap layers, clear liquid (invisible change)
+            jerseyTop = !jerseyTop;
+            field.fill(0); field2.fill(0);
+            flood = null;
+            spins++;
+            flipBtn.classList.toggle('is-on', jerseyTop);
+        }
+    }
 
-            function easeInOutQuad(t) {
-                return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+    function stepField(dt, now) {
+        const half = pressed ? HOLD_HALF_LIFE : RELEASE_HALF_LIFE;
+        const k = Math.pow(0.5, dt / 1000 / half);
+
+        // diffuse + decay (this is what makes edges round off and flow shut like liquid)
+        const a = field, b = field2, w = gw, h = gh;
+        for (let y = 0; y < h; y++) {
+            const row = y * w;
+            for (let x = 0; x < w; x++) {
+                const i = row + x, c = a[i];
+                const l = x > 0 ? a[i - 1] : c, r = x < w - 1 ? a[i + 1] : c;
+                const u = y > 0 ? a[i - w] : c, d = y < h - 1 ? a[i + w] : c;
+                b[i] = (c * 0.6 + (l + r + u + d) * 0.1) * k;
             }
+        }
+        field = b; field2 = a;
 
-            function animateTo(targetScroll, duration) {
-                if (isAnimating) return;
-                isAnimating = true;
-                const start = virtualScroll;
-                const change = targetScroll - start;
-                let startTime = null;
+        if (flood) runFlood(now); else if (pressed) runSplats(dt);
 
-                function step(now) {
-                    if (!startTime) startTime = now;
-                    const elapsed = now - startTime;
-                    const t = Math.min(elapsed / duration, 1);
-                    virtualScroll = start + change * easeInOutQuad(t);
-                    applyIntroProgress(virtualScroll / SCROLL_DISTANCE_FOR_EFFECT);
-                    if (t < 1) {
-                        requestAnimationFrame(step);
-                    } else {
-                        virtualScroll = targetScroll;
-                        applyIntroProgress(virtualScroll / SCROLL_DISTANCE_FOR_EFFECT);
-                        isAnimating = false;
-                    }
-                }
-                requestAnimationFrame(step);
-            }
+        // threshold -> soft alpha mask
+        const dd = maskImg.data, n = gw * gh;
+        let maxV = 0, any = false;
+        for (let i = 0; i < n; i++) {
+            const v = field[i];
+            if (v > maxV) maxV = v;
+            let t = (v - EDGE_LO) / (EDGE_HI - EDGE_LO);
+            if (t <= 0) { dd[i * 4 + 3] = 0; continue; }
+            if (t > 1) t = 1;
+            dd[i * 4 + 3] = t * t * (3 - 2 * t) * 255;
+            any = true;
+        }
+        if (any) mctx.putImageData(maskImg, 0, 0);
+        hasMask = any;
+        fieldHasInk = maxV > 0.02;
+        if (!pressed && !flood && maxV < EDGE_LO) { field.fill(0); field2.fill(0); fieldHasInk = false; }
+    }
 
-            function snapToNearest() {
-                if (isAnimating) return;
-                if (virtualScroll > 0 && virtualScroll < SCROLL_DISTANCE_FOR_EFFECT) {
-                    const target = virtualScroll > SCROLL_DISTANCE_FOR_EFFECT / 2
-                        ? SCROLL_DISTANCE_FOR_EFFECT
-                        : 0;
-                    animateTo(target, SNAP_SPEED - 150);
-                }
-            }
+    /* ============================================================
+       4) DRAWING
+    ============================================================ */
+    function paint(g, kind, now) {
+        g.clearRect(0, 0, canvas.width, canvas.height);
+        if (slide) {
+            const p = Math.min(1, Math.max(0, (now - slide.t0) / slide.dur));
+            const e = 1 - Math.pow(1 - p, 3), off = canvas.width;
+            g.drawImage(getLayer(slide.from, kind), -slide.dir * e * off, 0);
+            g.drawImage(getLayer(slide.to, kind), slide.dir * (1 - e) * off, 0);
+        } else {
+            g.drawImage(getLayer(idx, kind), 0, 0);
+        }
+    }
 
-            let snapTimer = null;
+    function render(now) {
+        const topKind = jerseyTop ? 'jersey' : 'logo', underKind = jerseyTop ? 'logo' : 'jersey';
+        paint(ctx, topKind, now);
+        if (hasMask) {
+            paint(tctx, underKind, now);
+            tctx.imageSmoothingEnabled = true;
+            tctx.imageSmoothingQuality = isPerf() ? 'low' : 'high';
+            tctx.globalCompositeOperation = 'destination-in';
+            tctx.drawImage(maskC, 0, 0, canvas.width, canvas.height);
+            tctx.globalCompositeOperation = 'source-over';
+            ctx.drawImage(tmp, 0, 0);
+        }
+    }
 
-            function onVirtualScrollDelta(delta) {
-                if (introCompleted && delta > 0) return; // already done, let slider handle
-                if (!introCompleted && delta < 0 && virtualScroll <= 0) return; // at top, nothing to do
+    function frame(now) {
+        raf = 0;
+        if (!W) return;
+        const dt = Math.min(48, Math.max(1, now - last)); last = now;
+        if (slide && now - slide.t0 >= slide.dur) slide = null;
+        if (pressed || flood || fieldHasInk) stepField(dt, now);
+        render(now);
+        if (pressed || flood || slide || fieldHasInk) raf = requestAnimationFrame(frame);
+    }
 
-                if (introCompleted && delta < 0) {
-                    // User wants to scroll back to intro
-                    introCompleted = false;
-                    virtualScroll = SCROLL_DISTANCE_FOR_EFFECT;
-                    logoSlider.classList.remove('active');
-                    hasInitializedSlider = false;
-                }
+    function requestFrame() {
+        if (raf) return;
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+    }
 
-                virtualScroll = Math.max(0, Math.min(SCROLL_DISTANCE_FOR_EFFECT, virtualScroll + delta));
-                applyIntroProgress(virtualScroll / SCROLL_DISTANCE_FOR_EFFECT);
-
-                clearTimeout(snapTimer);
-                snapTimer = setTimeout(snapToNearest, 120);
-            }
-
-            // ── Touch handling on the entire teams page ──
-            teamsPage.addEventListener('touchstart', (e) => {
-                touchStartY = e.touches[0].clientY;
-                touchStartX = e.touches[0].clientX;
-                isTouchVertical = null;
-            }, { passive: true });
-
-            teamsPage.addEventListener('touchmove', (e) => {
-                const dy = touchStartY - e.touches[0].clientY;
-                const dx = touchStartX - e.touches[0].clientX;
-
-                // Decide axis on first significant move
-                if (isTouchVertical === null && (Math.abs(dy) > 4 || Math.abs(dx) > 4)) {
-                    isTouchVertical = Math.abs(dy) > Math.abs(dx);
-                }
-
-                if (isTouchVertical === false) return; // horizontal swipe → let slider handle
-
-                // If intro is complete and swiping down inside a logo-viewport, let it scroll naturally
-                if (introCompleted) {
-                    const inViewport = e.target.closest('.logo-viewport');
-                    if (inViewport && dy < 0) return; // scrolling up inside card content
-                    if (inViewport && dy > 0 && inViewport.scrollTop > 0) return; // not at top yet
-                    // Swipe up past top of card → dismiss intro (go back)
-                    if (dy < -40 && !isAnimating) {
-                        e.preventDefault();
-                        animateTo(0, SNAP_SPEED);
-                        return;
-                    }
-                    return;
-                }
-
-                // Intro not complete — intercept vertical swipes
-                if (isTouchVertical) {
-                    e.preventDefault();
-                    onVirtualScrollDelta(dy * 0.6);
-                    touchStartY = e.touches[0].clientY;
-                }
-            }, { passive: false });
-
-            teamsPage.addEventListener('touchend', () => {
-                isTouchVertical = null;
-                if (!introCompleted) {
-                    clearTimeout(snapTimer);
-                    snapToNearest();
-                }
-            }, { passive: true });
-
-            // Desktop wheel support
-            teamsPage.addEventListener('wheel', (e) => {
-                if (introCompleted) return;
-                e.preventDefault();
-                onVirtualScrollDelta(e.deltaY * 0.5);
-            }, { passive: false });
-
-            // Horizontal slider scroll → update bg color
-            logoSlider.addEventListener('scroll', () => {
-                if (!introCompleted) return;
-                requestAnimationFrame(updateDynamicBackground);
-            }, { passive: true });
-
-            prevBtn.addEventListener('click', () => {
-                const width = logoSlider.offsetWidth || window.innerWidth;
-                const cur = Math.round(logoSlider.scrollLeft / width);
-                logoSlider.scrollTo({ left: Math.max(0, cur - 1) * width, behavior: 'smooth' });
-            });
-
-            nextBtn.addEventListener('click', () => {
-                const width = logoSlider.offsetWidth || window.innerWidth;
-                const cur = Math.round(logoSlider.scrollLeft / width);
-                const maxSlide = logoSlider.children.length - 1;
-                logoSlider.scrollTo({ left: Math.min(maxSlide, cur + 1) * width, behavior: 'smooth' });
-            });
-
-            window.resetTeamsIntro = function () {
-                if (document.body.classList.contains('perf-mode')) {
-                    introCompleted = true;
-                    hasInitializedSlider = true;
-                    virtualScroll = SCROLL_DISTANCE_FOR_EFFECT;
-                    logoSlider.classList.add('active');
-                    logoSlider.scrollLeft = 0;
-                    applyIntroProgress(1);
-                    return;
-                }
-                introCompleted = false;
-                hasInitializedSlider = false;
-                virtualScroll = 0;
-                isAnimating = false;
-                logoSlider.classList.remove('active');
-                logoSlider.scrollLeft = 0;
-                applyIntroProgress(0);
-            };
-
-            window.addEventListener('resize', () => {
-                requestAnimationFrame(() => applyIntroProgress(virtualScroll / SCROLL_DISTANCE_FOR_EFFECT));
-                requestAnimationFrame(updateDynamicBackground);
-            });
-
-            // Tap logo/jersey to separate and view both
-document.querySelectorAll('#teams .logo-3d-wrap').forEach(wrap => {
-    wrap.addEventListener('click', (e) => {
-        e.stopPropagation();
-        wrap.classList.toggle('split');
+    /* ============================================================
+       5) TOUCH
+    ============================================================ */
+    function toGrid(e) {
+        const r = canvas.getBoundingClientRect();
+        gx = (e.clientX - r.left) / r.width * gw;
+        gy = (e.clientY - r.top) / r.height * gh;
+    }
+    canvas.addEventListener('pointerdown', e => {
+        hideHint();
+        if (flood) return;
+        pressed = true;
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) { }
+        toGrid(e); lsx = gx; lsy = gy;
+        e.preventDefault();
+        requestFrame();
     });
-});
+    canvas.addEventListener('pointermove', e => {
+        if (!pressed) return;
+        toGrid(e);
+        requestFrame();
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev =>
+        canvas.addEventListener(ev, () => { pressed = false; requestFrame(); }));
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
 
-            // Init
-            applyIntroProgress(0);
-        })();
-    </script>
+    /* ============================================================
+       6) BACKGROUND ROWS (green text)
+    ============================================================ */
+    const rows = Array.from(document.querySelectorAll('#teams .th-row')).map(el => ({
+        el: el, swap: el.querySelector('.th-swap'), track: el.querySelector('.th-track'), anims: []
+    }));
+    let bgWord = TEAMS_HUB[0].word;
+
+    function fillRow(row, word) {
+        let h = '';
+        for (let i = 0; i < ROW_REPEATS; i++) h += '<span>' + word + '</span>';
+        row.track.innerHTML = h;
+    }
+    function setTravel() {                  // slide distance per row, based on real text width
+        const vw = hub.clientWidth;
+        rows.forEach(row => {
+            const s = row.track.firstElementChild;
+            if (!s || !s.offsetWidth) return;
+            row.el.style.setProperty('--th-travel', Math.round(Math.min(s.offsetWidth * 0.6, vw * 0.5)) + 'px');
+        });
+    }
+    function changeBg(i) {                  // rows change one after another, top to bottom
+        bgWord = TEAMS_HUB[i].word;
+        if (isPerf()) { rows.forEach(r => fillRow(r, bgWord)); return; }
+        rows.forEach((row, r) => {
+            row.anims.forEach(a => a.cancel()); row.anims = [];
+            if (!row.swap.animate) { fillRow(row, bgWord); setTravel(); return; }
+            const out = row.swap.animate(
+                [{ transform: 'translateY(0%)' }, { transform: 'translateY(110%)' }],
+                { duration: 230, delay: r * 170, easing: 'cubic-bezier(.55,0,.9,.45)', fill: 'both' });
+            row.anims.push(out);
+            out.onfinish = () => {
+                fillRow(row, bgWord); setTravel();
+                const inn = row.swap.animate(
+                    [{ transform: 'translateY(-110%)' }, { transform: 'translateY(0%)' }],
+                    { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
+                row.anims.push(inn);
+                inn.onfinish = () => { row.anims.forEach(a => a.cancel()); row.anims = []; };
+            };
+        });
+    }
+
+    /* ============================================================
+       7) BUTTONS
+    ============================================================ */
+    function goTo(i, dir) {
+        if (slide || flood) return;
+        const from = idx;
+        idx = ((i % N) + N) % N;
+        if (idx === from) return;
+        slide = { from: from, to: idx, dir: dir, t0: performance.now(), dur: SLIDE_MS };
+        changeBg(idx);
+        requestFrame();
+    }
+    $('thPrev').addEventListener('click', () => goTo(idx - 1, -1));
+    $('thNext').addEventListener('click', () => goTo(idx + 1, 1));
+
+    flipBtn.addEventListener('click', () => {
+        if (flood || slide) return;
+        pressed = false;
+        flood = { t0: performance.now(), dur: FLIP_MS };
+        const svg = flipBtn.firstElementChild;
+        if (svg) svg.style.transform = 'rotate(' + ((spins + 1) * 180) + 'deg)';
+        requestFrame();
+    });
+
+    function openRoster() {
+        const pages = roster.querySelectorAll('.logo-viewport');
+        pages.forEach((p, i) => { p.classList.toggle('active', i === idx); if (i === idx) p.scrollTop = 0; });
+        roster.style.setProperty('--roster-rgb', TEAMS_HUB[idx].rgb);
+        roster.classList.add('open');
+        hub.classList.add('is-away');
+        rosterOpen = true;
+    }
+    function closeRoster() {
+        roster.classList.remove('open');
+        hub.classList.remove('is-away');
+        rosterOpen = false;
+        requestFrame();
+    }
+    $('thEnter').addEventListener('click', openRoster);
+    $('thBack').addEventListener('click', closeRoster);
+
+    /* logo is ALWAYS on top by default */
+    function resetHub() {
+        closeRoster();
+        pressed = false; slide = null; flood = null;
+        if (jerseyTop) {
+            jerseyTop = false;
+            flipBtn.classList.remove('is-on');
+            const svg = flipBtn.firstElementChild;
+            if (svg) svg.style.transform = '';
+            spins = 0;
+        }
+        if (field) { field.fill(0); field2.fill(0); }
+        hasMask = false; fieldHasInk = false;
+        requestFrame();
+    }
+    window.resetTeamsIntro = resetHub;       // navigateToPage() already calls this name
+
+    /* called by the home-page logo strip */
+    window.selectTeamFromHome = function (i) {
+        if (rosterOpen) closeRoster();
+        if (i !== idx) goTo(i, i > idx ? 1 : -1);
+    };
+
+    /* when you leave the Teams page, reset it after the page-slide finished */
+    let leftAt = 0;
+    setInterval(() => {
+        const here = (typeof currentIndex === 'undefined') ? true : currentIndex === 4;
+        if (here) { leftAt = 0; return; }
+        if (!leftAt) { leftAt = Date.now(); return; }
+        if (Date.now() - leftAt > 1700 && (jerseyTop || rosterOpen)) resetHub();
+    }, 400);
+
+    /* ============================================================
+       8) INIT
+    ============================================================ */
+    rows.forEach(r => fillRow(r, bgWord));
+    if (window.ResizeObserver) {
+        new ResizeObserver(() => { resize(); setTravel(); }).observe(box);
+    }
+    window.addEventListener('resize', () => { resize(); setTravel(); });
+    resize();
+    setTravel();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setTravel);
+    setTimeout(setTravel, 800);
+})();
+</script>
 
 
     <!-- ============================================================
@@ -8136,21 +8026,6 @@ document.querySelectorAll('#teams .logo-3d-wrap').forEach(wrap => {
          UNIFIED FIREBASE SDK BLOCK — LIVE, RESULTS & STANDINGS
     ============================================================ -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
-        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-database.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyCJZe4vPjiOjoMvJwf0xdRCZgkhLv1e9i8",
-            authDomain: "sports-week-26.firebaseapp.com",
-            databaseURL: "https://sports-week-26-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "sports-week-26",
-            storageBucket: "sports-week-26.firebasestorage.app",
-            messagingSenderId: "360831187032",
-            appId: "1:360831187032:web:b6ab5e0fa09108a710f22d"
-        };
-
-        const app = initializeApp(firebaseConfig);
-
         let renderDebounceTimer = null;
         function debouncedRender() {
             clearTimeout(renderDebounceTimer);
@@ -8158,8 +8033,6 @@ document.querySelectorAll('#teams .logo-3d-wrap').forEach(wrap => {
                 renderAllFilteredMatches();
             }, 120);
         }
-
-        const db = getDatabase(app);
 
         const el = id => document.getElementById(id);
 
@@ -8510,19 +8383,89 @@ document.querySelectorAll('#teams .logo-3d-wrap').forEach(wrap => {
             window.dispatchEvent(new Event('twemojiReparseTrigger'));
         }
 
-        const sports = ['cricket', 'basketball', 'badminton', 'volleyball', 'throwball'];
-        sports.forEach(sport => {
-            onValue(ref(db, `matches/${sport}/current`), snapshot => {
-                const rec = snapshot.exists() ? snapshot.val() : null;
-                switch (sport) {
-                    case 'cricket': renderCricketLive(rec); break;
-                    case 'basketball': renderBasketballLive(rec); break;
-                    case 'badminton': renderBadmintonLive(rec); break;
-                    case 'volleyball': renderCourtLive('volleyball', rec); break;
-                    case 'throwball': renderCourtLive('throwball', rec); break;
+        const CF_WS_URL = "wss://sports-fest-live.abhyudayans.workers.dev/ws";
+        const CF_LIVE_HTTP = "https://sports-fest-live.abhyudayans.workers.dev/live";
+        let liveWs = null;
+        let livePingTimer = null;
+        let liveReconnectTimer = null;
+        let liveReconnectDelay = 2000;
+        let isLivePageActive = false;
+
+        function applyLiveSnapshot(allLive) {
+            const data = allLive || {};
+            renderCricketLive(data.cricket || null);
+            renderBasketballLive(data.basketball || null);
+            renderBadmintonLive(data.badminton || null);
+            renderCourtLive('volleyball', data.volleyball || null);
+            renderCourtLive('throwball', data.throwball || null);
+        }
+
+        function connectLiveWS() {
+            if (!isLivePageActive || document.visibilityState !== 'visible') return;
+            if (liveWs && (liveWs.readyState === WebSocket.OPEN || liveWs.readyState === WebSocket.CONNECTING)) return;
+
+            clearTimeout(liveReconnectTimer);
+            liveWs = new WebSocket(CF_WS_URL);
+
+            liveWs.onopen = () => {
+                liveReconnectDelay = 2000; // reset backoff on successful connect
+                clearInterval(livePingTimer);
+                // 85s keepalive ping: auto-replied at Cloudflare edge without waking Durable Object
+                livePingTimer = setInterval(() => {
+                    if (liveWs && liveWs.readyState === WebSocket.OPEN) {
+                        liveWs.send("ping");
+                    }
+                }, 85000);
+            };
+
+            liveWs.onmessage = (event) => {
+                if (event.data === "pong") return;
+                try {
+                    const msg = JSON.parse(event.data);
+                    if (msg.type === "snapshot") {
+                        applyLiveSnapshot(msg.data);
+                    }
+                } catch (err) {
+                    console.error("WS parse error:", err);
                 }
-            });
+            };
+
+            liveWs.onclose = () => {
+                clearInterval(livePingTimer);
+                liveWs = null;
+                if (isLivePageActive && document.visibilityState === 'visible') {
+                    liveReconnectTimer = setTimeout(connectLiveWS, liveReconnectDelay);
+                    liveReconnectDelay = Math.min(liveReconnectDelay * 2, 30000); // max 30s backoff
+                }
+            };
+
+            liveWs.onerror = () => {
+                if (liveWs) liveWs.close();
+            };
+        }
+
+        function disconnectLiveWS() {
+            clearTimeout(liveReconnectTimer);
+            clearInterval(livePingTimer);
+            if (liveWs) {
+                try { liveWs.close(1000, "Left live page"); } catch {}
+                liveWs = null;
+            }
+        }
+
+        window.addEventListener('appPageChanged', (e) => {
+            isLivePageActive = (e.detail.index === 1);
+            if (isLivePageActive) connectLiveWS();
+            else disconnectLiveWS();
         });
+
+        document.addEventListener('visibilitychange', () => {
+            if (!isLivePageActive) return;
+            if (document.visibilityState === 'visible') connectLiveWS();
+            else disconnectLiveWS();
+        });
+
+        window.addEventListener('pagehide', disconnectLiveWS);
 
 
         /* ── PART 2: ARCHIVED STANDINGS DATA COMPILER ── */
@@ -9760,92 +9703,78 @@ window.setResultsDefaultBg = function (on) {
 };
         /* ── PART 4: COMPILING DATABASES & GENERAL INITIALIZATION ── */
 
-        onValue(ref(db, 'matches_archive/cricket'), snapshot => {
-            const data = snapshot.val() || {};
-            renderCricketTable(computeCricket(data, 'boys'), 'cricket-boys');
-            renderCricketTable(computeCricket(data, 'girls'), 'cricket-girls');
-            syncClones('cricket');
+        const FIREBASE_ARCHIVE_URL =
+            "https://sports-week-26-default-rtdb.asia-southeast1.firebasedatabase.app/matches_archive.json";
+        let lastArchiveFetchTime = 0;
 
-            allMatchesCache['cricket'] = Object.values(data).sort((a, b) =>
-                (b.lastUpdated || '').localeCompare(a.lastUpdated || '')
-            );
-            debouncedRender();
-        });
+        async function loadArchiveOnce(force = false) {
+            const now = Date.now();
+            if (!force && now - lastArchiveFetchTime < 30000) return; // 30s cooldown
+            lastArchiveFetchTime = now;
 
-        onValue(ref(db, 'matches_archive/basketball'), snapshot => {
-            const data = snapshot.val() || {};
-            renderBasketballTable(computeBasketball(data, 'boys'), 'basketball-boys');
-            renderBasketballTable(computeBasketball(data, 'girls'), 'basketball-girls');
-            syncClones('basketball');
+            try {
+                const res = await fetch(FIREBASE_ARCHIVE_URL);
+                if (!res.ok) throw new Error("Archive fetch failed");
+                const allData = (await res.json()) || {};
 
-            allMatchesCache['basketball'] = Object.values(data).sort((a, b) =>
-                (b.lastUpdated || '').localeCompare(a.lastUpdated || '')
-            );
-            debouncedRender();
-        });
+                // Standings
+                const cricketData = allData.cricket || {};
+                renderCricketTable(computeCricket(cricketData, 'boys'), 'cricket-boys');
+                renderCricketTable(computeCricket(cricketData, 'girls'), 'cricket-girls');
+                syncClones('cricket');
 
-        onValue(ref(db, 'matches_archive/volleyball'), snapshot => {
-            const data = snapshot.val() || {};
-            renderSetsTable(computeSets(data, 'volleyball'), 'volleyball-all');
-            syncClones('volleyball');
+                const basketballData = allData.basketball || {};
+                renderBasketballTable(computeBasketball(basketballData, 'boys'), 'basketball-boys');
+                renderBasketballTable(computeBasketball(basketballData, 'girls'), 'basketball-girls');
+                syncClones('basketball');
 
-            allMatchesCache['volleyball'] = Object.values(data).sort((a, b) =>
-                (b.lastUpdated || '').localeCompare(a.lastUpdated || '')
-            );
-            debouncedRender();
-        });
+                const volleyballData = allData.volleyball || {};
+                renderSetsTable(computeSets(volleyballData, 'volleyball'), 'volleyball-all');
+                syncClones('volleyball');
 
-        onValue(ref(db, 'matches_archive/throwball'), snapshot => {
-            const data = snapshot.val() || {};
-            renderSetsTable(computeSets(data, 'throwball'), 'throwball-all');
-            syncClones('throwball');
+                const throwballData = allData.throwball || {};
+                renderSetsTable(computeSets(throwballData, 'throwball'), 'throwball-all');
+                syncClones('throwball');
 
-            allMatchesCache['throwball'] = Object.values(data).sort((a, b) =>
-                (b.lastUpdated || '').localeCompare(a.lastUpdated || '')
-            );
-            debouncedRender();
-        });
-
-        onValue(ref(db, 'matches_archive/badminton'), snapshot => {
-            const data = snapshot.val() || {};
-            allMatchesCache['badminton'] = Object.values(data).sort((a, b) =>
-                (b.lastUpdated || '').localeCompare(a.lastUpdated || '')
-            );
-            debouncedRender();
-        });
-
-        const resultOnlySports = ['tug_of_war', 'ball_badminton'];
-
-        onValue(ref(db, 'matches_archive'), snapshot => {
-            if (!snapshot.exists()) return;
-            const allData = snapshot.val();
-            Object.entries(allData).forEach(([sportKey, matches]) => {
-                const handled = ['cricket', 'basketball', 'badminton', 'volleyball', 'throwball'];
-                if (handled.includes(sportKey)) return;
-                const matchArr = Object.values(matches).sort((a, b) =>
-                    (b.lastUpdated || '').localeCompare(a.lastUpdated || '')
-                );
-                allMatchesCache[sportKey] = matchArr;
-            });
-            debouncedRender();
-        });
-
-        window.addEventListener('liveRefreshRequested', () => {
-            sports.forEach(sport => {
-                const dbRef = ref(db, `matches/${sport}/current`);
-                import("https://www.gstatic.com/firebasejs/12.13.0/firebase-database.js").then(({ get }) => {
-                    get(dbRef).then(snapshot => {
-                        const rec = snapshot.exists() ? snapshot.val() : null;
-                        switch (sport) {
-                            case 'cricket': renderCricketLive(rec); break;
-                            case 'basketball': renderBasketballLive(rec); break;
-                            case 'badminton': renderBadmintonLive(rec); break;
-                            case 'volleyball': renderCourtLive('volleyball', rec); break;
-                            case 'throwball': renderCourtLive('throwball', rec); break;
-                        }
-                    });
+                // Results cache (all sports including custom result-only sports)
+                Object.keys(allMatchesCache).forEach(k => delete allMatchesCache[k]);
+                Object.entries(allData).forEach(([sportKey, matches]) => {
+                    allMatchesCache[sportKey] = Object.values(matches || {}).sort((a, b) =>
+                        (b.lastUpdated || '').localeCompare(a.lastUpdated || '')
+                    );
                 });
-            });
+
+                debouncedRender();
+            } catch (err) {
+                console.error("Failed to load archive:", err);
+            }
+        }
+
+        loadArchiveOnce(true).finally(() => { if (window.__ldMark) window.__ldMark('archive'); });
+
+        window.addEventListener('archiveRefreshRequested', async () => {
+            try { await loadArchiveOnce(true); }
+            finally { window.dispatchEvent(new Event('archiveRefreshDone')); }
+        });
+
+        window.addEventListener('appPageChanged', (e) => {
+            if (e.detail.index === 2 || e.detail.index === 3) {
+                loadArchiveOnce(false);
+            }
+        });
+
+        window.addEventListener('liveRefreshRequested', async () => {
+            if (liveWs && liveWs.readyState === WebSocket.OPEN) {
+                liveWs.send("sync");
+            } else {
+                try {
+                    const res = await fetch(CF_LIVE_HTTP);
+                    if (res.ok) applyLiveSnapshot(await res.json());
+                } catch (e) {
+                    console.error("Manual refresh failed:", e);
+                }
+                connectLiveWS();
+            }
         });
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -10221,6 +10150,32 @@ if (resultsScrollRow) {
             update();
         })();
     </script>
+    <script>
+(function () {
+    var MIN_SPIN_MS = 700, MAX_SPIN_MS = 8000;
+    document.querySelectorAll('.page-refresh-btn').forEach(function (btn) {
+        var busy = false;
+        btn.addEventListener('click', function () {
+            if (busy) return;
+            busy = true;
+            btn.classList.add('is-spinning');
+            var t0 = Date.now(), finished = false;
+            function stop() {
+                if (finished) return;
+                finished = true;
+                window.removeEventListener('archiveRefreshDone', stop);
+                setTimeout(function () {
+                    btn.classList.remove('is-spinning');
+                    busy = false;
+                }, Math.max(0, MIN_SPIN_MS - (Date.now() - t0)));
+            }
+            window.addEventListener('archiveRefreshDone', stop);
+            setTimeout(stop, MAX_SPIN_MS);
+            window.dispatchEvent(new CustomEvent('archiveRefreshRequested'));
+        });
+    });
+})();
+</script>
 </body>
 
 </html>
