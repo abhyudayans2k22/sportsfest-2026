@@ -1519,6 +1519,25 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
+        // ─── CLOUDFLARE REALTIME SYNC ─────────────────────────────────────────
+        const CF_WORKER_URL = "https://sports-fest-live.abhyudayans.workers.dev";
+        const CF_ADMIN_SECRET = "abhyudayans2k22batch";
+
+        async function syncLiveToCloudflare(sportFolder, action, data = null) {
+            try {
+                await fetch(`${CF_WORKER_URL}/update`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-admin-secret": CF_ADMIN_SECRET
+                    },
+                    body: JSON.stringify({ sport: sportFolder, action, data })
+                });
+            } catch (err) {
+                console.error("Cloudflare Sync Error:", err);
+            }
+        }
+
         // ─── GENDER STATE ─────────────────────────────────────────────────────────
         const genderState = { cr: 'G', bb: 'G', bd: 'G' };
 
@@ -1767,8 +1786,10 @@
 
                 if (isLive) {
                     await set(ref(db, `matches/${sportFolder}/current`), record);
+                    syncLiveToCloudflare(sportFolder, "set", record);
                 } else {
                     await set(ref(db, `matches/${sportFolder}/current/status`), record.status);
+                    syncLiveToCloudflare(sportFolder, "patch", { status: record.status });
                 }
 
             } catch (err) {
@@ -1969,7 +1990,10 @@
             saveToStorage();
             if (st.crick.currentMatchId && !st.crick._isFresh) {
                 set(ref(db, `matches_archive/cricket/${st.crick.currentMatchId}/scorecardLink`), url || null);
-                if (st.crick.lv) set(ref(db, `matches/cricket/current/scorecardLink`), url || null);
+                if (st.crick.lv) {
+                    set(ref(db, `matches/cricket/current/scorecardLink`), url || null);
+                    syncLiveToCloudflare("cricket", "patch", { scorecardLink: url || null });
+                }
             }
         };
 
@@ -2320,6 +2344,7 @@
                 .then(() => {
                     return get(ref(db, `matches/${dbFolder}/current/matchId`)).then(snap => {
                         if (snap.exists() && snap.val() === matchId) {
+                            syncLiveToCloudflare(dbFolder, "clear");
                             return set(ref(db, `matches/${dbFolder}/current`), null);
                         }
                     });
@@ -2339,6 +2364,7 @@
                     if (sportFolder) {
                         try {
                             set(ref(db, "matches/" + sportFolder + "/current/status"), "");
+                            syncLiveToCloudflare(sportFolder, "patch", { status: "" });
                             if (s.currentMatchId) set(ref(db, "matches_archive/" + sportFolder + "/" + s.currentMatchId + "/status"), "");
                         } catch (e) { console.log(e); }
                     }
@@ -2515,7 +2541,10 @@
                 try {
                     setStatus("Saving to database...", 95);
                     await set(ref(db, archivePath), currentImages);
-                    if (currentObj.lv) await set(ref(db, livePath), currentImages);
+                    if (currentObj.lv) {
+                        await set(ref(db, livePath), currentImages);
+                        syncLiveToCloudflare(sportFolder, "patch", { uploadedImages: currentImages });
+                    }
                     setStatus(`✓ Saved · ${currentImages.length}/3 slots`, 100);
                 } catch (dbErr) {
                     console.error("DB write failed:", dbErr);
@@ -2541,7 +2570,10 @@
             if (currentObj.lv || isHistoryEdit) {
                 try {
                     await set(ref(db, `matches_archive/${sportFolder}/${matchId}/uploadedImages`), currentObj.uploadedImages);
-                    if (currentObj.lv) await set(ref(db, `matches/${sportFolder}/current/uploadedImages`), currentObj.uploadedImages);
+                    if (currentObj.lv) {
+                        await set(ref(db, `matches/${sportFolder}/current/uploadedImages`), currentObj.uploadedImages);
+                        syncLiveToCloudflare(sportFolder, "patch", { uploadedImages: currentObj.uploadedImages });
+                    }
                 } catch (dbErr) { console.error("Failed to sync image removal:", dbErr); }
             }
             refreshImageThumbnails(currentObj.uploadedImages);
