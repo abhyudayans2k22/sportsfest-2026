@@ -5401,8 +5401,15 @@ body.perf-mode .page-refresh-btn {
 /* ============================================================
    LOADING SCREEN
 ============================================================ */
+
+#appLoader .ld-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--ld-red);
+}
+
 #appLoader {
-    --ld-red: #d4141c;                 /* loading screen colour */
+    --ld-red: #8e0c0c;                 /* <-- CHANGE LOADING BACKGROUND COLOUR HERE */
     --ld-logo-w: min(56vw, 260px);     /* logo size */
     --ld-ratio: 1;                     /* set automatically from the logo */
     position: fixed;
@@ -5411,30 +5418,20 @@ body.perf-mode .page-refresh-btn {
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;                  /* clips the parallax logo cleanly to the curtain */
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
-    will-change: transform, opacity;
+    will-change: transform;
 }
 
-#appLoader .ld-bg {
-    position: absolute;
-    inset: 0;
-    background: var(--ld-red);
-}
-
-/* high-end only: lets the red layer get a logo-shaped hole for the zoom reveal */
-#appLoader.ld-maskable .ld-bg {
-    -webkit-mask-image: url('https://i.ibb.co/ycqDZxwN/IMG-5850.png'), linear-gradient(#000, #000);
-    mask-image: url('https://i.ibb.co/ycqDZxwN/IMG-5850.png'), linear-gradient(#000, #000);
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
-    -webkit-mask-size: 0px 0px, 100% 100%;
-    mask-size: 0px 0px, 100% 100%;
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+#appLoader .ld-logo {
+    position: relative;
+    width: var(--ld-logo-w);
+    height: calc(var(--ld-logo-w) * var(--ld-ratio));
+    opacity: 0;
+    will-change: transform;
+    transition: opacity 0.25s ease;
 }
 
 #appLoader .ld-logo {
@@ -5665,48 +5662,46 @@ body.perf-mode .page-refresh-btn {
         }
 
         /* ---------- 4) REVEAL ---------- */
+       /* ---------- 4) REVEAL ---------- */
         function reveal() {
             if (revealed) return;
             revealed = true;
-            if (useMask && logoOK && !document.body.classList.contains('perf-mode')) zoomReveal();
-            else slideReveal();
+            slideReveal();
         }
 
-        // HIGH-END: the logo becomes a window and grows until you see the website through it
-        function zoomReveal() {
-            var W = logoBox.offsetWidth, H = logoBox.offsetHeight;
-            var K = Math.max(8, Math.max(window.innerWidth, window.innerHeight) * 2.2 / W);
-            function size(m) {
-                var v = (W * m) + 'px ' + (H * m) + 'px, 100% 100%';
-                bg.style.webkitMaskSize = v;
-                bg.style.maskSize = v;
-            }
-            var ease = 'cubic-bezier(.62, 0, .86, .38)';
-
-            bg.style.transition = 'none';
-            size(1);                                   // hole = exact logo shape
-            void bg.offsetWidth;
-            bg.style.transition = '-webkit-mask-size ' + REVEAL_MS + 'ms ' + ease + ', mask-size ' + REVEAL_MS + 'ms ' + ease;
-            size(K);                                   // ...then it grows
-
-            logoBox.style.transition = 'opacity 200ms ease-out';
-            logoBox.style.opacity = '0';
-
-            // last part of the animation: whole screen fades out (cleans up any leftover red)
-            loader.style.transition = 'opacity ' + Math.round(REVEAL_MS * 0.35) + 'ms ease-out ' + Math.round(REVEAL_MS * 0.65) + 'ms';
-            loader.style.opacity = '0';
-            finish(REVEAL_MS + 80);
-        }
-
-        // LOW-END: the whole screen (red + logo) slides away to the left
+        // Slide away to the left (with 3-layer parallax on high-end devices)
+        // Slide away to the left (with 3-layer parallax on all devices)
         function slideReveal() {
-            loader.style.transition = 'transform ' + REVEAL_MS + 'ms cubic-bezier(.77, 0, .18, 1)';
+            var ease = 'cubic-bezier(.77, 0, .18, 1)';
+            var app = document.getElementById('appWrapper');
+
+            loader.style.boxShadow = '14px 0 40px rgba(0, 0, 0, 0.45)';
+
+            // Logo moves slower than the curtain (parallax lag)
+            logoBox.style.transition = 'transform ' + REVEAL_MS + 'ms ' + ease;
+            logoBox.style.transform = 'translate3d(32vw, 0, 0) scale(0.95)';
+
+            // Underlying website glides in from the right in sync
+            if (app) {
+                app.style.transition = 'none';
+                app.style.transform = 'translate3d(20%, 0, 0)';
+                void app.offsetWidth;
+                app.style.transition = 'transform ' + REVEAL_MS + 'ms ' + ease;
+                app.style.transform = 'translate3d(0, 0, 0)';
+            }
+
+            loader.style.transition = 'transform ' + REVEAL_MS + 'ms ' + ease;
             loader.style.transform = 'translate3d(-100%, 0, 0)';
             finish(REVEAL_MS + 80);
         }
 
         function finish(ms) {
             setTimeout(function () {
+                var app = document.getElementById('appWrapper');
+                if (app) {
+                    app.style.transition = '';
+                    app.style.transform = '';
+                }
                 loader.remove();
                 window.dispatchEvent(new Event('appLoaderDone'));
             }, ms);
@@ -5717,12 +5712,10 @@ body.perf-mode .page-refresh-btn {
             logoReady,
             new Promise(function (r) { setTimeout(r, LOGO_WAIT_MS); })
         ]).then(function () {
-            if (!logoOK) useMask = false;
             loader.classList.add('ld-ready');
-            if (useMask) loader.classList.add('ld-maskable');
             pump();                                   // everything else only starts AFTER the loader logo
             requestAnimationFrame(frame);
-        });
+        });;
     })();
     </script>
 
