@@ -9,13 +9,23 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="format-detection" content="telephone=no">
     <title>Lakshya Sports Fest</title>
-    <link rel="preload" as="image" href="https://i.ibb.co/ycqDZxwN/IMG-5850.png" crossorigin="anonymous" fetchpriority="high">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://sports-week-26-default-rtdb.asia-southeast1.firebasedatabase.app" crossorigin>
+    <link rel="dns-prefetch" href="https://i.ibb.co">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://wsrv.nl">
+    <link rel="dns-prefetch" href="https://api.github.com">
+
+    <link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/Lakshya%20loading.PNG" fetchpriority="high">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Anton&family=Oswald:wght@400;500;600;700&family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap"
-        rel="stylesheet">
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Oswald:wght@400;500;600;700&family=Archivo:ital,wdth,wght@0,100..125,900;1,100..125,900&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Oswald:wght@400;500;600;700&family=Archivo:ital,wdth,wght@0,100..125,900;1,100..125,900&display=swap" rel="stylesheet">
+    </noscript>
 
     <style>
         /* ============================================================
@@ -541,7 +551,7 @@
             width: 100%;
             height: 100vh;
             background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-                url('https://i.ibb.co/j9sGJ2nr/5ab851abacae112f0c7b99432cc938d0.jpg');
+                url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/page%20background/home%20page%20background.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -869,7 +879,7 @@
             width: 100%;
             height: 100%;
             background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.381)),
-                url('https://i.ibb.co/4gPMHpHC/ad107168e5a856dd85b44d014ddde6f1.jpg');
+                url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/page%20background/live%20page%20background.jpg');
             background-position: center center;
             background-size: cover;
             background-repeat: no-repeat;
@@ -5459,27 +5469,25 @@ body.perf-mode .page-refresh-btn {
     </style>
 
     <script defer src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
 
 </head>
 
 <body>
 
     <script>
-        // Enhanced auto-detect optimized for high-end iOS/Apple devices (like iPhone 15)
+        // Auto-detect genuinely low-end devices while allowing high-end Androids, iOS, and desktops into main mode
         (function () {
-            const isAndroid = /Android/i.test(navigator.userAgent);
             const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const cores = navigator.hardwareConcurrency;
+            const mem = navigator.deviceMemory; // Chrome reports 4 for both 4GB and 6GB RAM devices
 
-            // Safari iOS restricts hardwareConcurrency reporting to 4 (or 2 in low power state) for privacy reasons,
-            // and does not support deviceMemory API. We bypass this to ensure premium iOS devices are not incorrectly throttled.
             let isLowEnd = false;
-            if (isAndroid) {
-                isLowEnd = navigator.hardwareConcurrency <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
-            } else if (isIOS) {
-                isLowEnd = navigator.hardwareConcurrency <= 2;
+            if (isIOS) {
+                isLowEnd = !!(cores && cores <= 2);
             } else {
-                isLowEnd = navigator.hardwareConcurrency <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+                isLowEnd = (cores && cores <= 2) ||
+                           (mem && mem <= 2) ||
+                           (cores && cores <= 4 && mem && mem <= 4);
             }
 
             if (isLowEnd) {
@@ -5492,15 +5500,15 @@ body.perf-mode .page-refresh-btn {
     <div id="appLoader" aria-hidden="true">
         <div class="ld-bg" id="ldBg"></div>
         <div class="ld-logo" id="ldLogo">
-            <img class="ld-sil"  id="ldSil"  src="https://i.ibb.co/ycqDZxwN/IMG-5850.png" crossorigin="anonymous" fetchpriority="high" alt="" draggable="false">
-            <img class="ld-fill" id="ldFill" src="https://i.ibb.co/ycqDZxwN/IMG-5850.png" crossorigin="anonymous" fetchpriority="high" alt="" draggable="false">
+            <img class="ld-sil"  id="ldSil"  src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/Lakshya%20loading.PNG" crossorigin="anonymous" fetchpriority="high" alt="" draggable="false">
+            <img class="ld-fill" id="ldFill" src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/Lakshya%20loading.PNG" crossorigin="anonymous" fetchpriority="high" alt="" draggable="false">
         </div>
     </div>
 
     <script>
     (function () {
         /* ===== EDITABLE SETTINGS ===== */
-        var LOGO_URL     = 'https://i.ibb.co/ycqDZxwN/IMG-5850.png';
+        var LOGO_URL     = 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/Lakshya%20loading.PNG';
         var FILL_MIN_MS  = 1100;    // fastest the logo can fill (even when everything is cached)
         var HOLD_MS      = 100;     // short pause on the full logo
         var REVEAL_MS    = 800;     // reveal animation   (1100 + 100 + 800 = 2 s minimum in total)
@@ -5557,7 +5565,7 @@ body.perf-mode .page-refresh-btn {
         });
 
         /* ---------- 2) WHAT TO PRELOAD (in priority order) ---------- */
-        var I = 'https://i.ibb.co/';
+        var I = 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/';
         var items = [];
         var dataItems = { ticker: { w: 2, done: false }, archive: { w: 2, done: false } };
 
@@ -5567,24 +5575,24 @@ body.perf-mode .page-refresh-btn {
         }
 
         // TIER 1: what you see the moment the site opens
-        addImg('nNH5wTtc/IMG-4243.png', 4, true);                          // LAKSHYA logo
-        addImg('j9sGJ2nr/5ab851abacae112f0c7b99432cc938d0.jpg', 3, true);  // home background
+        addImg('logo/lakshya%20main%203d%20logo.PNG', 4, true);          // LAKSHYA logo
+        addImg('page%20background/home%20page%20background.jpg', 3, true); // home background
 
         // TIER 2: team logos + jerseys + fonts
-        ['hFSd5QNH/IMG-4213.png', 'TDz9YxP3/IMG-4240.png', '6RdWHBQL/IMG-4241.png',
-         'FLvxMZgV/IMG-4242.png', 'bj6V2J0L/IMG-5755.png'].forEach(function (p) { addImg(p, 2, true); });
-        ['hR7thCZL/IMG-4260.png', 'ZzX0F03m/IMG-4258.png', '1tbrFm18/IMG-4261.png',
-         'nM2pV5h4/IMG-5858.png', 'tPXGHhH3/IMG-5756.png'].forEach(function (p) { addImg(p, 2, false); });
+        ['logo/ABH.PNG', 'logo/VYV.PNG', 'logo/ADH.PNG',
+         'logo/PRJ.PNG', 'logo/SHO.PNG'].forEach(function (p) { addImg(p, 2, true); });
+        ['jersey/ABH.PNG', 'jersey/VYV.PNG', 'jersey/ADH.PNG',
+         'jersey/PRJ.PNG', 'jersey/SHO.PNG'].forEach(function (p) { addImg(p, 2, false); });
         items.push({ w: 2, done: false, run: loadFonts });
-        addImg('VWdJm7SR/gems-removebg-preview.png', 1, false);
+        addImg('logo/GEMS.PNG', 1, false);
 
         // TIER 3: everything else
-        addImg('4gJhQd43/Oriental-circular-pattern-round-baroque-frame-machine-embroidery-design-removebg-preview.png', 1, false);
-        addImg('4gPMHpHC/ad107168e5a856dd85b44d014ddde6f1.jpg', 1, false);   // live page background
-        if (perf) {                                                          // low-end menu pictures
-            ['Myk9gc0H/8b0ee16fd98c0f69d4452e542034dd9f.jpg', 'FLFRzpkj/545b977ac4cfd84446fc0075fc3761bd.jpg',
-             'Zz4j5Mjr/84eaeb559c2fcde8ff9c6cf4b704ab08.jpg', 'rGXvzbBL/1d8252e2a4ebf64f520447f903d46ace.jpg',
-             'prRfSH9w/79132ca25ed06540cc2d358e16fcda86.jpg', 'rf2xFRg4/76e1938860d221900ebc101b68a6c791.jpg'
+        addImg('logo/Oriental-circular-pattern-round-baroque-frame-machine-embroidery-design-removebg-preview.png', 1, false);
+        addImg('page%20background/live%20page%20background.jpg', 1, false); // live page background
+        if (perf) {                                                         // low-end menu pictures
+            ['background/HOME.jpg', 'background/LIVE.jpg',
+             'background/RESULT.jpg', 'background/STANDINGS.jpg',
+             'background/TEAMS.jpg', 'background/GALLERY.jpg'
             ].forEach(function (p) { addImg(p, 1, false); });
         }
 
@@ -5724,7 +5732,7 @@ body.perf-mode .page-refresh-btn {
         <div class="page-title-label" id="pageTitleLabel">GALLERY</div>
         <!-- ── Global Burger + Logo header ── -->
         <div class="header-box home-page-active" id="headerBox">
-            <img src="https://i.ibb.co/nNH5wTtc/IMG-4243.png" alt="Logo" class="logo-img">
+            <img src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/lakshya%20main%203d%20logo.PNG" alt="Logo" class="logo-img">
             <div class="burger-icon">
                 <div class="bar-line"></div>
                 <div class="bar-line"></div>
@@ -5746,22 +5754,22 @@ body.perf-mode .page-refresh-btn {
 
                 <!-- ── LOW-END MODE navigation (circular reveal). Not visible in normal mode ── -->
         <div class="perf-nav" id="perfNav">
-            <button type="button" class="perf-nav-box active" data-index="0" style="--nav-img: url('https://i.ibb.co/Myk9gc0H/8b0ee16fd98c0f69d4452e542034dd9f.jpg');">
+            <button type="button" class="perf-nav-box active" data-index="0" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/HOME.jpg');">
                 <span class="perf-nav-label">Home</span>
             </button>
-            <button type="button" class="perf-nav-box" data-index="1" style="--nav-img: url('https://i.ibb.co/FLFRzpkj/545b977ac4cfd84446fc0075fc3761bd.jpg');">
+            <button type="button" class="perf-nav-box" data-index="1" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/LIVE.jpg');">
                 <span class="perf-nav-label">Live</span>
             </button>
-            <button type="button" class="perf-nav-box" data-index="2" style="--nav-img: url('https://i.ibb.co/Zz4j5Mjr/84eaeb559c2fcde8ff9c6cf4b704ab08.jpg');">
+            <button type="button" class="perf-nav-box" data-index="2" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/RESULT.jpg');">
                 <span class="perf-nav-label">Results</span>
             </button>
-            <button type="button" class="perf-nav-box" data-index="3" style="--nav-img: url('https://i.ibb.co/rGXvzbBL/1d8252e2a4ebf64f520447f903d46ace.jpg');">
+            <button type="button" class="perf-nav-box" data-index="3" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/STANDINGS.jpg');">
                 <span class="perf-nav-label">Standings</span>
             </button>
-            <button type="button" class="perf-nav-box" data-index="4" style="--nav-img: url('https://i.ibb.co/prRfSH9w/79132ca25ed06540cc2d358e16fcda86.jpg');">
+            <button type="button" class="perf-nav-box" data-index="4" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/TEAMS.jpg');">
                 <span class="perf-nav-label">Teams</span>
             </button>
-            <button type="button" class="perf-nav-box" data-index="5" style="--nav-img: url('https://i.ibb.co/rf2xFRg4/76e1938860d221900ebc101b68a6c791.jpg');">
+            <button type="button" class="perf-nav-box" data-index="5" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/GALLERY.jpg');">
                 <span class="perf-nav-label">Gallery</span>
             </button>
         </div>
@@ -5777,22 +5785,22 @@ body.perf-mode .page-refresh-btn {
 
                     <div class="scroll-header-bar" id="homeHeaderBar">
                         <div class="embroid-header-bound-crop" id="embroidCropWrapper">
-                            <img src="https://i.ibb.co/4gJhQd43/Oriental-circular-pattern-round-baroque-frame-machine-embroidery-design-removebg-preview.png"
+                            <img src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/Oriental-circular-pattern-round-baroque-frame-machine-embroidery-design-removebg-preview.png"
                                 class="embroid-graphic" alt="Embroidery Frame">
                         </div>
                     </div>
 
                     <div class="logo-3d-environment" id="logo3DZone">
                         <div class="logo-3d-card" id="logoCard">
-                            <img src="https://i.ibb.co/nNH5wTtc/IMG-4243.png"
+                            <img src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/lakshya%20main%203d%20logo.PNG"
                                 class="logo-layer edge-layer-4" alt="">
-                            <img src="https://i.ibb.co/nNH5wTtc/IMG-4243.png"
+                            <img src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/lakshya%20main%203d%20logo.PNG"
                                 class="logo-layer edge-layer-3" alt="">
-                            <img src="https://i.ibb.co/nNH5wTtc/IMG-4243.png"
+                            <img src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/lakshya%20main%203d%20logo.PNG"
                                 class="logo-layer edge-layer-2" alt="">
-                            <img src="https://i.ibb.co/nNH5wTtc/IMG-4243.png"
+                            <img src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/lakshya%20main%203d%20logo.PNG"
                                 class="logo-layer edge-layer-1" alt="">
-                            <img src="https://i.ibb.co/nNH5wTtc/IMG-4243.png"
+                            <img src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/lakshya%20main%203d%20logo.PNG"
                                 class="logo-layer front-gold-layer" alt="ABHYUDAYANS Logo">
                             <canvas id="logoSparkleCanvas" class="logo-sparkle-overlay" width="240"
                                 height="240"></canvas>
@@ -5881,61 +5889,61 @@ body.perf-mode .page-refresh-btn {
                                     <div class="showcase-track">
                                         <div class="showcase-item logo-gems" onclick="navigateToPage(4)"
                                             style="cursor:pointer;"><img
-                                                src="https://i.ibb.co/VWdJm7SR/gems-removebg-preview.png"
+                                                src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/GEMS.PNG"
                                                 alt="GEMS College"></div>
                                         <div class="showcase-item"
                                             onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(0);; },400);"
                                             style="cursor:pointer;"><img
-                                                src="https://i.ibb.co/hFSd5QNH/IMG-4213.png" alt="ABH">
+                                                src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/ABH.PNG" alt="ABH">
                                         </div>
                                         <div class="showcase-item"
                                             onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(1); },400);"
                                             style="cursor:pointer;"><img
-                                                src="https://i.ibb.co/TDz9YxP3/IMG-4240.png" alt="VYV">
+                                                src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/VYV.PNG" alt="VYV">
                                         </div>
                                         <div class="showcase-item"
                                             onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(2); },400);"
                                             style="cursor:pointer;"><img
-                                                src="https://i.ibb.co/6RdWHBQL/IMG-4241.png" alt="ADH">
+                                                src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/ADH.PNG" alt="ADH">
                                         </div>
                                         <div class="showcase-item"
                                             onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(3); },400);"
                                             style="cursor:pointer;"><img
-                                                src="https://i.ibb.co/FLvxMZgV/IMG-4242.png" alt="PRJ">
+                                                src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/PRJ.PNG" alt="PRJ">
                                         </div>
                                         <div class="showcase-item"
                                             onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(4); },400);"
                                             style="cursor:pointer;"><img
-                                                src="https://i.ibb.co/bj6V2J0L/IMG-5755.png" alt="SHO">
+                                                src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/SHO.PNG" alt="SHO">
                                         </div>
                                         <div class="showcase-item logo-gems" onclick="navigateToPage(4)"
                                             style="cursor:pointer;"><img
-                                                src="https://i.ibb.co/VWdJm7SR/gems-removebg-preview.png"
+                                                src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/GEMS.PNG"
                                                 alt="GEMS College"></div>
                                         <div class="showcase-item"
                                             onclick="navigateToPage(4); setTimeout(()=>{ document.getElementById('teamsLogoSlider').scrollTo({left:0,behavior:'smooth'}); },400);"
                                             style="cursor:pointer;"><img
-                                                src="https://i.ibb.co/hFSd5QNH/IMG-4213.png" alt="ABH">
+                                                src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/ABH.PNG" alt="ABH">
                                         </div>
                                         <div class="showcase-item"
                                             onclick="navigateToPage(4); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth,behavior:'smooth'}); },400);"
                                             style="cursor:pointer;"><img
-                                                src="https://i.ibb.co/TDz9YxP3/IMG-4240.png" alt="VYV">
+                                                src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/VYV.PNG" alt="VYV">
                                         </div>
                                         <div class="showcase-item"
                                             onclick="navigateToPage(4); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth*2,behavior:'smooth'}); },400);"
                                             style="cursor:pointer;"><img
-                                                src="https://i.ibb.co/6RdWHBQL/IMG-4241.png" alt="ADH">
+                                                src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/ADH.PNG" alt="ADH">
                                         </div>
                                         <div class="showcase-item"
                                             onclick="navigateToPage(4); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth*3,behavior:'smooth'}); },400);"
                                             style="cursor:pointer;"><img
-                                                src="https://i.ibb.co/FLvxMZgV/IMG-4242.png" alt="PRJ">
+                                                src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/PRJ.PNG" alt="PRJ">
                                         </div>
                                         <div class="showcase-item"
                                             onclick="navigateToPage(4); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth*4,behavior:'smooth'}); },400);"
                                             style="cursor:pointer;"><img
-                                                src="https://i.ibb.co/bj6V2J0L/IMG-5755.png" alt="SHO">
+                                                src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/SHO.PNG" alt="SHO">
                                         </div>
                                     </div>
                                 </div>
@@ -6337,7 +6345,7 @@ body.perf-mode .page-refresh-btn {
                             <select id="resultsTeamDropdown" class="rs-select" aria-label="Filter by team">
                                 <option value="ALL">All Teams</option>
                                 <option value="ABH">Abhyudayans</option>
-                                <option value="VYV">Vyvidhians</option>
+                                <option value="VYV">Vyvidhyans</option>
                                 <option value="ADH">Adhirans</option>
                                 <option value="PRJ">Prajvalyans</option>
                                 <option value="SHO">Shouryangans</option>
@@ -7510,17 +7518,18 @@ body.perf-mode .page-refresh-btn {
        word = text for the green background rows
        rgb  = roster page tint, glow = glow behind the logo/jersey
     ============================================================ */
+    const CDN = 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/';
     const TEAMS_HUB = [
         { code: 'ABH', word: 'ABHYUDAYANS', rgb: '139,26,26',   glow: '220,60,60',
-          logo: 'https://i.ibb.co/hFSd5QNH/IMG-4213.png', jersey: 'https://i.ibb.co/hR7thCZL/IMG-4260.png' },
-        { code: 'VYV', word: 'VYVDHYANS',   rgb: '10,31,92',    glow: '60,110,230',
-          logo: 'https://i.ibb.co/TDz9YxP3/IMG-4240.png', jersey: 'https://i.ibb.co/ZzX0F03m/IMG-4258.png' },
+          logo: CDN + 'logo/ABH.PNG', jersey: CDN + 'jersey/ABH.PNG' },
+        { code: 'VYV', word: 'VYVIDHYANS',   rgb: '10,31,92',    glow: '60,110,230',
+          logo: CDN + 'logo/VYV.PNG', jersey: CDN + 'jersey/VYV.PNG' },
         { code: 'ADH', word: 'ADHIRANS',    rgb: '184,134,11',  glow: '230,170,30',
-          logo: 'https://i.ibb.co/6RdWHBQL/IMG-4241.png', jersey: 'https://i.ibb.co/1tbrFm18/IMG-4261.png' },
+          logo: CDN + 'logo/ADH.PNG', jersey: CDN + 'jersey/ADH.PNG' },
         { code: 'PRJ', word: 'PRAJVALYANS', rgb: '26,74,26',    glow: '60,170,50',
-          logo: 'https://i.ibb.co/FLvxMZgV/IMG-4242.png', jersey: 'https://i.ibb.co/nM2pV5h4/IMG-5858.png' },
+          logo: CDN + 'logo/PRJ.PNG', jersey: CDN + 'jersey/PRJ.PNG' },
         { code: 'SHO', word: 'SHOURYANGANS', rgb: '255,255,255', glow: '255,255,255',
-          logo: 'https://i.ibb.co/bj6V2J0L/IMG-5755.png', jersey: 'https://i.ibb.co/tPXGHhH3/IMG-5756.png' }
+          logo: CDN + 'logo/SHO.PNG', jersey: CDN + 'jersey/SHO.PNG' }
     ];
     const N = TEAMS_HUB.length;
 
@@ -8040,11 +8049,11 @@ body.perf-mode .page-refresh-btn {
         /* ── PART 1: REAL-TIME LIVE SCORES MODULE ── */
 
         const logos = {
-            ABH: 'https://i.ibb.co/hFSd5QNH/IMG-4213.png',
-            VYV: 'https://i.ibb.co/TDz9YxP3/IMG-4240.png',
-            ADH: 'https://i.ibb.co/6RdWHBQL/IMG-4241.png',
-            PRJ: 'https://i.ibb.co/FLvxMZgV/IMG-4242.png',
-            SHO: 'https://i.ibb.co/bj6V2J0L/IMG-5755.png'
+            ABH: 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/ABH.PNG',
+            VYV: 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/VYV.PNG',
+            ADH: 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/ADH.PNG',
+            PRJ: 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/PRJ.PNG',
+            SHO: 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/SHO.PNG'
         };
         const teamColors = { ABH: '#8B1A1A', VYV: '#0A1F5C', ADH: '#B8860B', PRJ: '#1A4A1A', SHO: '#ffffff' };
 
@@ -8465,7 +8474,7 @@ body.perf-mode .page-refresh-btn {
 
         const TEAMS = {
             ABH: { name: "Abhyudayans" },
-            VYV: { name: "Vyvidhians" },
+            VYV: { name: "Vyvidhyans" },
             ADH: { name: "Adhirans" },
             PRJ: { name: "Prajvalyans" },
             SHO: { name: "Shouryangans" }
@@ -9133,7 +9142,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
 
         const TEAM_SEARCH_ALIASES = {
             ABH: 'abhyudayans abh',
-            VYV: 'vyvidhians vyv',
+            VYV: 'vyvidhyans vyv',
             ADH: 'adhirans adh',
             PRJ: 'prajvalyans prj',
             SHO: 'shouryangans sho'
@@ -9323,7 +9332,24 @@ ${matchTypeBadgeHTML(rec.matchType)}
 
         let shareToken = 0;   // stops a late-loading poster from appearing after the popup was closed
 
+        let html2CanvasPromise = null;
+        function ensureHtml2Canvas() {
+            if (typeof html2canvas === 'function') return Promise.resolve();
+            if (!html2CanvasPromise) {
+                html2CanvasPromise = new Promise((resolve, reject) => {
+                    const s = document.createElement('script');
+                    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+                    s.crossOrigin = 'anonymous';
+                    s.onload = resolve;
+                    s.onerror = reject;
+                    document.head.appendChild(s);
+                });
+            }
+            return html2CanvasPromise;
+        }
+
         async function openResultShare(cardId) {
+            ensureHtml2Canvas();
             const entry = shareRegistry[cardId];
             if (!entry) return;
             const d = getShareMatchData(entry.sport, entry.rec);
@@ -9362,6 +9388,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
         async function downloadSharePost() {
             const btn = el('shareDownloadBtn');
             const poster = el('spPoster');
+            try { await ensureHtml2Canvas(); } catch (e) {}
             if (!poster || typeof html2canvas !== 'function') { alert('Image tool not loaded. Please try again.'); return; }
             const label = btn.textContent;
             btn.disabled = true; btn.textContent = 'Preparing...';
@@ -10169,6 +10196,626 @@ if (resultsScrollRow) {
     });
 })();
 </script>
+
+<style>
+/* ============================================================
+   TEAMS ROSTER — EASY EDIT VALUES
+============================================================ */
+#teams .tr-list {
+    --tr-obj-opacity: 0.16;     /* <<< TRANSPARENCY of the background objects (0 = invisible, 1 = solid). Try 0.10 faint ... 0.30 strong */
+    --tr-obj-color: #ffffff;    /* colour of the background objects */
+}
+ 
+
+/* ---------- Boys / Girls glass switch ---------- */
+#teams .tr-switch {
+    position: relative;
+    z-index: 8;
+    display: flex;
+    gap: 6px;
+    margin-top: 18px;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+ 
+#teams .tr-switch button {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 9px 26px;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+ 
+#teams .tr-switch button.on {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+ 
+/* ---------- list + glass sport boxes ---------- */
+#teams .tr-list {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+    width: min(92vw, 420px);
+    margin-top: 18px;
+}
+ 
+#teams .tr-list.is-on { display: flex; }
+ 
+#teams .tr-sec {
+    margin-top: 6px;
+    padding-left: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.35);
+}
+ 
+#teams .tr-card {
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+    text-align: left;
+    padding: 14px 18px 16px 18px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+ 
+#teams .tr-card.tr-blank { padding: 10px 18px; }     /* thin box: header only */
+ 
+#teams .tr-head {
+    position: relative;
+    z-index: 1;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+ 
+#teams .tr-line {
+    position: relative;
+    z-index: 1;
+    height: 1px;
+    margin: 10px 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.04));
+}
+ 
+#teams .tr-names {
+    position: relative;
+    z-index: 1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+ 
+#teams .tr-names li {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.92);
+}
+ 
+#teams .tr-and {                 /* the little "and" between doubles / carrom pairs */
+    margin: 0 0.5em;
+    font-size: 0.8em;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    text-transform: lowercase;
+    color: rgba(255, 255, 255, 0.5);
+}
+ 
+#teams .tr-cap {                 /* captain badge */
+    display: inline-block;
+    margin-left: 8px;
+    padding: 0 6px;
+    font-size: 0.62em;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    vertical-align: middle;
+    border-radius: 6px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+ 
+/* ---------- background objects ---------- */
+#teams .tr-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+ 
+#teams .tr-obj {
+    position: absolute;
+    display: block;
+    fill: none;
+    stroke: var(--tr-obj-color);
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: calc(var(--tr-obj-opacity) * var(--o, 1));
+}
+ 
+/* low-end mode: no blur */
+body.perf-mode #teams .tr-card,
+body.perf-mode #teams .tr-switch {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+}
+</style>
+ 
+<script>
+(function () {
+    const roster = document.getElementById('teamsRoster');
+    if (!roster) return;
+ 
+    /* ============================================================
+       1) BACKGROUND OBJECT SETTINGS
+    ============================================================ */
+    const BG = {
+        zoneLeft: 40,     // objects only appear on the right side: 40 = right 60% of the box (names stay readable)
+        density: 2600,    // bigger number = fewer objects, smaller number = more objects
+        minObjs: 4,       // fewest objects in a box
+        maxObjs: 24,      // most objects in a box
+        sizeMin: 14,      // smallest object (px)
+        sizeMax: 52,      // biggest object (px)
+        sizeSkew: 2.4,    // higher = more small ones, fewer big ones
+        seed: 7           // change this number to reshuffle every layout
+    };
+    const SHOW_SECTION_LABELS = true;   // small "OUTDOOR" / "INDOOR" labels. false = hide them
+ 
+    /* ============================================================
+       2) TEAMS (same order as the hub: ABH, VYV, ADH, PRJ, SHO)
+    ============================================================ */
+    const TEAMS_INFO = [
+        { code: 'ABH', name: 'Abhyudayans',  logo: 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/ABH.PNG' },
+        { code: 'VYV', name: 'Vyvidhyans',   logo: 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/VYV.PNG' },
+        { code: 'ADH', name: 'Adhirans',     logo: 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/ADH.PNG' },
+        { code: 'PRJ', name: 'Prajvalyans',  logo: 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/PRJ.PNG' },
+        { code: 'SHO', name: 'Shouryangans', logo: 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/SHO.PNG' }
+    ];
+ 
+    /* ============================================================
+       3) >>> PLAYER NAMES — THIS IS THE ONLY PART YOU EDIT <<<
+       - a single player  : 'NAME'
+       - captain          : 'NAME [C]'
+       - a pair (shows "and") : ['NAME 1', 'NAME 2']
+       - leave a sport out (or []) = blank thin box with only the heading
+ 
+       TO FILL ANOTHER TEAM: copy the whole  boys: {...}, girls: {...}  block of ADH,
+       paste it inside VYV: { }  (or ABH / PRJ / SHO) and replace the names.
+ 
+       boys keys  : cricket, basketball, volleyball, ballBadminton, badmintonDoubles,
+                    badmintonSingles, tableTennis, carrom, chess
+       girls keys : cricket, basketball, throwball, badmintonDoubles, badmintonSingles,
+                    tableTennis, carrom, chess
+    ============================================================ */
+    const SQUADS = {
+        ABH: {
+            boys: {
+                cricket: [],
+                basketball: [
+                    'ADITYA [C]', 'AMAN', 'AVINASH', 'DEEKSHITH', 'HEMANTH',
+                    'NITHIN', 'PRASANTH', 'RAHUL', 'DANIEL', 'SHANKAR REDDY'
+                ],
+                volleyball: [
+                    'SHANKAR', 'AVINASH', 'RAYUDU', 'SRIHITH', 'DEEKSHITH', 'BARGHAV',
+                    'VISWA', 'MANAS', 'SUDEEP', 'PRASHANTH', 'MASTAN', 'RAHUL'
+                ],
+                ballBadminton: [],
+                badmintonDoubles: [],
+                badmintonSingles: [],
+                tableTennis: [],
+                carrom: [
+                    ['RAHUL', 'PRANAV'],
+                    ['NITIN', 'NIKHIL'],
+                    ['VAMSI', 'DANIEL'],
+                    ['PRASHANTH', 'SHANKAR'],
+                    ['KANDI', 'ADITYA'],
+                    ['DINESH', 'POOJITH'],
+                    ['ESHWAR', 'HAVA']
+                ],
+                chess: []
+            },
+            girls: {}
+        },
+        VYV: {
+            boys: {
+                cricket: [
+                    'AVINASH', 'HEMANTH', 'VARUN', 'VIVEK', 'CYRUS',
+                    'RAMESH', 'BHUVAN', 'VAMSI', 'PAVAN', 'PRASANNA',
+                    'SRINU', 'PUJAN', 'VAISHNAV', 'RAKESH', 'VARUN B'
+                ],
+                basketball: [
+                    'DEEPAK [C]', 'VIVEK', 'BHUVAN', 'HEMANTH', 'CYRUS',
+                    'RAMESH', 'VARUN', 'SRINIVAS', 'VAMSI'
+                ],
+                volleyball: [
+                    'RAMESH', 'PRADEEP [C]', 'AGA BAIG', 'CYRUS', 'RAHUL ROY',
+                    'HEMANTH', 'VAMSI', 'VARUN'
+                ],
+                ballBadminton: [],
+                badmintonDoubles: [
+                    ['S. PUJAN', 'P. VAISHNAV']
+                ],
+                badmintonSingles: ['S. PUJAN', 'P. VAISHNAV'],
+                tableTennis: ['PUJAN', 'MOHITH', 'DEEPAK', 'VAISHNAV', 'BHEEMSH'],
+                carrom: [
+                    ['DEEPAK', 'SIVESH'],
+                    ['PUJAN', 'MANOJ'],
+                    ['VAMSI', 'KAMAL'],
+                    ['PRASANNA', 'HEMANTH'],
+                    ['VARUN', 'BHUVAN'],
+                    ['BHEEMSH', 'NITHISH']
+                ],
+                chess: ['MOHIT', 'DEEPAK']
+            },
+            girls: {
+                cricket: [
+                    'JAHNAVI', 'SHIVANI', 'SUSHMITHA', 'GEETHIKA', 'ABHIGNA',
+                    'KUNDANIKA', 'JAYANTHI', 'SREEKARI', 'CHANDANA', 'VINUSHA',
+                    'BHAVANI', 'ALEKHYA', 'KANISHKA', 'AIENIYA', 'NAVYA'
+                ],
+                basketball: [
+                    'ADITI', 'SUSHMITHA', 'VINUSHA', 'KANISHKA', 'HARIKA',
+                    'CHANDANA', 'SANGYA', 'KUNDANIKA', 'KHUSHI'
+                ],
+                throwball: [
+                    'JAHNAVI', 'PRANAVYA', 'SOWMIKA', 'KUNDANIKA', 'SHIVANI',
+                    'SREEKARI', 'GEETHIKA', 'ABHIGNA', 'MONIKA', 'PADMAVATHI',
+                    'DIVYA', 'BHAVANI', 'KANISHKA'
+                ],
+                badmintonDoubles: [
+                    ['SANGYA SAGARIKA', 'BHAVANI'],
+                    ['SHIVANI', 'KANISHKA'],
+                    ['KAVYA', 'ADITI']
+                ],
+                badmintonSingles: ['SANGYA', 'BHAVANI', 'SHIVANI', 'KANISHKA'],
+                tableTennis: ['SREEKARI', 'KANISHKA', 'JAHNAVI', 'KHUSHI'],
+                carrom: [
+                    ['SHIVANI', 'KUNDANIKA'],
+                    ['E. LALITHA', 'PRANAVYA'],
+                    ['VINUSHA', 'PRATHYUSHA'],
+                    ['CHANDANA', 'HARSHITHA'],
+                    ['SUSHMITHA', 'GEETHIKA']
+                ],
+                chess: ['JAHNAVI', 'SREEKARI', 'SHIVANI']
+            }
+        },
+        ADH: {
+            boys: {
+                cricket: ['SRINIVAS', 'AYUSH [C]', 'AKSHAY', 'PRINCE', 'MOURYA', 'SAI KARTHEEK', 'SRI RAM',
+                          'ROHITH', 'PAVAN SAI', 'BHANU', 'ABHI', 'HEMANTH', 'TEJA', 'TARAK'],
+                basketball: ['PRINCE [C]', 'SIVAKRISHNA', 'AYUSH', 'BHANU', 'ABHISHEK', 'MASTAN', 'JOEL'],
+                volleyball: ['SIVA KRISHNA', 'SRINIVAS', 'HEMANTH', 'AYUSH', 'M.AKSHAY', 'BHANU', 'ABHI', 'PAVAN SAI'],
+                ballBadminton: [],
+                badmintonDoubles: [['MURALI', 'MOURYA'], ['BHANU', 'SIVA KRISHNA'], ['AKSHAY', 'ABHI'], ['DEEKSHITH', 'SAI KARTHEEK']],
+                badmintonSingles: ['MURALI PRASHANTH', 'MOURYA', 'BHANU', 'DEEKSHITH'],
+                tableTennis: ['SIVA KRISHNA', 'AYUSH', 'BHANU'],
+                carrom: [['PRINCE', 'SRINIVAS'], ['HITESH', 'MASTAN'], ['BALAJI', 'SIDDARTHA'], ['SUMANTH', 'HESHWANTH'], ['RANJAN', 'TARAK']],
+                chess: ['RAJESH', 'ABHISHEK', 'M.AKSHAY', 'BHANU', 'SHIVA']
+            },
+            girls: {
+                cricket: ['SRISA [C]', 'KUMKUM', 'KAVYA', 'POOJITHA', 'JASHMITHA', 'RUCHITHA', 'HARINYA',
+                          'TASHKIN', 'MANASA', 'DHANYATHA', 'SPANDANA', 'BINDU'],
+                basketball: ['GAYATRI', 'KUMKUM', 'NEHA', 'PUJITHA.A', 'DHANYATHA', 'SPANDANA', 'HEMASREE'],
+                throwball: ['HIMA BINDU', 'SHARMILA', 'TASHKIN', 'MANOGNA', 'MANASA', 'SUSHRITHA', 'DEEPIKA', 'SAHITHI', 'RUCHITHA'],
+                badmintonDoubles: [['RUCHITHA', 'PRIYA'], ['GAYATRI HARINYA', 'CHARISHMA'], ['POOJITHA', 'ANJALI'], ['SAHITHI', 'NEHA']],
+                badmintonSingles: ['NEHA', 'P.POOJITHA', 'SPANDANA', 'RUCHITHA'],
+                tableTennis: [],
+                carrom: [['MANASA', 'SAHITHI'], ['NIROSHA', 'POOJITHA'], ['RUCHITHA', 'BINDHU'], ['HEMASREE', 'KAVYA']],
+                chess: ['ANJALI', 'NIROSHA', 'RUCHITHA']
+            }
+        },
+        PRJ: {
+            boys: {
+                cricket: [
+                    'M. ROHAN', 'T. SAI', 'J. MAHENDRA', 'SHUBHAM', 'SUNDHAR',
+                    'VAARSHIK', 'CHIRAG', 'VINOD', 'TEJA NAIDU', 'KIRAN',
+                    'FAROOQ', 'UDAY KIRAN REDDY', 'PRASANTH', 'ATCHITH', 'SRI CHARAN'
+                ],
+                basketball: [
+                    'VINOD', 'UDAY REDDY', 'GOWTHAM', 'SUNDHAR', 'SUHRIT',
+                    'SUBHAM', 'CHIRAG', 'CHETHAN', 'SASIDHAR', 'PRASANTH'
+                ],
+                volleyball: [
+                    'UDAY REDDY', 'PRASANTH', 'ROHAN', 'MAHENDRA', 'ROHIT JAYARAO',
+                    'SAI', 'VIVEK', 'SAI SUNDAR', 'TARAK', 'GOWTHAM'
+                ],
+                ballBadminton: [],
+                badmintonDoubles: [],
+                badmintonSingles: [],
+                tableTennis: ['GOWTHAM', 'UDAY REDDY', 'SUBHAM', 'SAI', 'PRASANTH'],
+                carrom: [
+                    ['MAHINDRA', 'ROHAN'],
+                    ['VINOD', 'SAI'],
+                    ['TEJA NAIDU', 'JASWANTH'],
+                    ['PRASANTH', 'UDAY REDDY'],
+                    ['DHANUSH.V', 'BALAJI']
+                ],
+                chess: ['JASWANTH', 'UDAY REDDY', 'CHIRAG', 'MAHESH', 'PRASANTH']
+            },
+            girls: {}
+        },
+        SHO: {
+            boys: {
+                cricket: [
+                    'VIVEK', 'SOWMYA VARDHAN', 'SADHVIK', 'HARSHIT', 'VARSHIT',
+                    'PREM', 'KRISHNA CHAITANYA', 'RAKESH', 'AMAN', 'AMRITMAY SINGH',
+                    'TEJA', 'NEWAS', 'ROHAN', 'LIKITH', 'AUGUSTINE'
+                ],
+                basketball: [
+                    'KRISHNA CHAITANYA', 'RAIYAN', 'ROHAN', 'VARSHIT',
+                    'SRIKAR', 'LIKHITH', 'PRASANTH'
+                ],
+                volleyball: [
+                    'AUGUSTINE', 'PREM', 'SATHVIK', 'VIVEK', 'SRIKAR',
+                    'JOY', 'SOHAN', 'ROSHAN', 'JASWANTH', 'VARSHIT'
+                ],
+                ballBadminton: [],
+                badmintonDoubles: [
+                    ['SADWIK', 'SOWMYA'],
+                    ['ROHAN', 'PRASANTH'],
+                    ['MONISH', 'HITESH'],
+                    ['AMAN', 'NISHCHAL']
+                ],
+                badmintonSingles: ['PRASANTH', 'ROHAN', 'DHANA ADITHYA', 'JASWIN'],
+                tableTennis: ['ROHAN', 'YASHWANTH SAI', 'LILADHAR', 'KRISHNA CHAITANYA'],
+                carrom: [
+                    ['CHARAN', 'KARTHIK'],
+                    ['P.S.S JASWANTH', 'VIVEK'],
+                    ['VAIBHAV', 'YASHWANTH'],
+                    ['SUDANSHU', 'DIBYANSHU'],
+                    ['NARASIMHA', 'JASWIN'],
+                    ['RAIYAN', 'SHULIN']
+                ],
+                chess: ['DHANUSH', 'HITESH', 'AKASH', 'VINAY MANOHAR', 'ROHAN']
+            },
+            girls: {
+                cricket: [
+                    'CHANDINI', 'RAMYA', 'NEHA', 'MRUNALINI', 'NAVYA RAM',
+                    'THANU SRI', 'LASYA', 'SAI LAKSHMI', 'NIGAMA', 'VENNELA', 'SUMEERA'
+                ],
+                basketball: [],
+                throwball: [
+                    'RAMYA SRI', 'CHANDINI', 'VIJAYA VINODHINI', 'GRACE', 'NIGAMA',
+                    'MRUNALINI', 'SUMEERA', 'SAHASRA', 'NAVYA SREE', 'LASYA',
+                    'VEDA', 'JHANVI REDDY'
+                ],
+                badmintonDoubles: [
+                    ['SLOKA', 'SAILAKSHMI'],
+                    ['RACHEL', 'JASHVIKA'],
+                    ['MANASA', 'MRUNALINI'],
+                    ['CHANDINI', 'NEHA']
+                ],
+                badmintonSingles: ['SLOKA', 'RACHEL', 'SAI LAKSHMI', 'MANASA'],
+                tableTennis: [],
+                carrom: [
+                    'ASRITAA', 'RAJESHWARI KAMBLE', 'NEHA', 'VENNELA', 'NIGAMA',
+                    'PUJITHA', 'NAVYA RAM', 'SIVANI', 'CHATURYA', 'KUSHMITA', 'J.ASRITHA'
+                ],
+                chess: ['SUMEERA', 'HARSHIYA']
+            }
+        }
+    };
+ 
+    /* ============================================================
+       4) SPORT ORDER + HEADINGS  (o = outdoor, i = indoor; outdoor always first)
+    ============================================================ */
+    const LAYOUT = {
+        boys: [
+            { k: 'cricket',          t: 'CRICKET BOYS',              i: 'cricket',       z: 'o' },
+            { k: 'basketball',       t: 'BASKETBALL BOYS',           i: 'basketball',    z: 'o' },
+            { k: 'volleyball',       t: 'VOLLEYBALL BOYS',           i: 'volleyball',    z: 'o' },
+            { k: 'ballBadminton',    t: 'BALL BADMINTON BOYS',       i: 'ballbadminton', z: 'o' },
+            { k: 'badmintonDoubles', t: 'BADMINTON BOYS - DOUBLES',  i: 'badminton',     z: 'o' },
+            { k: 'badmintonSingles', t: 'BADMINTON BOYS - SINGLES',  i: 'badminton',     z: 'o' },
+            { k: 'tableTennis',      t: 'TABLE TENNIS BOYS',         i: 'tabletennis',   z: 'i' },
+            { k: 'carrom',           t: 'CARROM BOYS',               i: 'carrom',        z: 'i' },
+            { k: 'chess',            t: 'CHESS BOYS',                i: 'chess',         z: 'i' }
+        ],
+        girls: [
+            { k: 'cricket',          t: 'CRICKET GIRLS',             i: 'cricket',       z: 'o' },
+            { k: 'basketball',       t: 'BASKETBALL GIRLS',          i: 'basketball',    z: 'o' },
+            { k: 'throwball',        t: 'THROWBALL GIRLS',           i: 'throwball',     z: 'o' },
+            { k: 'badmintonDoubles', t: 'BADMINTON GIRLS - DOUBLES', i: 'badminton',     z: 'o' },
+            { k: 'badmintonSingles', t: 'BADMINTON GIRLS - SINGLES', i: 'badminton',     z: 'o' },
+            { k: 'tableTennis',      t: 'TABLE TENNIS GIRLS',        i: 'tabletennis',   z: 'i' },
+            { k: 'carrom',           t: 'CARROM GIRLS',              i: 'carrom',        z: 'i' },
+            { k: 'chess',            t: 'CHESS GIRLS',               i: 'chess',         z: 'i' }
+        ]
+    };
+ 
+    /* ============================================================
+       5) BACKGROUND OBJECTS — inline SVG (no images, no emoji: identical on Android + iOS)
+    ============================================================ */
+    const NET = '<path d="M3 8h26v15H3zM3 15.5h26M9.5 8v15M16 8v15M22.5 8v15"/>';
+    const RACKET = '<ellipse cx="16" cy="11" rx="7" ry="9"/><path d="M16 2v28M9 11h14"/>';
+    const ICONS = {
+        cricket: [
+            '<circle cx="16" cy="16" r="11"/><path d="M9 7c5 5 5 13 0 18M23 7c-5 5-5 13 0 18"/>',
+            '<path d="M16 2v9"/><path d="M12 11h8v15a4 4 0 0 1-8 0z"/>',
+            '<path d="M9 9v20M16 9v20M23 9v20M9 6h7M16 6h7"/>'
+        ],
+        basketball: [
+            '<circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4v24M7 7c6 5 6 13 0 18M25 7c-6 5-6 13 0 18"/>',
+            '<ellipse cx="16" cy="9" rx="10" ry="3"/><path d="M7 11l4 15M25 11l-4 15M16 12v15"/>'
+        ],
+        volleyball: [
+            '<circle cx="16" cy="16" r="12"/><path d="M16 4c-2 7 0 13 7 18M5 11c7-1 13 2 16 9M27 12c-6 1-11 5-12 13"/>',
+            NET
+        ],
+        throwball: [
+            '<circle cx="16" cy="16" r="11"/><path d="M5.5 12c7 3 14 3 21 0M5.5 20c7-3 14-3 21 0M16 5v22"/>',
+            NET
+        ],
+        ballbadminton: [
+            '<circle cx="16" cy="16" r="11"/><path stroke-width="3" d="M11 11h.01M16 9h.01M21 11h.01M9 16h.01M16 14h.01M23 16h.01M11 21h.01M16 22h.01M21 21h.01"/>',
+            RACKET
+        ],
+        badminton: [
+            '<path d="M13.5 22L9 7M18.5 22L23 7M16 22V6M9 7c4-3 10-3 14 0"/><circle cx="16" cy="26" r="3.5"/>',
+            RACKET
+        ],
+        tabletennis: [
+            '<circle cx="14" cy="13" r="9"/><path stroke-width="4" d="M21 20l7 7"/>',
+            '<circle cx="16" cy="16" r="6"/><path d="M12 13c1-2 2-2.5 4-2.5"/>'
+        ],
+        carrom: [
+            '<rect x="4" y="4" width="24" height="24" rx="3"/><circle cx="9" cy="9" r="1.8"/><circle cx="23" cy="9" r="1.8"/><circle cx="9" cy="23" r="1.8"/><circle cx="23" cy="23" r="1.8"/><circle cx="16" cy="16" r="4"/>',
+            '<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.2"/>'
+        ],
+        chess: [
+            '<circle cx="16" cy="9" r="4"/><path d="M13 16h6M14 16c0 4-3 6-3 12h10c0-6-3-8-3-12M9 28h14"/>',
+            '<path d="M9 5h3v3h3V5h2v3h3V5h3v8l-3 3v8l3 4H9l3-4v-8l-3-3z"/>',
+            '<circle cx="16" cy="5" r="2"/><path d="M16 8c-6 4-7 8-4 12h8c3-4 2-8-4-12zM11 20h10M13 20l-1 8h8l-1-8M9 28h14"/>'
+        ]
+    };
+ 
+    /* ============================================================
+       6) BUILD THE PAGES
+    ============================================================ */
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+ 
+    function nameHTML(n) {
+        if (Array.isArray(n)) return n.map(nameHTML).join('<span class="tr-and">and</span>');
+        const cap = /\s*\[C\]\s*$/i.test(n);
+        return esc(String(n).replace(/\s*\[C\]\s*$/i, '')) + (cap ? '<span class="tr-cap">C</span>' : '');
+    }
+ 
+    function cardHTML(team, g, sp) {
+        const sq = SQUADS[team.code] && SQUADS[team.code][g];
+        const data = (sq && sq[sp.k]) || [];
+        if (!data.length) {
+            if (sp.z === 'i') return '';
+            return '<div class="tr-card tr-blank"><div class="tr-head">' + sp.t + '</div></div>';
+        }
+        return '<div class="tr-card" data-icon="' + sp.i + '" data-seed="' + team.code + g + sp.k + '">' +
+            '<div class="tr-bg"></div><div class="tr-head">' + sp.t + '</div><div class="tr-line"></div>' +
+            '<ul class="tr-names">' + data.map(n => '<li>' + nameHTML(n) + '</li>').join('') + '</ul></div>';
+    }
+ 
+    function listHTML(team, g) {
+        let html = '', last = '';
+        LAYOUT[g].forEach(sp => {
+            const card = cardHTML(team, g, sp);
+            if (!card) return;
+            if (SHOW_SECTION_LABELS && sp.z !== last) {
+                html += '<div class="tr-sec">' + (sp.z === 'o' ? 'Outdoor' : 'Indoor') + '</div>';
+                last = sp.z;
+            }
+            html += card;
+        });
+        return html;
+    }
+ 
+    roster.querySelectorAll('.logo-viewport').forEach(v => v.remove());   // clears any old blocks
+ 
+    TEAMS_INFO.forEach(team => {
+        const v = document.createElement('div');
+        v.className = 'logo-viewport';
+        v.dataset.team = team.code;
+        v.innerHTML =
+            '<div class="roster-head"><img class="roster-logo" src="' + team.logo + '" alt="">' +
+            '<div class="roster-name">' + team.name + '</div></div>' +
+            '<div class="tr-switch"><button type="button" class="on" data-g="boys">Boys</button>' +
+            '<button type="button" data-g="girls">Girls</button></div>' +
+            '<div class="tr-list is-on" data-g="boys">' + listHTML(team, 'boys') + '</div>' +
+            '<div class="tr-list" data-g="girls">' + listHTML(team, 'girls') + '</div>';
+        roster.appendChild(v);
+    });
+ 
+    /* ============================================================
+       7) RANDOM OBJECTS (seeded, so a box looks the same every time you open it)
+    ============================================================ */
+    function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+    function rng(a) {
+        return function () {
+            a |= 0; a = a + 0x6D2B79F5 | 0;
+            let t = Math.imul(a ^ a >>> 15, 1 | a);
+            t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+            return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+    }
+ 
+    function paintCard(card) {
+        const W = card.offsetWidth, H = card.offsetHeight;
+        if (!W || !H) return;                                  // not visible yet, will paint later
+        const icons = ICONS[card.dataset.icon] || [];
+        if (!icons.length) return;
+        const r = rng(hash(card.dataset.seed) + BG.seed);
+        const x0 = W * BG.zoneLeft / 100, zw = W - x0;
+        const count = Math.max(BG.minObjs, Math.min(BG.maxObjs, Math.round(zw * H / BG.density)));
+        const placed = [];
+        let html = '';
+        for (let n = 0; n < count; n++) {
+            const s = BG.sizeMin + (BG.sizeMax - BG.sizeMin) * Math.pow(r(), BG.sizeSkew);
+            for (let tries = 0; tries < 25; tries++) {
+                const cx = x0 + r() * zw, cy = 4 + r() * (H - 8);
+                if (placed.every(p => Math.hypot(p.x - cx, p.y - cy) > (p.s + s) * 0.55)) {
+                    placed.push({ x: cx, y: cy, s: s });
+                    html += '<svg class="tr-obj" viewBox="0 0 32 32" style="left:' + (cx / W * 100).toFixed(1) + '%;top:' + (cy / H * 100).toFixed(1) +
+                        '%;width:' + s.toFixed(0) + 'px;height:' + s.toFixed(0) + 'px;--o:' + (0.55 + r() * 0.45).toFixed(2) +
+                        ';transform:translate(-50%,-50%) rotate(' + Math.round(r() * 360) + 'deg)">' + icons[Math.floor(r() * icons.length)] + '</svg>';
+                    break;
+                }
+            }
+        }
+        card.querySelector('.tr-bg').innerHTML = html;
+        card.dataset.painted = '1';
+    }
+ 
+    function paintVisible() {
+        roster.querySelectorAll('.logo-viewport.active .tr-list.is-on .tr-card[data-icon]:not([data-painted])').forEach(paintCard);
+    }
+ 
+    /* ============================================================
+       8) BOYS / GIRLS SWITCH + HOOKS
+    ============================================================ */
+    function setGender(g) {
+        roster.querySelectorAll('.tr-switch button').forEach(b => b.classList.toggle('on', b.dataset.g === g));
+        roster.querySelectorAll('.tr-list').forEach(l => l.classList.toggle('is-on', l.dataset.g === g));
+        paintVisible();
+    }
+    roster.addEventListener('click', e => {
+        const b = e.target.closest('.tr-switch button');
+        if (b) setGender(b.dataset.g);
+    });
+ 
+    const enter = document.getElementById('thEnter');
+    if (enter) enter.addEventListener('click', () => { paintVisible(); setTimeout(paintVisible, 150); });
+})();
+</script>
+
 </body>
 
 </html>
