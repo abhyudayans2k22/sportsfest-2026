@@ -4,9 +4,10 @@
 <head>
     <script type="module" src="https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js"></script>
     <script type="module" src="https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/iife/heic-to.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Sports Portal</title>
+    <title>admin Sports Portal</title>
     <style>
         * {
             box-sizing: border-box;
@@ -923,6 +924,10 @@
                 style="width:100%;margin-top:10px;padding:12px;background:#161920;border:1px solid #242936;color:#00ffcc;font-weight:700;border-radius:10px;cursor:pointer;">
                 + Result Only Entry
             </button>
+            <button onclick="openGalleryUploadModal()"
+                style="width:100%;margin-top:10px;padding:12px;background:#161920;border:1px solid #242936;color:#ffcc00;font-weight:700;border-radius:10px;cursor:pointer;">
+                + Upload Gallery Photos
+            </button>
         </div>
 
         <!-- ══════════════ CRICKET ══════════════ -->
@@ -1499,6 +1504,38 @@
             <button class="md-btn ap" id="roPublishBtn" style="width:100%;margin-bottom:10px;font-size:0.95rem;"
                 onclick="publishResultOnly()">Publish Result</button>
             <button class="md-btn cc" style="width:100%;" onclick="closeResultOnlyModal()">← Back to Home</button>
+        </div>
+    </div>
+
+    <!-- GALLERY GITHUB UPLOAD MODAL -->
+    <div class="md-ov" id="galleryUploadMd" style="z-index:1100;">
+        <div class="md-bx" style="max-height:90vh;overflow-y:auto;">
+            <div class="md-ttl" style="color:#ffcc00;">Upload to Gallery</div>
+
+            <label class="md-lbl">GitHub Token </label>
+            <input type="password" id="ghTokenInput" class="md-ipt"
+                placeholder="Paste GitHub PAT (Contents: Read & Write)"
+                style="font-size:0.85rem;font-weight:500;text-align:left;margin-bottom:12px;">
+
+            <label class="md-lbl">Select Photos (HEIC / JPG / PNG / WebP)</label>
+            <input type="file" id="galFilesInput" accept="image/*,.heic,.heif" multiple
+                style="width:100%;background:#13151a;border:1px dashed #2d3345;color:#a0aec0;padding:12px;border-radius:8px;font-size:0.8rem;margin-bottom:12px;">
+
+            <div style="width:100%;height:6px;background:#1f232e;border-radius:3px;overflow:hidden;margin-bottom:8px;">
+                <div id="galUploadBar" style="height:100%;width:0%;background:#ffcc00;transition:width 0.3s ease;"></div>
+            </div>
+            <div id="galUploadStatus"
+                style="font-size:0.78rem;color:#a0aec0;text-align:center;margin-bottom:10px;min-height:18px;">
+                Full resolution · HEIC → JPEG · Max 500 KB each
+            </div>
+            <div id="galUploadLog"
+                style="max-height:160px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-size:0.74rem;">
+            </div>
+
+            <button class="md-btn ap" id="galUploadBtn" style="width:100%;margin-bottom:10px;background:#ffcc00;"
+                onclick="uploadGalleryPhotosToGitHub()">Convert &amp; Upload</button>
+            <button class="md-btn cc" id="galCloseBtn" style="width:100%;"
+                onclick="closeGalleryUploadModal()">← Back to Home</button>
         </div>
     </div>
 
@@ -3086,6 +3123,272 @@
             } catch (e) {
                 alert('Failed to publish: ' + e.message);
             }
+        };
+
+        // ─── GITHUB GALLERY UPLOADER (HEIC -> JPEG, FULL RES, MAX 500 KB, FAST BATCH) ───
+        const GH_OWNER  = 'abhyudayans2k22';
+        const GH_REPO   = 'sportsfest-2026';
+        const GH_FOLDER = 'photos';
+        const GH_BRANCH = 'main';
+        const GAL_MAX_BYTES = 500 * 1024; // 500 KB cap
+
+        let galUploading = false;
+
+        window.openGalleryUploadModal = function () {
+            const savedToken = localStorage.getItem('gh_gallery_token') || '';
+            const tokInput = document.getElementById('ghTokenInput');
+            if (tokInput) tokInput.value = savedToken;
+            document.getElementById('galFilesInput').value = '';
+            document.getElementById('galUploadBar').style.width = '0%';
+            document.getElementById('galUploadStatus').textContent = 'Full resolution · HEIC → JPEG · Max 500 KB each';
+            document.getElementById('galUploadLog').innerHTML = '';
+            document.getElementById('galleryUploadMd').style.display = 'flex';
+        };
+
+        window.closeGalleryUploadModal = function () {
+            if (galUploading) return;
+            document.getElementById('galleryUploadMd').style.display = 'none';
+        };
+
+        function addGalLog(text, color = '#a0aec0') {
+            const log = document.getElementById('galUploadLog');
+            const row = document.createElement('div');
+            row.style.cssText = `background:#13151a;border:1px solid #1f232e;padding:6px 8px;border-radius:6px;color:${color};word-break:break-word;`;
+            row.textContent = text;
+            log.prepend(row);
+            return row;
+        }
+
+        function blobToImage(blob) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(blob);
+                const img = new Image();
+                img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+                img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Image decode failed')); };
+                img.src = url;
+            });
+        }
+
+        function canvasToJpegBlob(canvas, quality) {
+            return new Promise((resolve, reject) => {
+                canvas.toBlob(b => b ? resolve(b) : reject(new Error('JPEG encode failed')), 'image/jpeg', quality);
+            });
+        }
+
+        function blobToBase64(blob) {
+            return new Promise((resolve, reject) => {
+                const r = new FileReader();
+                r.onload = () => resolve(r.result.split(',')[1]);
+                r.onerror = () => reject(new Error('Base64 read failed'));
+                r.readAsDataURL(blob);
+            });
+        }
+
+        async function convertAndCapTo500KB(file) {
+            const isHeicExt = /\.(heic|heif)$/i.test(file.name);
+            let sourceBlob = file;
+            let wasHeic = false;
+
+            let isHeicBytes = false;
+            if (window.HeicTo && typeof window.HeicTo.isHeic === 'function') {
+                try { isHeicBytes = await window.HeicTo.isHeic(file); } catch (e) {}
+            }
+
+            if (isHeicBytes || isHeicExt) {
+                wasHeic = true;
+                if (window.HeicTo) {
+                    sourceBlob = await window.HeicTo({ blob: file, type: 'image/jpeg', quality: 0.85 });
+                }
+            }
+
+            // Already JPEG & under 500 KB -> skip canvas completely (instant)
+            const isAlreadyJpeg = sourceBlob.type === 'image/jpeg' || (!wasHeic && /\.(jpe?g)$/i.test(file.name));
+            if (isAlreadyJpeg && sourceBlob.size <= GAL_MAX_BYTES) {
+                let dims = '';
+                try {
+                    const probe = await blobToImage(sourceBlob);
+                    dims = `${probe.naturalWidth}×${probe.naturalHeight}`;
+                } catch (e) {}
+                return { blob: sourceBlob, dims };
+            }
+
+            // Full original resolution + fast 1-to-4 step quality search
+            const img = await blobToImage(sourceBlob);
+            const w = img.naturalWidth, h = img.naturalHeight;
+            const origDims = `${w}×${h}`;
+
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            async function fastCapUnder500KB(targetW, targetH) {
+                canvas.width = targetW;
+                canvas.height = targetH;
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, targetW, targetH);
+                ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                let lo = 0.25, hi = 0.92;
+                let guess = sourceBlob.size > 3000000 ? 0.65 : sourceBlob.size > 1200000 ? 0.78 : 0.86;
+                let best = null;
+
+                for (let step = 0; step < 4; step++) {
+                    const q = step === 0 ? guess : (lo + hi) / 2;
+                    const candidate = await canvasToJpegBlob(canvas, q);
+                    if (candidate.size <= GAL_MAX_BYTES) {
+                        best = candidate;
+                        if (candidate.size >= 380 * 1024) break; // sweet spot reached early
+                        lo = q;
+                    } else {
+                        hi = q;
+                    }
+                }
+
+                if (!best) {
+                    const minBlob = await canvasToJpegBlob(canvas, 0.25);
+                    if (minBlob.size <= GAL_MAX_BYTES) best = minBlob;
+                }
+                return best;
+            }
+
+            let finalBlob = await fastCapUnder500KB(w, h);
+            let finalW = w, finalH = h;
+
+            // Fallback only if ultra-high-res (e.g. 48MP) still exceeds 500 KB at q=0.25
+            while (!finalBlob && finalW > 1200 && finalH > 1200) {
+                finalW = Math.round(finalW * 0.82);
+                finalH = Math.round(finalH * 0.82);
+                finalBlob = await fastCapUnder500KB(finalW, finalH);
+            }
+            if (!finalBlob) finalBlob = await canvasToJpegBlob(canvas, 0.25);
+
+            canvas.width = 0;
+            canvas.height = 0;
+
+            const dims = (finalW === w && finalH === h) ? origDims : `${finalW}×${finalH} (from ${origDims})`;
+            return { blob: finalBlob, dims };
+        }
+
+        async function ghApi(path, token, method = 'GET', body = null) {
+            const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}${path}`;
+            const opts = {
+                method,
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Accept': 'application/vnd.github+json'
+                }
+            };
+            if (body) {
+                opts.headers['Content-Type'] = 'application/json';
+                opts.body = JSON.stringify(body);
+            }
+            const resp = await fetch(url, opts);
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) throw new Error(data.message || `GitHub HTTP ${resp.status}`);
+            return data;
+        }
+
+        window.uploadGalleryPhotosToGitHub = async function () {
+            if (galUploading) return;
+
+            const token = document.getElementById('ghTokenInput').value.trim();
+            if (!token) { alert('Please enter your GitHub Token first.'); return; }
+            localStorage.setItem('gh_gallery_token', token);
+
+            const files = document.getElementById('galFilesInput').files;
+            if (!files || !files.length) { alert('Please select at least one photo.'); return; }
+
+            galUploading = true;
+            const btn = document.getElementById('galUploadBtn');
+            const closeBtn = document.getElementById('galCloseBtn');
+            const statusEl = document.getElementById('galUploadStatus');
+            const barEl = document.getElementById('galUploadBar');
+            btn.disabled = true; closeBtn.disabled = true;
+            btn.style.opacity = '0.5';
+            document.getElementById('galUploadLog').innerHTML = '';
+
+            const batchTs = Date.now();
+            const uploadedBlobs = [];
+            let doneCount = 0;
+            let tokenError = null;
+
+            async function processOne(i) {
+                if (tokenError) return;
+                const file = files[i];
+                const num = String(i + 1).padStart(2, '0');
+                const origKB = Math.round(file.size / 1024);
+
+                try {
+                    const { blob, dims } = await convertAndCapTo500KB(file);
+                    const finalKB = Math.round(blob.size / 1024);
+                    const cleanBase = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 24) || 'photo';
+                    const outName = `${batchTs}_${num}_${cleanBase}.jpg`;
+                    const b64 = await blobToBase64(blob);
+
+                    const res = await ghApi('/git/blobs', token, 'POST', { content: b64, encoding: 'base64' });
+                    uploadedBlobs.push({ outName, sha: res.sha });
+                    addGalLog(`✓ ${file.name} (${origKB} KB) → ${outName} · ${dims} · ${finalKB} KB`, '#00ffcc');
+                } catch (err) {
+                    console.error(err);
+                    if (/not accessible|bad credentials|403|401/i.test(err.message)) tokenError = err.message;
+                    addGalLog(`✗ ${file.name}: ${err.message}`, '#ef4444');
+                }
+
+                doneCount++;
+                statusEl.textContent = `Uploaded ${doneCount}/${files.length} files...`;
+                barEl.style.width = `${Math.round((doneCount / files.length) * 85)}%`;
+            }
+
+            try {
+                // Upload 3 photos in parallel
+                const CONCURRENCY = 3;
+                let cursor = 0;
+                const workers = Array.from({ length: Math.min(CONCURRENCY, files.length) }, async () => {
+                    while (cursor < files.length && !tokenError) {
+                        const idx = cursor++;
+                        await processOne(idx);
+                    }
+                });
+                await Promise.all(workers);
+
+                // Commit all uploaded photos in ONE single commit
+                if (uploadedBlobs.length > 0 && !tokenError) {
+                    statusEl.textContent = `Saving ${uploadedBlobs.length} photo(s) in 1 commit...`;
+                    const refData = await ghApi(`/git/ref/heads/${GH_BRANCH}`, token);
+                    const latestCommitSha = refData.object.sha;
+                    const commitData = await ghApi(`/git/commits/${latestCommitSha}`, token);
+
+                    const treeRes = await ghApi('/git/trees', token, 'POST', {
+                        base_tree: commitData.tree.sha,
+                        tree: uploadedBlobs.map(b => ({
+                            path: `${GH_FOLDER}/${b.outName}`,
+                            mode: '100644',
+                            type: 'blob',
+                            sha: b.sha
+                        }))
+                    });
+
+                    const newCommit = await ghApi('/git/commits', token, 'POST', {
+                        message: `Upload ${uploadedBlobs.length} gallery photo(s)`,
+                        tree: treeRes.sha,
+                        parents: [latestCommitSha]
+                    });
+
+                    await ghApi(`/git/refs/heads/${GH_BRANCH}`, token, 'PATCH', { sha: newCommit.sha });
+                    barEl.style.width = '100%';
+                    statusEl.textContent = `Finished: ${uploadedBlobs.length}/${files.length} saved to /${GH_FOLDER}`;
+                } else {
+                    barEl.style.width = '100%';
+                    statusEl.textContent = tokenError ? 'Token permission error — see red box below' : 'No photos uploaded';
+                }
+            } catch (err) {
+                console.error(err);
+                addGalLog(`✗ Commit failed: ${err.message}`, '#ef4444');
+                statusEl.textContent = 'Upload failed';
+            }
+
+            btn.disabled = false; closeBtn.disabled = false;
+            btn.style.opacity = '1';
+            galUploading = false;
         };
 
         renderHistory();
