@@ -5466,6 +5466,200 @@ body.perf-mode .page-refresh-btn {
 
 #appLoader .ld-sil  { filter: brightness(0); }                                   /* full black silhouette */
 #appLoader .ld-fill { clip-path: inset(100% 0 0 0); -webkit-clip-path: inset(100% 0 0 0); }  /* real logo, revealed bottom to top */
+
+        /* ============================================================
+           LOW-END NAV ROW (Live + Fixtures side by side)
+        ============================================================ */
+        body.perf-mode .perf-nav-row {
+            display: flex;
+            flex-direction: row;
+            gap: 8px;
+            flex: 1 1 0;
+            min-height: 0;
+            width: 100%;
+        }
+
+        body.perf-mode .perf-nav-row .perf-nav-box {
+            width: auto;
+            height: 100%;
+        }
+
+        /* ============================================================
+           FIXTURES PAGE STYLES
+        ============================================================ */
+        #fixtures {
+            background: #000000;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        #fixtures * {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        #fixtures *::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        #fixtures .fixtures-head {
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 15px 20px 6px 20px;
+            z-index: 5;
+        }
+
+        #fixtures .fixtures-big-title {
+            font-family: 'Archivo', 'Arial Black', Impact, sans-serif;
+            font-style: italic;
+            font-weight: 900;
+            font-stretch: 125%;
+            font-size: clamp(22px, 6.8vw, 44px);
+            letter-spacing: -0.02em;
+            line-height: 0.88;
+            color: #e9e6d6;
+            text-transform: uppercase;
+            text-align: left;
+            white-space: nowrap;
+            min-height: 59px;
+            display: flex;
+            align-items: center;
+            transform: skewX(-3deg);
+            transform-origin: left center;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        #fixtures .fx-date-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 46px;
+            margin-top: 12px;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            backdrop-filter: blur(18px) saturate(140%);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        body.perf-mode #fixtures .fx-date-bar {
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        #fixtures .fx-date-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: opacity 0.2s ease, transform 0.12s ease, background 0.2s ease;
+        }
+
+        #fixtures .fx-date-btn:active {
+            transform: scale(0.9);
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        #fixtures .fx-date-btn:disabled {
+            opacity: 0.24;
+            pointer-events: none;
+        }
+
+        #fixtures .fx-date-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        #fixtures .fx-date-label {
+            font-family: 'Oswald', 'Impact', 'Arial Narrow', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffffff;
+            user-select: none;
+        }
+
+        #fixtures .fixtures-scroll {
+            position: relative;
+            flex: 1 1 0;
+            min-height: 0;
+            width: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            padding: 16px 20px 140px 20px;
+        }
+
+        #fixtures .fixtures-scroll.has-multi {
+            padding-bottom: 36vh;
+        }
+
+        #fixtures .fx-stack-list {
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        #fixtures .fx-photo-card {
+            position: -webkit-sticky;
+            position: sticky;
+            top: calc(var(--fx-idx, 0) * 14px);
+            z-index: calc(var(--fx-idx, 0) + 1);
+            width: 100%;
+            border-radius: 22px;
+            overflow: hidden;
+            background: #0d0d10;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.8), 0 18px 40px rgba(0, 0, 0, 0.75);
+            transform-origin: center top;
+            will-change: transform, filter;
+        }
+
+        #fixtures .fx-photo-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        #fixtures .fx-empty-msg {
+            text-align: center;
+            margin-top: 90px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.32);
+        }
     </style>
 
     <script defer src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
@@ -5590,7 +5784,7 @@ body.perf-mode .page-refresh-btn {
         addImg('logo/Oriental-circular-pattern-round-baroque-frame-machine-embroidery-design-removebg-preview.png', 1, false);
         addImg('page%20background/live%20page%20background.jpg', 1, false); // live page background
         if (perf) {                                                         // low-end menu pictures
-            ['background/HOME.jpg', 'background/LIVE.jpg',
+            ['background/HOME.jpg', 'background/LIVE.jpg', 'background/FIXTURE.jpg',
              'background/RESULT.jpg', 'background/STANDINGS.jpg',
              'background/TEAMS.jpg', 'background/GALLERY.jpg'
             ].forEach(function (p) { addImg(p, 1, false); });
@@ -5745,10 +5939,11 @@ body.perf-mode .page-refresh-btn {
             <ul class="menu-list">
                 <li class="menu-item active-link" data-target="home" data-index="0">Home</li>
                 <li class="menu-item" data-target="live" data-index="1">Live</li>
-                <li class="menu-item" data-target="results" data-index="2">Results</li>
-                <li class="menu-item" data-target="standings" data-index="3">Standings</li>
-                <li class="menu-item" data-target="teams" data-index="4">Teams</li>
-                <li class="menu-item" data-target="gallery" data-index="5">Gallery</li>
+                <li class="menu-item" data-target="fixtures" data-index="2">Fixtures</li>
+                <li class="menu-item" data-target="results" data-index="3">Results</li>
+                <li class="menu-item" data-target="standings" data-index="4">Standings</li>
+                <li class="menu-item" data-target="teams" data-index="5">Teams</li>
+                <li class="menu-item" data-target="gallery" data-index="6">Gallery</li>
             </ul>
         </nav>
 
@@ -5757,19 +5952,24 @@ body.perf-mode .page-refresh-btn {
             <button type="button" class="perf-nav-box active" data-index="0" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/HOME.jpg');">
                 <span class="perf-nav-label">Home</span>
             </button>
-            <button type="button" class="perf-nav-box" data-index="1" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/LIVE.jpg');">
-                <span class="perf-nav-label">Live</span>
-            </button>
-            <button type="button" class="perf-nav-box" data-index="2" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/RESULT.jpg');">
+            <div class="perf-nav-row">
+                <button type="button" class="perf-nav-box" data-index="1" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/LIVE.jpg');">
+                    <span class="perf-nav-label">Live</span>
+                </button>
+                <button type="button" class="perf-nav-box" data-index="2" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/FIXTURE.jpg');">
+                    <span class="perf-nav-label">Fixtures</span>
+                </button>
+            </div>
+            <button type="button" class="perf-nav-box" data-index="3" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/RESULT.jpg');">
                 <span class="perf-nav-label">Results</span>
             </button>
-            <button type="button" class="perf-nav-box" data-index="3" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/STANDINGS.jpg');">
+            <button type="button" class="perf-nav-box" data-index="4" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/STANDINGS.jpg');">
                 <span class="perf-nav-label">Standings</span>
             </button>
-            <button type="button" class="perf-nav-box" data-index="4" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/TEAMS.jpg');">
+            <button type="button" class="perf-nav-box" data-index="5" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/TEAMS.jpg');">
                 <span class="perf-nav-label">Teams</span>
             </button>
-            <button type="button" class="perf-nav-box" data-index="5" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/GALLERY.jpg');">
+            <button type="button" class="perf-nav-box" data-index="6" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/GALLERY.jpg');">
                 <span class="perf-nav-label">Gallery</span>
             </button>
         </div>
@@ -5838,7 +6038,7 @@ body.perf-mode .page-refresh-btn {
                                     </div>
 
                                     <p class="fest-paragraph">
-                                        The worst Batch in the History of GEMS is here to organize the BEST Sports Fest
+                                        We ABHYUDAYANS, with the support of all other batches are honored to organize the BEST Sports Fest
                                         Ever.
                                         Experience the pinnacle of campus sports. Join us as our athletes compete for
                                         glory across
@@ -5848,11 +6048,12 @@ body.perf-mode .page-refresh-btn {
                                     </p>
 
                                     <p class="fest-paragraph" style="margin-bottom:0;">
-                                        Annual Sports Fest is back to bring the heat! From the first serve to the final
+                                        Its that time of the year,
+                                        Lakshya Annual Sports Fest is back to here the heat! From the first serve to the final
                                         wicket,
                                         come support your teams and cheer for your friends. This page is your central
                                         hub for all
-                                        live rankings and match results. Grab your gear, find your squad, and let's make
+                                        live scores, standings and match results. Grab your gear, find your squad, and let's make
                                         some
                                         memories on the field !!!
                                     </p>
@@ -5864,7 +6065,7 @@ body.perf-mode .page-refresh-btn {
                                 <div class="stats-flip-section" id="statsFlipSection">
                                     <div class="stats-flip-grid">
                                         <div class="stat-item">
-                                            <div class="flip-row" data-value="200"></div>
+                                            <div class="flip-row" data-value="293"></div>
                                             <div class="stat-label">Players</div>
                                         </div>
                                         <div class="stat-item">
@@ -5887,61 +6088,61 @@ body.perf-mode .page-refresh-btn {
 
                                 <div class="showcase-carousel-wrapper">
                                     <div class="showcase-track">
-                                        <div class="showcase-item logo-gems" onclick="navigateToPage(4)"
+                                        <div class="showcase-item logo-gems" onclick="navigateToPage(5)"
                                             style="cursor:pointer;"><img
                                                 src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/GEMS.PNG"
                                                 alt="GEMS College"></div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(0);; },400);"
+                                            onclick="navigateToPage(5); setTimeout(()=>{ window.selectTeamFromHome(0);; },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/ABH.PNG" alt="ABH">
                                         </div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(1); },400);"
+                                            onclick="navigateToPage(5); setTimeout(()=>{ window.selectTeamFromHome(1); },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/VYV.PNG" alt="VYV">
                                         </div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(2); },400);"
+                                            onclick="navigateToPage(5); setTimeout(()=>{ window.selectTeamFromHome(2); },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/ADH.PNG" alt="ADH">
                                         </div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(3); },400);"
+                                            onclick="navigateToPage(5); setTimeout(()=>{ window.selectTeamFromHome(3); },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/PRJ.PNG" alt="PRJ">
                                         </div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ window.selectTeamFromHome(4); },400);"
+                                            onclick="navigateToPage(5); setTimeout(()=>{ window.selectTeamFromHome(4); },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/SHO.PNG" alt="SHO">
                                         </div>
-                                        <div class="showcase-item logo-gems" onclick="navigateToPage(4)"
+                                        <div class="showcase-item logo-gems" onclick="navigateToPage(5)"
                                             style="cursor:pointer;"><img
                                                 src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/GEMS.PNG"
                                                 alt="GEMS College"></div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ document.getElementById('teamsLogoSlider').scrollTo({left:0,behavior:'smooth'}); },400);"
+                                            onclick="navigateToPage(5); setTimeout(()=>{ document.getElementById('teamsLogoSlider').scrollTo({left:0,behavior:'smooth'}); },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/ABH.PNG" alt="ABH">
                                         </div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth,behavior:'smooth'}); },400);"
+                                            onclick="navigateToPage(5); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth,behavior:'smooth'}); },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/VYV.PNG" alt="VYV">
                                         </div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth*2,behavior:'smooth'}); },400);"
+                                            onclick="navigateToPage(5); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth*2,behavior:'smooth'}); },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/ADH.PNG" alt="ADH">
                                         </div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth*3,behavior:'smooth'}); },400);"
+                                            onclick="navigateToPage(5); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth*3,behavior:'smooth'}); },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/PRJ.PNG" alt="PRJ">
                                         </div>
                                         <div class="showcase-item"
-                                            onclick="navigateToPage(4); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth*4,behavior:'smooth'}); },400);"
+                                            onclick="navigateToPage(5); setTimeout(()=>{ const s=document.getElementById('teamsLogoSlider'); s.scrollTo({left:s.offsetWidth*4,behavior:'smooth'}); },400);"
                                             style="cursor:pointer;"><img
                                                 src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/SHO.PNG" alt="SHO">
                                         </div>
@@ -5951,44 +6152,7 @@ body.perf-mode .page-refresh-btn {
                                     style="text-align:center; color:rgba(255,255,255,0.18); font-size:0.72rem; letter-spacing:2.5px; text-transform:uppercase; margin-top:50px; font-family:system-ui,sans-serif; font-weight:500;">
                                     website made by abhyudayans</p>
 
-                                    <!-- TEMP TEST TOGGLE: REMOVE LATER -->
-                                <div style="display:flex; justify-content:center; margin-top:24px;">
-                                    <button id="perfModeTestToggle" type="button"
-                                        style="touch-action:manipulation; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.22); color:#ffffff; padding:10px 18px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; cursor:pointer;">
-                                        Mode: Loading...
-                                    </button>
-                                </div>
-                                <script>
-                                    (function () {
-                                        const btn = document.getElementById('perfModeTestToggle');
-                                        if (!btn) return;
-
-                                        function syncLabel() {
-                                            const isPerf = document.body.classList.contains('perf-mode');
-                                            btn.textContent = isPerf ? 'Perf Mode (Low-End): ON' : 'Perf Mode (Main): OFF';
-                                            btn.style.borderColor = isPerf ? '#FFCC00' : 'rgba(255,255,255,0.22)';
-                                            btn.style.color = isPerf ? '#FFCC00' : '#ffffff';
-                                        }
-
-                                        btn.addEventListener('click', function () {
-                                            const wasPerf = document.body.classList.contains('perf-mode');
-                                            document.body.classList.toggle('perf-mode');
-                                            syncLabel();
-
-                                            // Re-sync Home page transforms & restart 3D idle loop when switching back to Main mode
-                                            if (typeof updateScrollTransformations === 'function') {
-                                                updateScrollTransformations();
-                                            }
-                                            if (wasPerf && typeof updateLogoIdleMovement === 'function') {
-                                                requestAnimationFrame(updateLogoIdleMovement);
-                                            }
-                                        });
-
-                                        syncLabel();
-                                    })();
-                                </script>
-                                <!-- /TEMP TEST TOGGLE -->
-
+                                    
                             </div>
                         </div>
                     </div>
@@ -6325,7 +6489,31 @@ body.perf-mode .page-refresh-btn {
                 </section><!-- /live -->
 
                 <!-- ================================================
-                     PAGE 2 — INTEGRATED RESULTS
+                     PAGE 2 — FIXTURES
+                ================================================ -->
+                <section class="page-view" id="fixtures">
+                    <div class="fixtures-head">
+                        <h1 class="fixtures-big-title">FIXTURES</h1>
+                        <div class="fx-date-bar">
+                            <button type="button" class="fx-date-btn" id="fxPrevDateBtn" aria-label="Previous date">
+                                <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+                            </button>
+                            <span class="fx-date-label" id="fxDateLabel">4th Dec</span>
+                            <button type="button" class="fx-date-btn" id="fxNextDateBtn" aria-label="Next date">
+                                <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="fixtures-scroll" id="fixturesScroll">
+                        <div class="fx-stack-list" id="fixturesStackList">
+                            <div class="fx-empty-msg">Loading fixtures...</div>
+                        </div>
+                    </div>
+                </section><!-- /fixtures -->
+
+                <!-- ================================================
+                     PAGE 3 — INTEGRATED RESULTS
                 ================================================ -->
                                <section class="page-view results-v2" id="results">
 
@@ -6656,9 +6844,9 @@ body.perf-mode .page-refresh-btn {
             document.querySelectorAll('.menu-item.active-link').forEach(item => {
                 item.classList.remove('active-link');
             });
-            menuItems[targetIndex].classList.add('active-link');
-            document.querySelectorAll('.perf-nav-box').forEach((box, i) => {
-                box.classList.toggle('active', i === targetIndex);
+            if (menuItems[targetIndex]) menuItems[targetIndex].classList.add('active-link');
+            document.querySelectorAll('.perf-nav-box').forEach((box) => {
+                box.classList.toggle('active', parseInt(box.getAttribute('data-index'), 10) === targetIndex);
             });
 
             currentIndex = targetIndex;
@@ -6666,7 +6854,7 @@ body.perf-mode .page-refresh-btn {
 
             const pageTitleLabel = document.getElementById('pageTitleLabel');
             if (pageTitleLabel) {
-                const titles = ['', '', '', '', '', 'Gallery'];
+                const titles = ['', '', '', '', '', '', 'Gallery'];
                 const title = titles[targetIndex] || '';
                 pageTitleLabel.textContent = title;
                 if (title) {
@@ -6675,6 +6863,8 @@ body.perf-mode .page-refresh-btn {
                     pageTitleLabel.classList.remove('visible');
                 }
             }
+
+            
 
             if (!isPerfMode) {
                 if (targetIndex === 0) {
@@ -6706,14 +6896,14 @@ body.perf-mode .page-refresh-btn {
                 appWrapper.classList.remove('menu-open');
             }
 
-            if (targetIndex === 4) {
+            if (targetIndex === 5) {
                 window.dispatchEvent(new Event('resize'));
                 if (typeof window.resetTeamsIntro === 'function') {
                     window.resetTeamsIntro();
                 }
             }
 
-            if (targetIndex === 3) {
+            if (targetIndex === 4) {
                 setTimeout(() => {
                     if (typeof window.centerStandingsOnTitle === 'function') {
                         window.centerStandingsOnTitle();
@@ -6721,7 +6911,7 @@ body.perf-mode .page-refresh-btn {
                 }, 50);
             }
 
-            if (targetIndex === 5) {
+            if (targetIndex === 6) {
                 if (typeof window.startGalleryIntro === 'function') {
                     window.startGalleryIntro();
                 }
@@ -7914,7 +8104,7 @@ body.perf-mode .page-refresh-btn {
     /* when you leave the Teams page, reset it after the page-slide finished */
     let leftAt = 0;
     setInterval(() => {
-        const here = (typeof currentIndex === 'undefined') ? true : currentIndex === 4;
+        const here = (typeof currentIndex === 'undefined') ? true : currentIndex === 5;
         if (here) { leftAt = 0; return; }
         if (!leftAt) { leftAt = Date.now(); return; }
         if (Date.now() - leftAt > 1700 && (jerseyTop || rosterOpen)) resetHub();
@@ -9778,7 +9968,7 @@ window.setResultsDefaultBg = function (on) {
         });
 
         window.addEventListener('appPageChanged', (e) => {
-            if (e.detail.index === 2 || e.detail.index === 3) {
+            if (e.detail.index === 3 || e.detail.index === 4) {
                 loadArchiveOnce(false);
             }
         });
@@ -10969,6 +11159,223 @@ body.perf-mode #teams .tr-switch {
     if (enter) enter.addEventListener('click', () => { paintVisible(); setTimeout(paintVisible, 150); });
 })();
 </script>
+
+<!-- ============================================================
+         FIXTURES PAGE SCRIPT
+    ============================================================ -->
+    <script>
+    (function () {
+        const OWNER = 'abhyudayans2k22';
+        const REPO = 'sportsfest-2026';
+        const FOLDER = 'assets/fixtures';
+        const BRANCH = 'main';
+        const API_URL = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FOLDER}?ref=${BRANCH}`;
+        const CACHE_KEY = 'fixtures_file_cache_v1';
+        const VALID_EXT = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
+
+        const dateLabel = document.getElementById('fxDateLabel');
+        const prevBtn = document.getElementById('fxPrevDateBtn');
+        const nextBtn = document.getElementById('fxNextDateBtn');
+        const scrollEl = document.getElementById('fixturesScroll');
+        const listEl = document.getElementById('fixturesStackList');
+        if (!dateLabel || !prevBtn || !nextBtn || !scrollEl || !listEl) return;
+
+        let byDay = {};
+        let availableDays = [4];
+        let activeDay = 4;
+        let lastFetch = 0;
+        let stackTicking = false;
+
+        function formatDecDate(day) {
+            const m100 = day % 100;
+            let suf = 'th';
+            if (m100 < 11 || m100 > 13) {
+                if (day % 10 === 1) suf = 'st';
+                else if (day % 10 === 2) suf = 'nd';
+                else if (day % 10 === 3) suf = 'rd';
+            }
+            return `${day}${suf} Dec`;
+        }
+
+        function updateStackDepth() {
+            stackTicking = false;
+            const cards = listEl.querySelectorAll('.fx-photo-card');
+            if (!cards.length) return;
+
+            if (document.body.classList.contains('perf-mode')) {
+                cards.forEach(c => {
+                    c.style.transform = '';
+                    c.style.filter = '';
+                });
+                return;
+            }
+
+            const baseTop = scrollEl.getBoundingClientRect().top;
+            cards.forEach((card, i) => {
+                const next = cards[i + 1];
+                if (!next) {
+                    card.style.transform = 'scale(1)';
+                    card.style.filter = 'brightness(1)';
+                    return;
+                }
+                const curTop = card.getBoundingClientRect().top - baseTop;
+                const nextTop = next.getBoundingClientRect().top - baseTop;
+                const h = Math.max(card.offsetHeight, 1);
+                // 0 when sitting normally in list, 1 when next card has stacked over it
+                const progress = Math.max(0, Math.min(1, 1 - (nextTop - curTop - 14) / h));
+                const sc = 1 - progress * 0.055;
+                const br = 1 - progress * 0.35;
+                card.style.transform = `scale(${sc.toFixed(4)})`;
+                card.style.filter = `brightness(${br.toFixed(3)})`;
+            });
+        }
+
+        scrollEl.addEventListener('scroll', () => {
+            if (!stackTicking) {
+                stackTicking = true;
+                requestAnimationFrame(updateStackDepth);
+            }
+        }, { passive: true });
+
+        function renderDateBar() {
+            const idx = availableDays.indexOf(activeDay);
+            dateLabel.textContent = formatDecDate(activeDay);
+            prevBtn.disabled = idx <= 0;
+            nextBtn.disabled = idx === -1 || idx >= availableDays.length - 1;
+        }
+
+        function renderDayFixtures() {
+            renderDateBar();
+            const files = byDay[activeDay] || [];
+            scrollEl.scrollTop = 0;
+
+            if (!files.length) {
+                scrollEl.classList.remove('has-multi');
+                listEl.innerHTML = '<div class="fx-empty-msg">Dropping soon</div>';
+                return;
+            }
+
+            scrollEl.classList.toggle('has-multi', files.length > 1);
+            listEl.innerHTML = '';
+
+            files.forEach((file, idx) => {
+                const name = encodeURIComponent(file.name);
+                const cdnUrl = `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FOLDER}/${name}`;
+                const rawUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}@${BRANCH}/${FOLDER}/${name}`;
+
+                const card = document.createElement('div');
+                card.className = 'fx-photo-card';
+                card.style.setProperty('--fx-idx', Math.min(idx, 6));
+
+                const img = document.createElement('img');
+                img.alt = `${formatDecDate(activeDay)} Fixture ${idx + 1}`;
+                img.draggable = false;
+                img.src = cdnUrl;
+                img.onerror = function () {
+                    if (this.src !== rawUrl) this.src = rawUrl;
+                };
+                img.onload = function () {
+                    requestAnimationFrame(updateStackDepth);
+                };
+
+                card.appendChild(img);
+                listEl.appendChild(card);
+            });
+
+            requestAnimationFrame(updateStackDepth);
+        }
+
+        async function fetchFixtureFiles() {
+            let cached = null;
+            try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
+
+            try {
+                const res = await fetch(API_URL);
+                if (!res.ok) throw new Error('GitHub ' + res.status);
+                const data = await res.json();
+                const files = Array.isArray(data)
+                    ? data.filter(f => f && f.name).map(f => ({ name: f.name }))
+                    : [];
+                try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), files })); } catch (e) {}
+                return files;
+            } catch (err) {
+                if (cached && Array.isArray(cached.files)) return cached.files;
+                return [];
+            }
+        }
+
+        async function loadFixtures(force) {
+            const now = Date.now();
+            if (!force && now - lastFetch < 15000) return;
+            lastFetch = now;
+
+            const files = await fetchFixtureFiles();
+            const imageFiles = files.filter(file => {
+                const dot = file.name.lastIndexOf('.');
+                return dot > -1 && VALID_EXT.includes(file.name.substring(dot).toLowerCase());
+            });
+
+            // Ascending natural sort: 1 before 2 before 10, a before b
+            imageFiles.sort((a, b) =>
+                a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' })
+            );
+
+            byDay = {};
+            let maxDay = 4;
+            let hasAnyDated = false;
+
+            imageFiles.forEach(file => {
+                const m = file.name.match(/^(\d{2})/);
+                if (!m) return;
+                const d = parseInt(m[1], 10);
+                if (d < 4 || d > 31) return;
+                hasAnyDated = true;
+                if (d > maxDay) maxDay = d;
+                if (!byDay[d]) byDay[d] = [];
+                byDay[d].push(file);
+            });
+
+            availableDays = [];
+            const endDay = hasAnyDated ? maxDay : 4;
+            for (let d = 4; d <= endDay; d++) {
+                availableDays.push(d);
+            }
+
+            if (!availableDays.includes(activeDay)) {
+                activeDay = 4;
+            }
+            renderDayFixtures();
+        }
+
+        prevBtn.addEventListener('click', () => {
+            const idx = availableDays.indexOf(activeDay);
+            if (idx > 0) {
+                activeDay = availableDays[idx - 1];
+                renderDayFixtures();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            const idx = availableDays.indexOf(activeDay);
+            if (idx > -1 && idx < availableDays.length - 1) {
+                activeDay = availableDays[idx + 1];
+                renderDayFixtures();
+            }
+        });
+
+        window.addEventListener('appPageChanged', (e) => {
+            if (e.detail.index === 2) {
+                loadFixtures(false);
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            requestAnimationFrame(updateStackDepth);
+        });
+
+        loadFixtures(true);
+    })();
+    </script>
 
 </body>
 
