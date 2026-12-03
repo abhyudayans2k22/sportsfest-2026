@@ -7,7 +7,9 @@
     <script defer src="https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/iife/heic-to.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>admin Sports Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
     <style>
         * {
             box-sizing: border-box;
@@ -895,6 +897,171 @@
             letter-spacing: 0.4px;
             text-transform: uppercase;
         }
+
+        /* ── FIXTURE MAKER PAGE ── */
+        .fx-card {
+            width: 100%;
+            background: #111319;
+            border: 1px solid #242936;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .fx-lbl {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .fx-input {
+            width: 100%;
+            background: #161920;
+            border: 1px solid #242936;
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .fx-input:focus {
+            border-color: #ff4d6d;
+        }
+
+        .fx-row-box {
+            background: #161920;
+            border: 1px solid #242936;
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .fx-row-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #ffcc00;
+            text-transform: uppercase;
+        }
+
+        .fx-del-btn {
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .fx-vs-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 8px;
+            align-items: start;
+        }
+
+        .fx-vs-badge {
+            font-size: 0.8rem;
+            font-weight: 900;
+            color: #ff4d6d;
+            padding-top: 10px;
+            text-align: center;
+        }
+
+        .fx-team-col {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .fx-team-col select {
+            width: 100%;
+            background: #0d0e12;
+            border: 1px solid #2d3345;
+            color: #fff;
+            padding: 9px 8px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .fx-team-col input {
+            width: 100%;
+            background: #0d0e12;
+            border: 1px solid #242936;
+            color: #fff;
+            padding: 7px 8px;
+            border-radius: 6px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .fx-add-btn {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 255, 204, 0.08);
+            border: 1px dashed rgba(0, 255, 204, 0.4);
+            color: #00ffcc;
+            font-size: 0.82rem;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .fx-preview-wrap {
+            width: 100%;
+            background: #090a0d;
+            border: 1px solid #242936;
+            border-radius: 10px;
+            padding: 8px;
+            margin-bottom: 12px;
+        }
+
+        #fxPreviewCanvas {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            display: block;
+            border-radius: 6px;
+            background: #000;
+        }
+
+        .fx-download-btn {
+            width: 100%;
+            padding: 13px;
+            background: #ff4d6d;
+            border: none;
+            color: #fff;
+            font-size: 0.92rem;
+            font-weight: 800;
+            border-radius: 10px;
+            cursor: pointer;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .fx-download-btn:disabled {
+            opacity: 0.5;
+            cursor: wait;
+        }
     </style>
 </head>
 
@@ -927,6 +1094,10 @@
             <button onclick="openGalleryUploadModal()"
                 style="width:100%;margin-top:10px;padding:12px;background:#161920;border:1px solid #242936;color:#ffcc00;font-weight:700;border-radius:10px;cursor:pointer;">
                 + Upload Gallery Photos
+            </button>
+            <button onclick="openFixtureMaker()"
+                style="width:100%;margin-top:10px;padding:12px;background:#161920;border:1px solid #242936;color:#ff4d6d;font-weight:700;border-radius:10px;cursor:pointer;">
+                + Add Fixture
             </button>
         </div>
 
@@ -1350,6 +1521,74 @@
                 </div>
                 <div id="imgThumbnailRow" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
             </div>
+            <button class="back-btn" onclick="window.resetToHome()">← Back to Home</button>
+        </div>
+
+        <!-- ══════════════ FIXTURE MAKER (1:1 INSTA POST) ══════════════ -->
+        <div id="fixture-p" class="page-view">
+            <div class="top-bar">
+                <span class="page-title" style="color:#ff4d6d;">FIXTURE MAKER (1:1)</span>
+            </div>
+
+            <!-- Sport Selection & Custom Sport -->
+            <div class="fx-card">
+                <div>
+                    <label class="fx-lbl">Select Sport</label>
+                    <div class="sel-wp" style="margin-bottom:0;">
+                        <select id="fxSportSel" onchange="onFxSportChange()">
+                            <optgroup label="Boys">
+                                <option value="CRICKET BOYS">Cricket Boys</option>
+                                <option value="VOLLEYBALL BOYS" selected>Volleyball Boys</option>
+                                <option value="BASKETBALL BOYS">Basketball Boys</option>
+                                <option value="BADMINTON BOYS">Badminton Boys</option>
+                                <option value="CARROM BOYS">Carrom Boys</option>
+                                <option value="CHESS BOYS">Chess Boys</option>
+                                <option value="TABLE TENNIS BOYS">Table Tennis Boys</option>
+                            </optgroup>
+                            <optgroup label="Girls">
+                                <option value="CRICKET GIRLS">Cricket Girls</option>
+                                <option value="THROWBALL GIRLS">Throwball Girls</option>
+                                <option value="BASKETBALL GIRLS">Basketball Girls</option>
+                                <option value="BADMINTON GIRLS">Badminton Girls</option>
+                                <option value="CARROM GIRLS">Carrom Girls</option>
+                                <option value="CHESS GIRLS">Chess Girls</option>
+                                <option value="TABLE TENNIS GIRLS">Table Tennis Girls</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="fx-lbl">Custom Sport Name (optional — overrides dropdown)</label>
+                    <input type="text" id="fxCustomSport" class="fx-input" placeholder="e.g. KHO KHO BOYS" oninput="renderFixturePoster()">
+                </div>
+            </div>
+
+            <!-- Team vs Team Fixtures List -->
+            <div class="fx-card">
+                <label class="fx-lbl" style="margin-bottom:0;">Fixtures</label>
+                <div id="fxRowsContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
+                <button type="button" class="fx-add-btn" onclick="addFixtureRow()">+ Add Another Fixture</button>
+            </div>
+
+            <!-- Location Input -->
+            <div class="fx-card">
+                <div>
+                    <label class="fx-lbl">Location</label>
+                    <input type="text" id="fxLocation" class="fx-input" placeholder="Enter venue (e.g. GEMS VOLLEYBALL COURT)" oninput="renderFixturePoster()">
+                </div>
+            </div>
+
+            <!-- Live 1:1 Preview (2000 x 2000) -->
+            <div class="fx-preview-wrap">
+                <label class="fx-lbl" style="margin-bottom:6px;">Live 1:1 Preview (2000 × 2000)</label>
+                <canvas id="fxPreviewCanvas" width="2000" height="2000"></canvas>
+            </div>
+
+            <!-- Download High-Quality 2000x2000 PNG -->
+            <button type="button" class="fx-download-btn" id="fxDownloadBtn" onclick="downloadFixturePost()">
+                Download 2000 × 2000 PNG
+            </button>
+
             <button class="back-btn" onclick="window.resetToHome()">← Back to Home</button>
         </div>
     </div>
@@ -3389,6 +3628,454 @@
             btn.disabled = false; closeBtn.disabled = false;
             btn.style.opacity = '1';
             galUploading = false;
+        };
+
+        // ─── FIXTURE MAKER (1:1 2000x2000 INSTA POST) ──────────────────────────
+        const FX_BG_URL = 'https://i.ibb.co/6zbLqDj/3113ffa07f5c1d7c40e2ce22f2e147c8.jpg';
+        const FX_TEAMS = [
+            { code: 'ABH', name: 'ABHYDAYANS',   logo: 'https://i.ibb.co/hFSd5QNH/IMG-4213.png' },
+            { code: 'VYV', name: 'VYVIDHYANS',   logo: 'https://i.ibb.co/TDz9YxP3/IMG-4240.png' },
+            { code: 'ADH', name: 'ADHIRANS',     logo: 'https://i.ibb.co/6RdWHBQL/IMG-4241.png' },
+            { code: 'PRJ', name: 'PRAJVALYANS',  logo: 'https://i.ibb.co/FLvxMZgV/IMG-4242.png' },
+            { code: 'SHO', name: 'SHOURYANGANS', logo: 'https://i.ibb.co/bj6V2J0L/IMG-5755.png' }
+        ];
+
+        // Exact tuned template configuration from your template.html
+        const FX_CFG = {
+            cardWidth: 1870,
+            cardPaddingY: 110,
+            cardPaddingX: 80,
+            cardRadius: 64,
+            cardColor: 'rgba(155, 11, 17, 0.94)',
+            cardShadowBlur: 90,
+            cardShadowY: 36,
+            cardShadowColor: 'rgba(0, 0, 0, 0.72)',
+            headerSize: 168,
+            headerTracking: 4,
+            headerGapBottom: 18,
+            sportSize: 68,
+            sportTracking: 8,
+            sportGapBottom: 85,
+            rowHeight: 275,
+            rowsGap: 72,
+            barBg: '#080808',
+            vBotWidth: 66,
+            vSlant: 74,
+            vGapLine: 21,
+            vSize: 106,
+            vOffsetY: -2,
+            teamFontSize: 65,
+            teamTracking: 2,
+            logoSize: 232,
+            logoTextGap: 8,
+            barInnerPad: 4,
+            barOuterPad: 8,
+            logoGlowColor: 'rgba(255, 255, 255, 0.68)',
+            logoGlowTight: 'rgba(255, 255, 255, 0.58)',
+            logoGlowBlur: 18,
+            logoBrightness: 1.08,
+            locationGapTop: 78,
+            locationFontSize: 59,
+            locationIconSize: 48,
+            locationIconGap: 16,
+            locationTracking: 4
+        };
+
+        let fxFixtures = [];
+        const fxImgCache = {};
+
+        function fxLoadImage(url) {
+            if (fxImgCache[url]) return fxImgCache[url];
+            fxImgCache[url] = new Promise((resolve) => {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = url;
+            });
+            return fxImgCache[url];
+        }
+
+        function fxBuildTeamOptions(selectedCode) {
+            return FX_TEAMS.map(t =>
+                `<option value="${t.code}" ${t.code === selectedCode ? 'selected' : ''}>${t.code} (${t.name})</option>`
+            ).join('');
+        }
+
+        function fxRenderFormRows() {
+            const container = document.getElementById('fxRowsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            fxFixtures.forEach((fx, idx) => {
+                const box = document.createElement('div');
+                box.className = 'fx-row-box';
+                box.innerHTML = `
+                    <div class="fx-row-head">
+                        <span>Fixture ${idx + 1}</span>
+                        ${fxFixtures.length > 1 ? `<button type="button" class="fx-del-btn" onclick="removeFixtureRow(${idx})">Remove</button>` : ''}
+                    </div>
+                    <div class="fx-vs-grid">
+                        <div class="fx-team-col">
+                            <select onchange="updateFixtureField(${idx}, 't1', this.value)">
+                                ${fxBuildTeamOptions(fx.t1)}
+                            </select>
+                            <input type="text" placeholder="Custom name (optional)" value="${fx.n1.replace(/"/g, '&quot;')}" oninput="updateFixtureField(${idx}, 'n1', this.value)">
+                        </div>
+                        <div class="fx-vs-badge">VS</div>
+                        <div class="fx-team-col">
+                            <select onchange="updateFixtureField(${idx}, 't2', this.value)">
+                                ${fxBuildTeamOptions(fx.t2)}
+                            </select>
+                            <input type="text" placeholder="Custom name (optional)" value="${fx.n2.replace(/"/g, '&quot;')}" oninput="updateFixtureField(${idx}, 'n2', this.value)">
+                        </div>
+                    </div>
+                `;
+                container.appendChild(box);
+            });
+        }
+
+        window.openFixtureMaker = async function () {
+            if (fxFixtures.length === 0) {
+                fxFixtures = [{ t1: 'ABH', n1: '', t2: 'VYV', n2: '' }];
+            }
+            fxRenderFormRows();
+            nav('fixture-p');
+            // Preload background & team logos
+            await Promise.all([
+                document.fonts.ready,
+                fxLoadImage(FX_BG_URL),
+                ...FX_TEAMS.map(t => fxLoadImage(t.logo))
+            ]);
+            renderFixturePoster();
+        };
+
+        window.onFxSportChange = function () {
+            renderFixturePoster();
+        };
+
+        window.addFixtureRow = function () {
+            const nextIdx = fxFixtures.length % FX_TEAMS.length;
+            const pairIdx = (nextIdx + 1) % FX_TEAMS.length;
+            fxFixtures.push({
+                t1: FX_TEAMS[nextIdx].code,
+                n1: '',
+                t2: FX_TEAMS[pairIdx].code,
+                n2: ''
+            });
+            fxRenderFormRows();
+            renderFixturePoster();
+        };
+
+        window.removeFixtureRow = function (idx) {
+            if (fxFixtures.length <= 1) return;
+            fxFixtures.splice(idx, 1);
+            fxRenderFormRows();
+            renderFixturePoster();
+        };
+
+        window.updateFixtureField = function (idx, field, val) {
+            if (!fxFixtures[idx]) return;
+            fxFixtures[idx][field] = val;
+            renderFixturePoster();
+        };
+
+        function fxRoundRectPath(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
+
+        function fxMeasureTrackedText(ctx, text, tracking) {
+            if (!text) return 0;
+            let w = 0;
+            for (let i = 0; i < text.length; i++) {
+                w += ctx.measureText(text[i]).width;
+                if (i < text.length - 1) w += tracking;
+            }
+            return w;
+        }
+
+        function fxDrawTrackedText(ctx, text, x, y, tracking, align = 'center', maxWidth = null) {
+            if (!text) return;
+            const rawWidth = fxMeasureTrackedText(ctx, text, tracking);
+            const scaleX = (maxWidth && rawWidth > maxWidth) ? (maxWidth / rawWidth) : 1;
+
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(scaleX, 1);
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+
+            let cursorX = 0;
+            if (align === 'center') cursorX = -rawWidth / 2;
+            else if (align === 'right') cursorX = -rawWidth;
+
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                ctx.fillText(ch, cursorX, 0);
+                cursorX += ctx.measureText(ch).width + tracking;
+            }
+            ctx.restore();
+        }
+
+        function fxDrawLogoWithGlow(ctx, img, boxX, boxY, boxSize) {
+            if (!img) return;
+            const scale = Math.min(boxSize / img.naturalWidth, boxSize / img.naturalHeight);
+            const dw = img.naturalWidth * scale;
+            const dh = img.naturalHeight * scale;
+            const dx = boxX + (boxSize - dw) / 2;
+            const dy = boxY + (boxSize - dh) / 2;
+
+            ctx.save();
+            ctx.filter = `brightness(${FX_CFG.logoBrightness})`;
+            // Outer glow pass
+            ctx.shadowColor = FX_CFG.logoGlowColor;
+            ctx.shadowBlur = FX_CFG.logoGlowBlur;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+            ctx.drawImage(img, dx, dy, dw, dh);
+            // Tight inner halo pass
+            ctx.shadowColor = FX_CFG.logoGlowTight;
+            ctx.shadowBlur = FX_CFG.logoGlowBlur * 0.28;
+            ctx.drawImage(img, dx, dy, dw, dh);
+            ctx.restore();
+        }
+
+        window.renderFixturePoster = async function () {
+            const canvas = document.getElementById('fxPreviewCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            await document.fonts.ready;
+
+            // 1. Draw Background (cover fit on 2000x2000)
+            ctx.clearRect(0, 0, 2000, 2000);
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, 2000, 2000);
+
+            const bgImg = await fxLoadImage(FX_BG_URL);
+            if (bgImg) {
+                const bgScale = Math.max(2000 / bgImg.naturalWidth, 2000 / bgImg.naturalHeight);
+                const bw = bgImg.naturalWidth * bgScale;
+                const bh = bgImg.naturalHeight * bgScale;
+                ctx.drawImage(bgImg, (2000 - bw) / 2, (2000 - bh) / 2, bw, bh);
+            }
+
+            // Gather values
+            const customSport = (document.getElementById('fxCustomSport')?.value || '').trim();
+            const selSport = document.getElementById('fxSportSel')?.value || 'VOLLEYBALL BOYS';
+            const sportText = (customSport || selSport).toUpperCase();
+            const locationText = (document.getElementById('fxLocation')?.value || '').trim().toUpperCase();
+            const hasLocation = locationText.length > 0;
+
+            const n = fxFixtures.length;
+            const rowsTotalH = n * FX_CFG.rowHeight + Math.max(0, n - 1) * FX_CFG.rowsGap;
+            const locTotalH = hasLocation ? (FX_CFG.locationGapTop + FX_CFG.locationFontSize * 1.1) : 0;
+
+            const contentH =
+                FX_CFG.headerSize * 0.95 +
+                FX_CFG.headerGapBottom +
+                FX_CFG.sportSize * 1.1 +
+                FX_CFG.sportGapBottom +
+                rowsTotalH +
+                locTotalH;
+
+            const cardH = FX_CFG.cardPaddingY * 2 + contentH;
+            const cardW = FX_CFG.cardWidth;
+
+            // Auto-scale down only if 5+ fixtures would exceed canvas height
+            const fitScale = cardH > 1900 ? (1900 / cardH) : 1;
+
+            ctx.save();
+            ctx.translate(1000, 1000);
+            ctx.scale(fitScale, fitScale);
+
+            const cardX = -cardW / 2;
+            const cardY = -cardH / 2;
+
+            // 2. Center Red Card with Drop Shadow
+            ctx.save();
+            ctx.shadowColor = FX_CFG.cardShadowColor;
+            ctx.shadowBlur = FX_CFG.cardShadowBlur;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = FX_CFG.cardShadowY;
+            ctx.fillStyle = FX_CFG.cardColor;
+            fxRoundRectPath(ctx, cardX, cardY, cardW, cardH, FX_CFG.cardRadius);
+            ctx.fill();
+            ctx.restore();
+
+            let curY = cardY + FX_CFG.cardPaddingY;
+
+            // 3. Header: FIXTURES (Montserrat ExtraBold)
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `800 ${FX_CFG.headerSize}px "Montserrat", sans-serif`;
+            const hdrCenterY = curY + (FX_CFG.headerSize * 0.95) / 2;
+            fxDrawTrackedText(ctx, 'FIXTURES', 0, hdrCenterY, FX_CFG.headerTracking, 'center');
+            curY += FX_CFG.headerSize * 0.95 + FX_CFG.headerGapBottom;
+
+            // 4. Sport Title (Oswald)
+            ctx.fillStyle = '#f5f5f5';
+            ctx.font = `600 ${FX_CFG.sportSize}px "Oswald", sans-serif`;
+            const sptCenterY = curY + (FX_CFG.sportSize * 1.1) / 2;
+            fxDrawTrackedText(ctx, sportText, 0, sptCenterY, FX_CFG.sportTracking, 'center', cardW - FX_CFG.cardPaddingX * 2);
+            curY += FX_CFG.sportSize * 1.1 + FX_CFG.sportGapBottom;
+
+            // 5. Fixture Rows
+            const rowsW = cardW - FX_CFG.cardPaddingX * 2;
+            const rowLeft = -rowsW / 2;
+            const rowRight = rowsW / 2;
+            const vTopHalf = (FX_CFG.vBotWidth / 2) + FX_CFG.vSlant;
+            const vBotHalf = FX_CFG.vBotWidth / 2;
+            const gap = FX_CFG.vGapLine;
+
+            for (let i = 0; i < fxFixtures.length; i++) {
+                const fx = fxFixtures[i];
+                const t1Obj = FX_TEAMS.find(t => t.code === fx.t1) || FX_TEAMS[0];
+                const t2Obj = FX_TEAMS.find(t => t.code === fx.t2) || FX_TEAMS[1];
+
+                const name1 = (fx.n1.trim() || t1Obj.name).toUpperCase();
+                const name2 = (fx.n2.trim() || t2Obj.name).toUpperCase();
+
+                const [img1, img2] = await Promise.all([fxLoadImage(t1Obj.logo), fxLoadImage(t2Obj.logo)]);
+
+                const ry = curY;
+                const rh = FX_CFG.rowHeight;
+
+                // Left black bar
+                ctx.fillStyle = FX_CFG.barBg;
+                ctx.beginPath();
+                ctx.moveTo(rowLeft, ry);
+                ctx.lineTo(-vTopHalf - gap, ry);
+                ctx.lineTo(-vBotHalf - gap, ry + rh);
+                ctx.lineTo(rowLeft, ry + rh);
+                ctx.closePath();
+                ctx.fill();
+
+                // Right black bar
+                ctx.beginPath();
+                ctx.moveTo(vTopHalf + gap, ry);
+                ctx.lineTo(rowRight, ry);
+                ctx.lineTo(rowRight, ry + rh);
+                ctx.lineTo(vBotHalf + gap, ry + rh);
+                ctx.closePath();
+                ctx.fill();
+
+                // Center Black V-Box
+                ctx.beginPath();
+                ctx.moveTo(-vTopHalf, ry);
+                ctx.lineTo(vTopHalf, ry);
+                ctx.lineTo(vBotHalf, ry + rh);
+                ctx.lineTo(-vBotHalf, ry + rh);
+                ctx.closePath();
+                ctx.fill();
+
+                // Center "V"
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `700 ${FX_CFG.vSize}px "Oswald", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('V', 0, ry + rh / 2 + FX_CFG.vOffsetY);
+
+                // Left Logo & Name
+                const leftLogoRight = -vBotHalf - gap - FX_CFG.barInnerPad - FX_CFG.vSlant;
+                const leftLogoX = leftLogoRight - FX_CFG.logoSize;
+                const logoY = ry + (rh - FX_CFG.logoSize) / 2;
+                fxDrawLogoWithGlow(ctx, img1, leftLogoX, logoY, FX_CFG.logoSize);
+
+                const leftTextX = leftLogoX - FX_CFG.logoTextGap;
+                const leftMaxW = Math.max(80, leftTextX - (rowLeft + FX_CFG.barOuterPad));
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `600 ${FX_CFG.teamFontSize}px "Oswald", sans-serif`;
+                fxDrawTrackedText(ctx, name1, leftTextX, ry + rh / 2, FX_CFG.teamTracking, 'right', leftMaxW);
+
+                // Right Logo & Name
+                const rightLogoX = vBotHalf + gap + FX_CFG.barInnerPad + FX_CFG.vSlant;
+                fxDrawLogoWithGlow(ctx, img2, rightLogoX, logoY, FX_CFG.logoSize);
+
+                const rightTextX = rightLogoX + FX_CFG.logoSize + FX_CFG.logoTextGap;
+                const rightMaxW = Math.max(80, (rowRight - FX_CFG.barOuterPad) - rightTextX);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `600 ${FX_CFG.teamFontSize}px "Oswald", sans-serif`;
+                fxDrawTrackedText(ctx, name2, rightTextX, ry + rh / 2, FX_CFG.teamTracking, 'left', rightMaxW);
+
+                curY += rh + FX_CFG.rowsGap;
+            }
+
+            // 6. Location Pin Icon + Text (if entered)
+            if (hasLocation) {
+                curY = curY - FX_CFG.rowsGap + FX_CFG.locationGapTop;
+                const locY = curY + (FX_CFG.locationFontSize * 1.1) / 2;
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `600 ${FX_CFG.locationFontSize}px "Oswald", sans-serif`;
+                const textW = fxMeasureTrackedText(ctx, locationText, FX_CFG.locationTracking);
+                const maxLocTextW = rowsW - FX_CFG.locationIconSize - FX_CFG.locationIconGap;
+                const renderedTextW = Math.min(textW, maxLocTextW);
+                const totalLocW = FX_CFG.locationIconSize + FX_CFG.locationIconGap + renderedTextW;
+
+                const startX = -totalLocW / 2;
+                const iconScale = FX_CFG.locationIconSize / 24;
+                const pinPath = new Path2D('M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z');
+
+                ctx.save();
+                ctx.translate(startX, locY - FX_CFG.locationIconSize / 2);
+                ctx.scale(iconScale, iconScale);
+                ctx.fill(pinPath);
+                ctx.restore();
+
+                const textStartX = startX + FX_CFG.locationIconSize + FX_CFG.locationIconGap;
+                fxDrawTrackedText(ctx, locationText, textStartX, locY, FX_CFG.locationTracking, 'left', maxLocTextW);
+            }
+
+            ctx.restore();
+        };
+
+        window.downloadFixturePost = async function () {
+            const btn = document.getElementById('fxDownloadBtn');
+            const canvas = document.getElementById('fxPreviewCanvas');
+            if (!canvas || !btn) return;
+
+            btn.disabled = true;
+            btn.textContent = 'Generating 2000 × 2000 PNG...';
+            try {
+                await renderFixturePoster();
+                canvas.toBlob((blob) => {
+                    if (!blob) {
+                        alert('Could not export image. Please check internet connection for logos.');
+                        btn.disabled = false;
+                        btn.textContent = 'Download 2000 × 2000 PNG';
+                        return;
+                    }
+                    const customSport = (document.getElementById('fxCustomSport')?.value || '').trim();
+                    const selSport = document.getElementById('fxSportSel')?.value || 'FIXTURES';
+                    const fileSlug = (customSport || selSport).toLowerCase().replace(/[^a-z0-9]+/g, '_');
+
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `fixtures_${fileSlug}_${Date.now()}.png`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(url);
+
+                    btn.disabled = false;
+                    btn.textContent = 'Download 2000 × 2000 PNG';
+                }, 'image/png', 1.0);
+            } catch (err) {
+                console.error(err);
+                alert('Download failed: ' + err.message);
+                btn.disabled = false;
+                btn.textContent = 'Download 2000 × 2000 PNG';
+            }
         };
 
         renderHistory();
