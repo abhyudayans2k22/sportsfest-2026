@@ -1115,6 +1115,15 @@
                     <option value="grand_final">Grand Final</option>
                 </select>
             </div>
+            <div class="sel-wp" id="crOversWrap">
+                <select id="crOversSel" onchange="onCrOversChange()">
+                    <option value="10" selected>10 Overs</option>
+                    <option value="custom">Custom Overs</option>
+                </select>
+                <input type="number" id="crCustomOvers" min="1" max="50" placeholder="Enter number of overs..."
+                    oninput="onCrOversChange()"
+                    style="display:none;width:100%;margin-top:8px;background:#161920;border:1px solid #242936;color:#fff;padding:10px;border-radius:8px;font-size:0.85rem;font-weight:600;outline:none;">
+            </div>
             <!-- GENDER TOGGLE -->
             <div class="gender-toggle" id="crGenderToggle">
                 <button class="g-btn active" id="crGirlsBtn" onclick="setGender('cr','G')">♀ Girls</button>
@@ -1652,56 +1661,57 @@
 
             <!-- Sport Name -->
             <div class="md-ttl" id="roModalTitle">Result Only Entry</div>
-            <label class="md-lbl">Sport Name</label>
-            <input type="text" id="roCustomSport" class="md-ipt" placeholder="Type sport name (e.g. Chess, Athletics)..."
-                style="margin-bottom:12px;">
+            <label class="md-lbl">Sport</label>
+            <div class="sel-wp" style="margin-bottom:10px;">
+                <select id="roSportSel" onchange="onRoSportChange()">
+                    <option value="table_tennis">Table Tennis</option>
+                    <option value="carrom">Carrom</option>
+                    <option value="chess">Chess</option>
+                    <option value="custom">Custom Game</option>
+                </select>
+            </div>
+            <div id="roCustomSportWrap" style="display:none;margin-bottom:12px;">
+                <label class="md-lbl">Custom Sport Name</label>
+                <input type="text" id="roCustomSport" class="md-ipt" placeholder="Type sport name (e.g. Tug of War, Athletics)..."
+                    style="margin-bottom:0;">
+            </div>
 
             <!-- Match Type -->
             <label class="md-lbl">Match Type</label>
-            <select id="roMatchType" class="match-type-sel" style="margin-bottom:12px;">
+            <select id="roMatchType" class="match-type-sel" style="margin-bottom:12px;padding:9px 28px 9px 12px;">
                 <option value="league">League Match</option>
                 <option value="semi_final">Semi-Final</option>
                 <option value="grand_final">Grand Final</option>
             </select>
 
-
+            <!-- Boys / Girls Toggle -->
+            <div class="gender-toggle" id="roGenderToggle" style="margin-bottom:12px;">
+                <button type="button" class="g-btn active" id="roGirlsBtn" onclick="setRoGender('G')">♀ Girls</button>
+                <button type="button" class="g-btn" id="roBoysBtn" onclick="setRoGender('B')">♂ Boys</button>
+            </div>
 
             <!-- Team Selection -->
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;">
                 <div>
                     <label class="md-lbl">Team 1</label>
-                    <select id="roT1Sel"
+                    <select id="roT1Sel" onchange="onRoTeamChange(1)"
                         style="width:100%;background:#161920;border:1px solid #242936;color:#fff;padding:10px;border-radius:8px;font-size:0.85rem;font-weight:600;outline:none;appearance:none;">
-                        <option value="ABH-B">ABH Boys</option>
-                        <option value="ABH-G">ABH Girls</option>
-                        <option value="VYV-B">VYV Boys</option>
-                        <option value="VYV-G">VYV Girls</option>
-                        <option value="ADH-B">ADH Boys</option>
-                        <option value="ADH-G">ADH Girls</option>
-                        <option value="PRJ-B">PRJ Boys</option>
-                        <option value="PRJ-G">PRJ Girls</option>
-                        <option value="SHO-B">SHO Boys</option>
-                        <option value="SHO-G">SHO Girls</option>
                     </select>
-                    <input type="text" id="roT1Name" class="md-ipt" placeholder="Custom player/team name (optional)"
+                    <select id="roP1Sel" onchange="onRoPlayerChange(1)"
+                        style="width:100%;margin-top:6px;background:#161920;border:1px solid #242936;color:#00ffcc;padding:9px 8px;border-radius:8px;font-size:0.8rem;font-weight:700;outline:none;">
+                    </select>
+                    <input type="text" id="roT1Name" class="md-ipt" placeholder="Custom player name (optional)"
                         style="margin-top:6px;margin-bottom:0;font-size:0.8rem;">
                 </div>
                 <div>
                     <label class="md-lbl">Team 2</label>
-                    <select id="roT2Sel"
+                    <select id="roT2Sel" onchange="onRoTeamChange(2)"
                         style="width:100%;background:#161920;border:1px solid #242936;color:#fff;padding:10px;border-radius:8px;font-size:0.85rem;font-weight:600;outline:none;appearance:none;">
-                        <option value="ABH-B">ABH Boys</option>
-                        <option value="ABH-G">ABH Girls</option>
-                        <option value="VYV-B">VYV Boys</option>
-                        <option value="VYV-G">VYV Girls</option>
-                        <option value="ADH-B">ADH Boys</option>
-                        <option value="ADH-G">ADH Girls</option>
-                        <option value="PRJ-B">PRJ Boys</option>
-                        <option value="PRJ-G">PRJ Girls</option>
-                        <option value="SHO-B">SHO Boys</option>
-                        <option value="SHO-G">SHO Girls</option>
                     </select>
-                    <input type="text" id="roT2Name" class="md-ipt" placeholder="Custom player/team name (optional)"
+                    <select id="roP2Sel" onchange="onRoPlayerChange(2)"
+                        style="width:100%;margin-top:6px;background:#161920;border:1px solid #242936;color:#00ffcc;padding:9px 8px;border-radius:8px;font-size:0.8rem;font-weight:700;outline:none;">
+                    </select>
+                    <input type="text" id="roT2Name" class="md-ipt" placeholder="Custom player name (optional)"
                         style="margin-top:6px;margin-bottom:0;font-size:0.8rem;">
                 </div>
             </div>
@@ -1892,34 +1902,86 @@
 
         // ─── BASKETBALL ROSTERS ───────────────────────────────────────────────────
         const basketballRostersBoys = {
-            'ABH-B': ['Arjun', 'Kiran', 'Rohan'],
-            'VYV-B': ['Vyas', 'Vikram', 'Rahul'],
-            'ADH-B': ['Aditya', 'Dev', 'Nikhil'],
-            'PRJ-B': ['Pranav', 'Raj', 'Suresh'],
-            'SHO-B': ['Shaurya', 'Kabir', 'Aarav']
+            'ABH-B': ['ADITYA', 'AMAN', 'AVINASH', 'DEEKSHIT', 'HEMANTH', 'PRASANTH', 'RAHUL', 'NITIN', 'SHANKAR', 'DANNY'],
+            'VYV-B': ['DEEPAK', 'VIVEK', 'BHUVAN', 'HEMANTH', 'CYRUS', 'RAMESH', 'VARUN', 'SRINIVAS', 'VAMSI'],
+            'ADH-B': ['PRINCE', 'SIVAKRISHNA', 'AYUSH', 'BHANU', 'ABHISHEK', 'MASTAN', 'JOEL'],
+            'PRJ-B': ['VINOD', 'UDAY REDDY', 'GOWTHAM', 'SUNDHAR', 'SUHRIT', 'SUBHAM', 'CHIRAG', 'CHETHAN', 'SASIDHAR', 'PRASANTH'],
+            'SHO-B': ['KRISHNA CHAITANYA', 'RAIYAN', 'ROHAN', 'VARSHIT', 'SRIKAR', 'LIKHITH', 'PRASANTH']
         };
         const basketballRostersGirls = {
-            'ABH-G': ['Ananya', 'Kavya', 'Riya'],
-            'VYV-G': ['Vidya', 'Yamini', 'Vaishnavi'],
-            'ADH-G': ['Aditi', 'Diya', 'Nisha'],
-            'PRJ-G': ['Priya', 'Rachna', 'Sneha'],
-            'SHO-G': ['Shruti', 'Anvi', 'Meera']
+            'ABH-G': ['NIKITHA', 'LAVANYA', 'YAASMEEN', 'ASRITHA', 'MONIKA', 'NEERAJA', 'SRIYANTHI', 'NEHA SRI'],
+            'VYV-G': ['ADITI', 'SUSHMITHA', 'VINUSHA', 'KANISHKA', 'HARIKA', 'CHANDANA', 'SANGYA', 'KUNDANIKA', 'KHUSHI'],
+            'ADH-G': ['GAYATRI', 'KUMKUM', 'NEHA', 'PUJITHA.A', 'DHANYATHA', 'SPANDANA', 'HEMASREE'],
+            'PRJ-G': ['PAVANI', 'YOGESWARI', 'SIRISHA', 'JAHNAVI', 'HIMA BINDU', 'BHARGAVI', 'LIANA', 'RACHANA', 'PUJITHA', 'AASRITHA'],
+            'SHO-G': []
         };
 
-        // ─── BADMINTON ROSTERS ────────────────────────────────────────────────────
+        // ─── BADMINTON ROSTERS (Doubles + Singles, [W] ignored) ───────────────────
         const badmintonRostersBoys = {
-            'ABH-B': ['Abhinav', 'Karthik', 'Rohit'],
-            'VYV-B': ['Vijay', 'Yash', 'Varun'],
-            'ADH-B': ['Akash', 'Dhruv', 'Neil'],
-            'PRJ-B': ['Parth', 'Rajan', 'Siddharth'],
-            'SHO-B': ['Shubham', 'Manav', 'Reyansh']
+            'ABH-B': ['NITIN & CHAITANYA', 'TARUN & POOJITH', 'SYAM & ZAMEER', 'HAWA & BHUVI', 'POOJITH', 'SYAM', 'KANDI TARUN'],
+            'VYV-B': ['S. PUJAN & P. VAISHNAV', 'S. PUJAN', 'P. VAISHNAV'],
+            'ADH-B': ['MURALI & MOURYA', 'BHANU & SIVA KRISHNA', 'AKSHAY & ABHI', 'DEEKSHITH & SAI KARTHEEK', 'MURALI PRASHANTH', 'MOURYA', 'BHANU', 'DEEKSHITH'],
+            'PRJ-B': ['GOWTHAM & FAROOQ', 'CHADRANSHU DEV & CHIRAG', 'SRICHARAN & SHUBHAM', 'PRASHANT & VAARSHIK', 'GOWTHAM', 'FAROOQ', 'CHADRANSHU DEV', 'SHUBHAM'],
+            'SHO-B': ['SADWIK & SOWMYA', 'ROHAN & PRASANTH', 'MONISH & HITESH', 'AMAN & NISHCHAL', 'PRASANTH', 'ROHAN', 'DHANA ADITHYA', 'JASWIN']
         };
         const badmintonRostersGirls = {
-            'ABH-G': ['Aarti', 'Bhavna', 'Harini'],
-            'VYV-G': ['Vandana', 'Yogita', 'Veena'],
-            'ADH-G': ['Anjali', 'Deepika', 'Nalini'],
-            'PRJ-G': ['Pallavi', 'Roshni', 'Sandhya'],
-            'SHO-G': ['Shanaya', 'Ira', 'Tara']
+            'ABH-G': ['NEHA & PARVATHI', 'YAASMEEN & NISCHALA', 'NIKITHA & NEERAJA', 'SRIYANTHI & PREMA', 'NISCHALA', 'PARVATHI', 'NEERAJA', 'SRIYANTHI'],
+            'VYV-G': ['SANGYA SAGARIKA & BHAVANI', 'SHIVANI & KANISHKA', 'KAVYA & ADITI', 'SANGYA', 'BHAVANI', 'SHIVANI', 'KANISHKA'],
+            'ADH-G': ['RUCHITHA & PRIYA', 'GAYATRI HARINYA & CHARISHMA', 'POOJITHA & ANJALI', 'SAHITHI & NEHA', 'NEHA', 'P.POOJITHA', 'SPANDANA', 'RUCHITHA'],
+            'PRJ-G': ['NAFIYA & JAHNAVI', 'RESHMA & GAYATRI', 'PURNA CHANDRIKA & BHUVANA KRUTHI', 'DHANA & VAISHNAVI', 'JAHNAVI', 'PURNA CHANDRIKA', 'VAISHNAVI', 'DHANA'],
+            'SHO-G': ['SLOKA & SAILAKSHMI', 'RACHEL & JASHVIKA', 'MANASA & MRUNALINI', 'CHANDINI & NEHA', 'SLOKA', 'RACHEL', 'SAI LAKSHMI', 'MANASA']
+        };
+
+        // ─── INDOOR GAMES ROSTERS ([W] ignored) ───────────────────────────────────
+        const indoorRosters = {
+            table_tennis: {
+                B: {
+                    'ABH-B': ['DINESH', 'NIKHIL', 'TARUN', 'POOJITH', 'NITIN'],
+                    'VYV-B': ['PUJAN', 'MOHITH', 'DEEPAK', 'VAISHNAV', 'BHEEMSH'],
+                    'ADH-B': ['SIVA KRISHNA', 'AYUSH', 'BHANU'],
+                    'PRJ-B': ['GOWTHAM', 'UDAY REDDY', 'SUBHAM', 'SAI', 'PRASANTH'],
+                    'SHO-B': ['ROHAN', 'YASHWANTH SAI', 'LILADHAR', 'KRISHNA CHAITANYA']
+                },
+                G: {
+                    'ABH-G': ['ASRITHA', 'YAASMEEN', 'LAVANYA'],
+                    'VYV-G': ['SREEKARI', 'KANISHKA', 'JAHNAVI', 'KHUSHI'],
+                    'ADH-G': [],
+                    'PRJ-G': ['PURNA', 'YOGESHWARI', 'ANUSHA', 'PUJITHA', 'SHREYA'],
+                    'SHO-G': []
+                }
+            },
+            carrom: {
+                B: {
+                    'ABH-B': ['PRASANT & SHANKAR', 'NITIN & NIKHIL', 'DINESH & POOJITH', 'ESHWAR & HAWA', 'RAHUL & BENDI', 'TARUN & ADITYA', 'VAMSI & DANNY'],
+                    'VYV-B': ['DEEPAK & SIVESH', 'PUJAN & MANOJ', 'VAMSI & KAMAL', 'PRASANNA & HEMANTH', 'VARUN & BHUVAN', 'BHEEMSH & NITHISH'],
+                    'ADH-B': ['PRINCE & SRINIVAS', 'HITESH & MASTAN', 'BALAJI & SIDDARTHA', 'SUMANTH & HESHWANTH', 'RANJAN & TARAK'],
+                    'PRJ-B': ['MAHINDRA & ROHAN', 'VINOD & SAI', 'TEJA NAIDU & JASWANTH', 'PRASANTH & UDAY REDDY', 'DHANUSH V & BALAJI'],
+                    'SHO-B': ['CHARAN & KARTHIK', 'P.S.S JASWANTH & VIVEK', 'VAIBHAV & YASHWANTH', 'SUDANSHU & DIBYANSHU', 'NARASIMHA & JASWIN', 'RAIYAN & SHULIN']
+                },
+                G: {
+                    'ABH-G': ['AMRUTHA & SAILI', 'NEHARIKA & RASHMITHA', 'PREMA & SOWMYA', 'MYTHILI & PARVATHI', 'NIKITHA & ALEKHYA', 'MONIKA & HARIKA'],
+                    'VYV-G': ['SHIVANI & KUNDANIKA', 'E. LALITHA & PRANAVYA', 'VINUSHA & PRATHYUSHA', 'CHANDANA & HARSHITHA', 'SUSHMITHA & GEETHIKA'],
+                    'ADH-G': ['MANASA & SAHITHI', 'NIROSHA & POOJITHA', 'RUCHITHA & BINDHU', 'HEMASREE & KAVYA'],
+                    'PRJ-G': ['SHREYA & GAYATRI', 'DEEKSHITA & AASRITHA', 'SHRUTI & VAISHNAVI', 'YOGESWARI & PUJITHA', 'PAVANI & LIANA'],
+                    'SHO-G': ['ASRITAA', 'RAJESHWARI KAMBLE', 'NEHA', 'VENNELA', 'NIGAMA', 'PUJITHA', 'NAVYA RAM', 'SIVANI', 'CHATURYA', 'KUSHMITA', 'J.ASRITHA']
+                }
+            },
+            chess: {
+                B: {
+                    'ABH-B': ['SYAM'],
+                    'VYV-B': ['MOHIT', 'DEEPAK'],
+                    'ADH-B': ['RAJESH', 'ABHISHEK', 'M.AKSHAY', 'BHANU', 'SHIVA'],
+                    'PRJ-B': ['JASWANTH', 'UDAY REDDY', 'CHIRAG', 'MAHESH', 'PRASANTH'],
+                    'SHO-B': ['DHANUSH', 'HITESH', 'AKASH', 'VINAY MANOHAR', 'ROHAN']
+                },
+                G: {
+                    'ABH-G': ['SHUBANGEE', 'PAUL'],
+                    'VYV-G': ['JAHNAVI', 'SREEKARI', 'SHIVANI'],
+                    'ADH-G': ['ANJALI', 'NIROSHA', 'RUCHITHA'],
+                    'PRJ-G': ['DEEKSHITHA', 'HIMA BINDU', 'YOGESWARI', 'VENNELA', 'PUJITHA'],
+                    'SHO-G': ['SUMEERA', 'HARSHIYA']
+                }
+            }
         };
 
         // ─── SPORT NAME MAP ───────────────────────────────────────────────────────
@@ -1939,7 +2001,7 @@
         function initMatchState() {
             st = {
                 sport: activeSport, id: Date.now(),
-                crick: { t1: { k: '', r: 0, w: 0, b: 0 }, t2: { k: '', r: 0, w: 0, b: 0 }, inn: 1, lv: false, fn: false, uploadedImages: [], matchType: 'league' },
+                crick: { t1: { k: '', r: 0, w: 0, b: 0 }, t2: { k: '', r: 0, w: 0, b: 0 }, inn: 1, maxOvers: 10, lv: false, fn: false, uploadedImages: [], matchType: 'league' },
                 bball: { t1: { k: '', s: 0, p: {} }, t2: { k: '', s: 0, p: {} }, pd: '1st Quarter', lv: false, fn: false, uploadedImages: [], matchType: 'league' },
                 badmin: { t1: { k: '', p: '' }, t2: { k: '', p: '' }, sets: [[0, 0]], cg: 0, w1: 0, w2: 0, lv: false, fn: false, uploadedImages: [], matchType: 'league' },
                 vl: { t1: { k: '' }, t2: { k: '' }, sets: [[0, 0]], cg: 0, w1: 0, w2: 0, lv: false, fn: false, uploadedImages: [], matchType: 'league' },
@@ -2038,6 +2100,7 @@
                     record.team2Score = `${matchData.t2.r}/${matchData.t2.w}`;
                     record.team2Overs = `${Math.floor(matchData.t2.b / 6)}.${matchData.t2.b % 6}`;
                     record.innings = matchData.inn || 1;
+                    record.maxOvers = matchData.maxOvers || 10;
                     record.toss = matchData.toss || '';
                     record.tossDecision = matchData.tossDecision || '';
                     record.scorecardLink = matchData.scorecardLink || '';
@@ -2121,6 +2184,8 @@
                         sel.disabled = s.lv; sel.style.opacity = s.lv ? "0.5" : "1";
                     }
                 });
+                const crCust = document.getElementById('crCustomOvers');
+                if (crCust && activeSport === 'crick') { crCust.disabled = s.lv; crCust.style.opacity = s.lv ? '0.5' : '1'; }
                 const sportPrefixMap = { crick: 'cr', bball: 'bb', badmin: 'bd' };
                 const prefix = sportPrefixMap[activeSport];
                 if (prefix) {
@@ -2231,11 +2296,31 @@
             applyCricketBattingOrder(v1, v2, toss, dec);
         };
 
+        window.onCrOversChange = function () {
+            const sel = el('crOversSel'), cust = el('crCustomOvers');
+            if (!sel || !cust) return;
+            let overs = 10;
+            if (sel.value === 'custom') {
+                cust.style.display = 'block';
+                overs = Math.max(1, parseInt(cust.value, 10) || 10);
+            } else {
+                cust.style.display = 'none';
+                overs = parseInt(sel.value, 10) || 10;
+            }
+            st.crick.maxOvers = overs;
+            const maxBalls = overs * 6;
+            if (st.crick.inn === 1 && (st.crick.t1.b >= maxBalls || st.crick.t1.w >= 10)) st.crick.inn = 2;
+            st.crick.fn = (st.crick.inn === 2 && (st.crick.t2.r > st.crick.t1.r || st.crick.t2.b >= maxBalls || st.crick.t2.w >= 10));
+            updUI(); saveToStorage();
+            if (st.crick.currentMatchId && !st.crick._isFresh) saveMatchToFirebase(st.crick.currentMatchId, JSON.parse(JSON.stringify(st.crick)), st.crick.lv);
+        };
+
         window.sc = function (r, b, w = 0) {
             let c = st.crick, act = c.inn === 1 ? c.t1 : c.t2;
+            const maxBalls = (c.maxOvers || 10) * 6;
             act.r += r; act.b += b; act.w += w;
-            if (c.inn === 1 && (act.b >= 60 || act.w >= 10)) c.inn = 2;
-            else if (c.inn === 2 && (c.t2.r > c.t1.r || act.b >= 60 || act.w >= 10)) c.fn = true;
+            if (c.inn === 1 && (act.b >= maxBalls || act.w >= 10)) c.inn = 2;
+            else if (c.inn === 2 && (c.t2.r > c.t1.r || act.b >= maxBalls || act.w >= 10)) c.fn = true;
             updUI(); saveToStorage();
             if (c.currentMatchId && !c._isFresh) saveMatchToFirebase(c.currentMatchId, JSON.parse(JSON.stringify(c)), c.lv);
         };
@@ -2254,8 +2339,9 @@
             let act = c.inn === 1 ? c.t1 : c.t2, s = el('mdSc').value.split('/'), o = el('mdOv').value.split('.');
             act.r = parseInt(s[0]) || 0; act.w = parseInt(s[1]) || 0;
             act.b = ((parseInt(o[0]) || 0) * 6) + (parseInt(o[1]) || 0);
-            if (c.t1.b >= 60 || c.t1.w >= 10) if (c.inn === 1) c.inn = 2;
-            c.fn = (c.inn === 2 && (c.t2.r > c.t1.r || c.t2.b >= 60 || c.t2.w >= 10));
+            const maxBalls = (c.maxOvers || 10) * 6;
+            if (c.t1.b >= maxBalls || c.t1.w >= 10) if (c.inn === 1) c.inn = 2;
+            c.fn = (c.inn === 2 && (c.t2.r > c.t1.r || c.t2.b >= maxBalls || c.t2.w >= 10));
             updUI(); saveToStorage(); window.clMd();
             if (c.currentMatchId && !c._isFresh) saveMatchToFirebase(c.currentMatchId, JSON.parse(JSON.stringify(c)), c.lv);
         };
@@ -2351,12 +2437,27 @@
             if (roster[teamKey]) roster[teamKey].forEach(p => d.options[d.options.length] = new Option(p, p));
         }
 
+        function syncOppositeBadmintonPlayers() {
+            const t1 = el('bdT1Sel').value, t2 = el('bdT2Sel').value;
+            const p1 = el('bdP1Sel'), p2 = el('bdP2Sel');
+            if (!p1 || !p2) return;
+            const sameTeam = !!(t1 && t2 && t1 === t2);
+            const v1 = p1.value, v2 = p2.value;
+            Array.from(p2.options).forEach(o => { if (o.value) o.disabled = (sameTeam && v1 !== '' && o.value === v1); });
+            Array.from(p1.options).forEach(o => { if (o.value) o.disabled = (sameTeam && v2 !== '' && o.value === v2); });
+        }
+
         window.chkTmsBD = function (teamSwitched) {
             let t1 = el('bdT1Sel').value, t2 = el('bdT2Sel').value;
             if (teamSwitched) {
                 if (t1) popBDPlayers('bdP1Sel', t1);
                 if (t2) popBDPlayers('bdP2Sel', t2);
             }
+            if (t1 && t2 && t1 === t2 && el('bdP1Sel').value && el('bdP1Sel').value === el('bdP2Sel').value) {
+                alert("Same players cannot play against each other!");
+                el('bdP2Sel').selectedIndex = 0;
+            }
+            syncOppositeBadmintonPlayers();
             st.badmin.t1.k = t1; st.badmin.t2.k = t2;
             st.badmin.t1.p = el('bdP1Sel').value; st.badmin.t2.p = el('bdP2Sel').value;
             if (t1 && t2 && st.badmin.t1.p && st.badmin.t2.p) {
@@ -2682,6 +2783,8 @@
                     const e = document.getElementById(id);
                     if (e) { e.value = 'league'; e.disabled = false; e.style.opacity = '1'; }
                 });
+                if (el('crOversSel')) { el('crOversSel').value = '10'; el('crOversSel').disabled = false; el('crOversSel').style.opacity = '1'; }
+                if (el('crCustomOvers')) { el('crCustomOvers').value = ''; el('crCustomOvers').style.display = 'none'; el('crCustomOvers').disabled = false; el('crCustomOvers').style.opacity = '1'; }
 
                 const resetEl = (id, val) => { const e = document.getElementById(id); if (e) e.innerText = val; };
                 resetEl('t1R', '0'); resetEl('t1W', '0'); resetEl('t1O', '0.0');
@@ -2907,7 +3010,19 @@
                     st.crick.t2.r = parseInt(s2[0]) || 0; st.crick.t2.w = parseInt(s2[1]) || 0;
                     st.crick.t2.b = (parseInt(o2[0]) || 0) * 6 + (parseInt(o2[1]) || 0);
                     st.crick.inn = rec.innings || 1;
+                    st.crick.maxOvers = parseInt(rec.maxOvers) || 10;
                     st.crick.toss = rec.toss || '';
+                    if (el('crOversSel') && el('crCustomOvers')) {
+                        if (st.crick.maxOvers === 10) {
+                            el('crOversSel').value = '10';
+                            el('crCustomOvers').style.display = 'none';
+                            el('crCustomOvers').value = '';
+                        } else {
+                            el('crOversSel').value = 'custom';
+                            el('crCustomOvers').style.display = 'block';
+                            el('crCustomOvers').value = st.crick.maxOvers;
+                        }
+                    }
                     st.crick.tossDecision = rec.tossDecision || (rec.toss ? (rec.toss === rec.team1 ? 'batting' : 'bowling') : '');
                     st.crick.scorecardLink = rec.scorecardLink || '';
                     setTimeout(() => {
@@ -3133,31 +3248,125 @@
 
         // ─── RESULT ONLY MODAL ────────────────────────────────────────────────────────
 
-        let roGender = 'B';
+        let roGender = 'G';
         let roImages = [];
         let editingRoMatchId = null;
         let editingRoCreatedAt = null;
 
+        function populateRoTeams(g, preserve) {
+            const s1 = el('roT1Sel'), s2 = el('roT2Sel');
+            if (!s1 || !s2) return;
+            const prev1 = preserve ? s1.value : '';
+            const prev2 = preserve ? s2.value : '';
+            s1.innerHTML = ''; s2.innerHTML = '';
+            ALL_TEAMS[g].forEach(code => {
+                const label = `${teamLabel(code)} ${g === 'B' ? 'Boys' : 'Girls'}`;
+                s1.options[s1.options.length] = new Option(label, code);
+                s2.options[s2.options.length] = new Option(label, code);
+            });
+            s1.value = (preserve && ALL_TEAMS[g].includes(prev1)) ? prev1 : ALL_TEAMS[g][0];
+            s2.value = (preserve && ALL_TEAMS[g].includes(prev2)) ? prev2 : ALL_TEAMS[g][1];
+        }
+
+        function populateRoPlayers(side) {
+            const sport = el('roSportSel')?.value || 'table_tennis';
+            const teamSel = el(side === 1 ? 'roT1Sel' : 'roT2Sel');
+            const pSel = el(side === 1 ? 'roP1Sel' : 'roP2Sel');
+            if (!pSel || !teamSel) return;
+
+            if (sport === 'custom') {
+                pSel.style.display = 'none';
+                pSel.innerHTML = '';
+                return;
+            }
+            pSel.style.display = 'block';
+            const list = (indoorRosters[sport] && indoorRosters[sport][roGender] && indoorRosters[sport][roGender][teamSel.value]) || [];
+            pSel.innerHTML = '';
+            if (!list.length) {
+                pSel.options[0] = new Option('No roster — use custom box', '');
+            } else {
+                pSel.options[0] = new Option(`Select Player ${side}`, '');
+                list.forEach(name => { pSel.options[pSel.options.length] = new Option(name, name); });
+            }
+        }
+
+        function syncRoOppositePlayers() {
+            const t1 = el('roT1Sel')?.value, t2 = el('roT2Sel')?.value;
+            const p1 = el('roP1Sel'), p2 = el('roP2Sel');
+            if (!p1 || !p2) return;
+            const sameTeam = !!(t1 && t2 && t1 === t2);
+            const v1 = p1.value, v2 = p2.value;
+            Array.from(p2.options).forEach(o => { if (o.value) o.disabled = (sameTeam && v1 !== '' && o.value === v1); });
+            Array.from(p1.options).forEach(o => { if (o.value) o.disabled = (sameTeam && v2 !== '' && o.value === v2); });
+        }
+
+        window.setRoGender = function (g, preserve = false) {
+            roGender = g;
+            el('roGirlsBtn')?.classList.toggle('active', g === 'G');
+            el('roBoysBtn')?.classList.toggle('active', g === 'B');
+            populateRoTeams(g, preserve);
+            populateRoPlayers(1);
+            populateRoPlayers(2);
+            syncRoOppositePlayers();
+            updateRoScoreLabels();
+        };
+
+        window.onRoSportChange = function () {
+            const sport = el('roSportSel')?.value || 'table_tennis';
+            const customWrap = el('roCustomSportWrap');
+            const n1 = el('roT1Name'), n2 = el('roT2Name');
+            if (customWrap) customWrap.style.display = sport === 'custom' ? 'block' : 'none';
+            if (n1) n1.placeholder = sport === 'custom' ? 'Custom player/team name (optional)' : 'Custom player name (optional)';
+            if (n2) n2.placeholder = sport === 'custom' ? 'Custom player/team name (optional)' : 'Custom player name (optional)';
+            populateRoPlayers(1);
+            populateRoPlayers(2);
+            syncRoOppositePlayers();
+            updateRoScoreLabels();
+        };
+
+        window.onRoTeamChange = function (side) {
+            populateRoPlayers(side);
+            if (el('roT1Sel').value === el('roT2Sel').value && el('roP1Sel').value && el('roP1Sel').value === el('roP2Sel').value) {
+                el('roP2Sel').selectedIndex = 0;
+            }
+            syncRoOppositePlayers();
+            updateRoScoreLabels();
+        };
+
+        window.onRoPlayerChange = function (side) {
+            const t1 = el('roT1Sel').value, t2 = el('roT2Sel').value;
+            const p1 = el('roP1Sel'), p2 = el('roP2Sel');
+            if (t1 === t2 && p1.value && p1.value === p2.value) {
+                alert('Same players cannot play against each other!');
+                (side === 1 ? p1 : p2).selectedIndex = 0;
+            }
+            syncRoOppositePlayers();
+            updateRoScoreLabels();
+        };
+
         function updateRoScoreLabels() {
-            const getLabel = (selId, nameId) => {
+            const isIndoor = el('roSportSel')?.value !== 'custom';
+            const getLabel = (selId, pSelId, nameId) => {
                 const sel = document.getElementById(selId);
+                const pSel = document.getElementById(pSelId);
                 const nameBox = document.getElementById(nameId);
                 const baseName = sel ? sel.options[sel.selectedIndex]?.text : 'Team';
                 const custom = nameBox ? nameBox.value.trim() : '';
-                return (custom ? baseName + ' ' + custom : baseName) + ' Score';
+                const picked = isIndoor && pSel ? pSel.value : '';
+                const extra = custom || picked;
+                return (extra ? baseName + ' ' + extra : baseName) + ' Score';
             };
             const lbl1 = document.getElementById('roT1ScoreLbl');
             const lbl2 = document.getElementById('roT2ScoreLbl');
-            if (lbl1) lbl1.textContent = getLabel('roT1Sel', 'roT1Name');
-            if (lbl2) lbl2.textContent = getLabel('roT2Sel', 'roT2Name');
+            if (lbl1) lbl1.textContent = getLabel('roT1Sel', 'roP1Sel', 'roT1Name');
+            if (lbl2) lbl2.textContent = getLabel('roT2Sel', 'roP2Sel', 'roT2Name');
         }
 
-        // Wire up live label updates when selections or names change
+        // Wire up live label updates when custom names change
         document.addEventListener('DOMContentLoaded', () => {
-            ['roT1Sel', 'roT2Sel', 'roT1Name', 'roT2Name'].forEach(id => {
+            ['roT1Name', 'roT2Name'].forEach(id => {
                 const el2 = document.getElementById(id);
                 if (el2) el2.addEventListener('input', updateRoScoreLabels);
-                if (el2) el2.addEventListener('change', updateRoScoreLabels);
             });
         });
 
@@ -3171,9 +3380,11 @@
             const btnEl = document.getElementById('roPublishBtn');
             if (btnEl) btnEl.textContent = '🏆 Publish Result';
 
+            document.getElementById('roSportSel').value = 'table_tennis';
             document.getElementById('roCustomSport').value = '';
-            document.getElementById('roT1Sel').selectedIndex = 0;
-            document.getElementById('roT2Sel').selectedIndex = 0;
+            document.getElementById('roMatchType').value = 'league';
+            setRoGender('G', false);
+            onRoSportChange();
             document.getElementById('roT1Name').value = '';
             document.getElementById('roT2Name').value = '';
             document.getElementById('roT1Score').value = '';
@@ -3195,24 +3406,37 @@
             const btnEl = document.getElementById('roPublishBtn');
             if (btnEl) btnEl.textContent = '🏆 Update Result';
 
+            const sportKey = (rec.sport || sportFolder || '').toLowerCase();
+            const isKnownIndoor = ['table_tennis', 'carrom', 'chess'].includes(sportKey);
+            document.getElementById('roSportSel').value = isKnownIndoor ? sportKey : 'custom';
             const displaySport = (rec.sport || sportFolder).replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-            document.getElementById('roCustomSport').value = displaySport;
+            document.getElementById('roCustomSport').value = isKnownIndoor ? '' : displaySport;
 
             document.getElementById('roMatchType').value = rec.matchType || 'league';
 
-            const allVals = ['ABH-B', 'ABH-G', 'VYV-B', 'VYV-G', 'ADH-B', 'ADH-G', 'PRJ-B', 'PRJ-G', 'SHO-B', 'SHO-G'];
-            const setTeamVal = (selId, nameId, teamVal, displayName) => {
+            const g = (rec.gender === 'boys' || String(rec.team1).endsWith('-B')) ? 'B' : 'G';
+            setRoGender(g, false);
+            onRoSportChange();
+
+            const setTeamAndPlayer = (selId, pSelId, nameId, teamVal, displayName) => {
                 const sel = document.getElementById(selId);
+                const pSel = document.getElementById(pSelId);
                 const nameBox = document.getElementById(nameId);
-                if (sel) sel.value = allVals.includes(teamVal) ? teamVal : 'ABH-B';
-                if (nameBox) {
-                    // If display name differs from the base team label, store it as custom
-                    const baseLabel = sel ? sel.options[sel.selectedIndex]?.text : '';
-                    nameBox.value = (displayName && displayName !== baseLabel) ? displayName : '';
+                if (sel && ALL_TEAMS[g].includes(teamVal)) sel.value = teamVal;
+                populateRoPlayers(selId === 'roT1Sel' ? 1 : 2);
+                const baseLabel = sel ? sel.options[sel.selectedIndex]?.text : '';
+                const cleanDisp = (displayName && displayName !== baseLabel) ? displayName : '';
+                if (isKnownIndoor && pSel && cleanDisp && Array.from(pSel.options).some(o => o.value === cleanDisp)) {
+                    pSel.value = cleanDisp;
+                    if (nameBox) nameBox.value = '';
+                } else {
+                    if (pSel) pSel.selectedIndex = 0;
+                    if (nameBox) nameBox.value = cleanDisp;
                 }
             };
-            setTeamVal('roT1Sel', 'roT1Name', rec.team1, rec.team1DisplayName || '');
-            setTeamVal('roT2Sel', 'roT2Name', rec.team2, rec.team2DisplayName || '');
+            setTeamAndPlayer('roT1Sel', 'roP1Sel', 'roT1Name', rec.team1, rec.team1DisplayName || '');
+            setTeamAndPlayer('roT2Sel', 'roP2Sel', 'roT2Name', rec.team2, rec.team2DisplayName || '');
+            syncRoOppositePlayers();
 
             document.getElementById('roT1Score').value = rec.team1Score || '';
             document.getElementById('roT2Score').value = rec.team2Score || '';
@@ -3304,24 +3528,40 @@
         };
 
         window.publishResultOnly = async function () {
-            const rawSport = document.getElementById('roCustomSport').value.trim();
-            if (!rawSport) { alert('Please enter a sport name.'); return; }
-            const sportName = rawSport.toLowerCase().replace(/[.#$/[\]]/g, '').replace(/\s+/g, '_') || 'custom';
+            const selSport = document.getElementById('roSportSel').value;
+            let sportName = selSport;
+            if (selSport === 'custom') {
+                const rawSport = document.getElementById('roCustomSport').value.trim();
+                if (!rawSport) { alert('Please enter a sport name.'); return; }
+                sportName = rawSport.toLowerCase().replace(/[.#$/[\]]/g, '').replace(/\s+/g, '_') || 'custom';
+            }
 
             const t1 = document.getElementById('roT1Sel').value;
             const t2 = document.getElementById('roT2Sel').value;
-            const t1Name = document.getElementById('roT1Name').value.trim();
-            const t2Name = document.getElementById('roT2Name').value.trim();
+            const isIndoor = selSport !== 'custom';
+            const p1Drop = isIndoor ? (document.getElementById('roP1Sel')?.value || '') : '';
+            const p2Drop = isIndoor ? (document.getElementById('roP2Sel')?.value || '') : '';
+            const t1Name = document.getElementById('roT1Name').value.trim() || p1Drop;
+            const t2Name = document.getElementById('roT2Name').value.trim() || p2Drop;
 
             if (!t1 || !t2) { alert('Please select both teams.'); return; }
-            if (t1 === t2 && !t1Name && !t2Name) { alert('Same team selected — please add custom names to tell them apart.'); return; }
+            if (t1 === t2) {
+                if (!t1Name || !t2Name) {
+                    alert('Same team selected — please select or enter both player names to tell them apart.');
+                    return;
+                }
+                if (t1Name.toLowerCase() === t2Name.toLowerCase()) {
+                    alert('Same players cannot play against each other!');
+                    return;
+                }
+            }
 
             const score1 = document.getElementById('roT1Score').value.trim() || '0';
             const score2 = document.getElementById('roT2Score').value.trim() || '0';
             const remarks = document.getElementById('roRemarks').value.trim();
 
             const now = new Date().toISOString();
-            const gender = t1.endsWith('-B') ? 'boys' : 'girls';
+            const gender = roGender === 'B' ? 'boys' : 'girls';
 
             let matchId = editingRoMatchId;
             let createdAt = editingRoCreatedAt || now;
@@ -3346,7 +3586,6 @@
                 team2DisplayName: t2Name || '',
                 team1Logo: logos[t1] || '',
                 team2Logo: logos[t2] || '',
-                gender: t1.endsWith('-B') ? 'boys' : 'girls',
                 team1Score: score1,
                 team2Score: score2,
                 remarks: remarks || '',
@@ -3633,7 +3872,7 @@
         // ─── FIXTURE MAKER (1:1 2000x2000 INSTA POST) ──────────────────────────
         const FX_BG_URL = 'https://i.ibb.co/6zbLqDj/3113ffa07f5c1d7c40e2ce22f2e147c8.jpg';
         const FX_TEAMS = [
-            { code: 'ABH', name: 'ABHYDAYANS',   logo: 'https://i.ibb.co/hFSd5QNH/IMG-4213.png' },
+            { code: 'ABH', name: 'ABHYUDAYANS',   logo: 'https://i.ibb.co/hFSd5QNH/IMG-4213.png' },
             { code: 'VYV', name: 'VYVIDHYANS',   logo: 'https://i.ibb.co/TDz9YxP3/IMG-4240.png' },
             { code: 'ADH', name: 'ADHIRANS',     logo: 'https://i.ibb.co/6RdWHBQL/IMG-4241.png' },
             { code: 'PRJ', name: 'PRAJVALYANS',  logo: 'https://i.ibb.co/FLvxMZgV/IMG-4242.png' },
