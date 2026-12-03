@@ -10344,6 +10344,52 @@ if (resultsScrollRow) {
     background: rgba(255, 255, 255, 0.14);
     border: 1px solid rgba(255, 255, 255, 0.45);
 }
+
+#teams .tr-trophy {              /* gold shining trophy */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    margin-left: 7px;
+    vertical-align: -0.14em;
+    animation: trTrophyShine 2.2s ease-in-out infinite;
+}
+
+#teams .tr-trophy svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+@keyframes trTrophyShine {
+    0%, 100% {
+        filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.55)) brightness(1);
+        transform: scale(1);
+    }
+    50% {
+        filter: drop-shadow(0 0 10px rgba(255, 232, 110, 0.95)) brightness(1.22);
+        transform: scale(1.06);
+    }
+}
+
+body.perf-mode #teams .tr-trophy {
+    animation: none !important;
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.65));
+}
+
+#teams .tr-note {                /* faint bottom notice */
+    flex-shrink: 0;
+    width: min(92vw, 420px);
+    margin-top: 26px;
+    text-align: center;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.35);
+}
  
 /* ---------- background objects ---------- */
 #teams .tr-bg {
@@ -10422,35 +10468,77 @@ body.perf-mode #teams .tr-switch {
     const SQUADS = {
         ABH: {
             boys: {
-                cricket: [],
-                basketball: [
-                    'ADITYA [C]', 'AMAN', 'AVINASH', 'DEEKSHITH', 'HEMANTH',
-                    'NITHIN', 'PRASANTH', 'RAHUL', 'DANIEL', 'SHANKAR REDDY'
+                cricket: [
+                    'PRASANTH [C]', 'VISWA', 'ROHAN', 'AMAN', 'RAYUDU',
+                    'SHANKAR', 'BHUVI', 'HEMANTH', 'DEEKSHITH', 'POOJITH',
+                    'GEO', 'VAMSI', 'SYAM', 'ESWAR', 'RAHUL'
                 ],
-                volleyball: [
-                    'SHANKAR', 'AVINASH', 'RAYUDU', 'SRIHITH', 'DEEKSHITH', 'BARGHAV',
-                    'VISWA', 'MANAS', 'SUDEEP', 'PRASHANTH', 'MASTAN', 'RAHUL'
+                basketball: [ '[W]',
+                    'ADITYA [C]', 'AMAN', 'AVINASH', 'DEEKSHIT', 'HEMANTH',
+                    'PRASANTH', 'RAHUL', 'NITIN', 'SHANKAR', 'DANNY'
+                ],
+                volleyball: [ '[W]',
+                    'MASTAN [C]', 'AVINASH', 'RAYUDU', 'SRIHITH CR', 'DEEKSHITH',
+                    'BARGHAV', 'VISWA', 'MANAS', 'SUDEEP', 'PRASHANTH',
+                    'SHANKAR', 'RAHUL'
                 ],
                 ballBadminton: [],
-                badmintonDoubles: [],
-                badmintonSingles: [],
-                tableTennis: [],
-                carrom: [
-                    ['RAHUL', 'PRANAV'],
-                    ['NITIN', 'NIKHIL'],
-                    ['VAMSI', 'DANIEL'],
-                    ['PRASHANTH', 'SHANKAR'],
-                    ['KANDI', 'ADITYA'],
-                    ['DINESH', 'POOJITH'],
-                    ['ESHWAR', 'HAVA']
+                badmintonDoubles: [
+                    ['NITIN', 'CHAITANYA'],
+                    ['TARUN', 'POOJITH'],
+                    ['SYAM', 'ZAMEER'],
+                    ['HAWA [W]', 'BHUVI']
                 ],
-                chess: []
+                badmintonSingles: ['POOJITH [W]', 'SYAM', 'KANDI TARUN'],
+                tableTennis: ['DINESH', 'NIKHIL', 'TARUN', 'POOJITH', 'NITIN'],
+                carrom: [
+                    ['PRASANT', 'SHANKAR'],
+                    ['NITIN', 'NIKHIL'],
+                    ['DINESH', 'POOJITH'],
+                    ['ESHWAR', 'HAWA'],
+                    ['RAHUL', 'BENDI'],
+                    ['TARUN', 'ADITYA'],
+                    ['VAMSI', 'DANNY']
+                ],
+                chess: ['SYAM']
             },
-            girls: {}
+            girls: {
+                cricket: [
+                    'ASRITHA [C]', 'LAVANYA (VC)', 'YAASMEEN', 'NEERAJA', 'SAILI',
+                    'PRASHANTHI', 'PREMA', 'SRIYANTHI', 'NIKITHA', 'MONIKA',
+                    'AKSHAYA', 'KUSHIE', 'SARAYU', 'NEHA', 'AMRUTHA'
+                ],
+                basketball: [
+                    'NIKITHA [C]', 'LAVANYA', 'YAASMEEN', 'ASRITHA',
+                    'MONIKA', 'NEERAJA', 'SRIYANTHI', 'NEHA SRI'
+                ],
+                throwball: [
+                    'MONIKA [C]', 'NEHA SRI (VC)', 'YAASMEEN', 'ASRITHA', 'SNEHA',
+                    'VAISHNAVI', 'SRIYANTHI', 'NIKITHA', 'SREYA', 'NEERAJA',
+                    'POOJA', 'HARIKA', 'SIRISHREE'
+                ],
+                badmintonDoubles: [
+                    ['NEHA', 'PARVATHI'],
+                    ['YAASMEEN', 'NISCHALA'],
+                    ['NIKITHA', 'NEERAJA'],
+                    ['SRIYANTHI', 'PREMA']
+                ],
+                badmintonSingles: ['NISCHALA', 'PARVATHI', 'NEERAJA', 'SRIYANTHI'],
+                tableTennis: ['ASRITHA', 'YAASMEEN', 'LAVANYA'],
+                carrom: [
+                    ['AMRUTHA', 'SAILI'],
+                    ['NEHARIKA', 'RASHMITHA'],
+                    ['PREMA', 'SOWMYA'],
+                    ['MYTHILI', 'PARVATHI'],
+                    ['NIKITHA', 'ALEKHYA'],
+                    ['MONIKA', 'HARIKA']
+                ],
+                chess: ['SHUBANGEE', 'PAUL']
+            }
         },
         VYV: {
             boys: {
-                cricket: [
+                cricket: [ '[W]',
                     'AVINASH', 'HEMANTH', 'VARUN', 'VIVEK', 'CYRUS',
                     'RAMESH', 'BHUVAN', 'VAMSI', 'PAVAN', 'PRASANNA',
                     'SRINU', 'PUJAN', 'VAISHNAV', 'RAKESH', 'VARUN B'
@@ -10468,7 +10556,7 @@ body.perf-mode #teams .tr-switch {
                     ['S. PUJAN', 'P. VAISHNAV']
                 ],
                 badmintonSingles: ['S. PUJAN', 'P. VAISHNAV'],
-                tableTennis: ['PUJAN', 'MOHITH', 'DEEPAK', 'VAISHNAV', 'BHEEMSH'],
+                tableTennis: ['PUJAN [W]', 'MOHITH', 'DEEPAK', 'VAISHNAV', 'BHEEMSH'],
                 carrom: [
                     ['DEEPAK', 'SIVESH'],
                     ['PUJAN', 'MANOJ'],
@@ -10500,7 +10588,7 @@ body.perf-mode #teams .tr-switch {
                     ['KAVYA', 'ADITI']
                 ],
                 badmintonSingles: ['SANGYA', 'BHAVANI', 'SHIVANI', 'KANISHKA'],
-                tableTennis: ['SREEKARI', 'KANISHKA', 'JAHNAVI', 'KHUSHI'],
+                tableTennis: ['SREEKARI [W]', 'KANISHKA', 'JAHNAVI', 'KHUSHI'],
                 carrom: [
                     ['SHIVANI', 'KUNDANIKA'],
                     ['E. LALITHA', 'PRANAVYA'],
@@ -10522,7 +10610,7 @@ body.perf-mode #teams .tr-switch {
                 badmintonSingles: ['MURALI PRASHANTH', 'MOURYA', 'BHANU', 'DEEKSHITH'],
                 tableTennis: ['SIVA KRISHNA', 'AYUSH', 'BHANU'],
                 carrom: [['PRINCE', 'SRINIVAS'], ['HITESH', 'MASTAN'], ['BALAJI', 'SIDDARTHA'], ['SUMANTH', 'HESHWANTH'], ['RANJAN', 'TARAK']],
-                chess: ['RAJESH', 'ABHISHEK', 'M.AKSHAY', 'BHANU', 'SHIVA']
+                chess: ['RAJESH [W]', 'ABHISHEK', 'M.AKSHAY', 'BHANU', 'SHIVA']
             },
             girls: {
                 cricket: ['SRISA [C]', 'KUMKUM', 'KAVYA', 'POOJITHA', 'JASHMITHA', 'RUCHITHA', 'HARINYA',
@@ -10536,35 +10624,72 @@ body.perf-mode #teams .tr-switch {
                 chess: ['ANJALI', 'NIROSHA', 'RUCHITHA']
             }
         },
-        PRJ: {
+       PRJ: {
             boys: {
                 cricket: [
                     'M. ROHAN', 'T. SAI', 'J. MAHENDRA', 'SHUBHAM', 'SUNDHAR',
                     'VAARSHIK', 'CHIRAG', 'VINOD', 'TEJA NAIDU', 'KIRAN',
-                    'FAROOQ', 'UDAY KIRAN REDDY', 'PRASANTH', 'ATCHITH', 'SRI CHARAN'
+                    'FAROOQ', 'UDAY KIRAN REDDY', 'PRASANTH', 'ATCHITH', 'SHANKAR'
                 ],
                 basketball: [
                     'VINOD', 'UDAY REDDY', 'GOWTHAM', 'SUNDHAR', 'SUHRIT',
                     'SUBHAM', 'CHIRAG', 'CHETHAN', 'SASIDHAR', 'PRASANTH'
                 ],
                 volleyball: [
-                    'UDAY REDDY', 'PRASANTH', 'ROHAN', 'MAHENDRA', 'ROHIT JAYARAO',
-                    'SAI', 'VIVEK', 'SAI SUNDAR', 'TARAK', 'GOWTHAM'
+                    'PRASANTH', 'UDAY REDDY', 'ROHAN', 'MAHENDRA', 'ROHIT JAYARAO',
+                    'SAI', 'VIVEK', 'SAI SUNDAR', 'TARAK', 'GOWTHAM',
+                    'FAROOQ', 'MAHESH'
                 ],
                 ballBadminton: [],
-                badmintonDoubles: [],
-                badmintonSingles: [],
+                badmintonDoubles: [
+                    ['GOWTHAM', 'FAROOQ'],
+                    ['CHADRANSHU DEV', 'CHIRAG'],
+                    ['SRICHARAN', 'SHUBHAM'],
+                    ['PRASHANT', 'VAARSHIK']
+                ],
+                badmintonSingles: ['GOWTHAM', 'FAROOQ', 'CHADRANSHU DEV', 'SHUBHAM'],
                 tableTennis: ['GOWTHAM', 'UDAY REDDY', 'SUBHAM', 'SAI', 'PRASANTH'],
                 carrom: [
                     ['MAHINDRA', 'ROHAN'],
                     ['VINOD', 'SAI'],
                     ['TEJA NAIDU', 'JASWANTH'],
                     ['PRASANTH', 'UDAY REDDY'],
-                    ['DHANUSH.V', 'BALAJI']
+                    ['DHANUSH V', 'BALAJI']
                 ],
                 chess: ['JASWANTH', 'UDAY REDDY', 'CHIRAG', 'MAHESH', 'PRASANTH']
             },
-            girls: {}
+            girls: {
+                cricket: [
+                    'BHAVYA', 'RACHANA', 'AMRUTHA', 'PAVANI', 'MADHURI',
+                    'BHARGAVI', 'AASRITHA', 'RESHMA', 'BHUVANA', 'DEEKSHITHA',
+                    'GAYATRI', 'POOJITHA', 'SIRISHA', 'YOGESHWARI', 'HIMA BINDU'
+                ],
+                basketball: [
+                    'PAVANI', 'YOGESWARI', 'SIRISHA', 'JAHNAVI', 'HIMA BINDU',
+                    'BHARGAVI', 'LIANA', 'RACHANA', 'PUJITHA', 'AASRITHA'
+                ],
+                throwball: [
+                    'RISHITA', 'LIANA', 'HIMA BINDU', 'AMRUTHA', 'BHARGAVI',
+                    'MADHURI', 'NAGA DEVI', 'AASRITHA', 'SIRISHA', 'DEEKSHITHA',
+                    'PURNA CHANDRIKA', 'KRUTHI'
+                ],
+                badmintonDoubles: [
+                    ['NAFIYA', 'JAHNAVI'],
+                    ['RESHMA', 'GAYATRI'],
+                    ['PURNA CHANDRIKA', 'BHUVANA KRUTHI'],
+                    ['DHANA', 'VAISHNAVI']
+                ],
+                badmintonSingles: ['JAHNAVI', 'PURNA CHANDRIKA', 'VAISHNAVI', 'DHANA'],
+                tableTennis: ['PURNA', 'YOGESHWARI', 'ANUSHA', 'PUJITHA', 'SHREYA'],
+                carrom: [
+                    ['SHREYA', 'GAYATRI'],
+                    ['DEEKSHITA', 'AASRITHA'],
+                    ['SHRUTI', 'VAISHNAVI'],
+                    ['YOGESWARI', 'PUJITHA'],
+                    ['PAVANI', 'LIANA']
+                ],
+                chess: ['DEEKSHITHA', 'HIMA BINDU', 'YOGESWARI', 'VENNELA', 'PUJITHA']
+            }
         },
         SHO: {
             boys: {
@@ -10705,52 +10830,81 @@ body.perf-mode #teams .tr-switch {
        6) BUILD THE PAGES
     ============================================================ */
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
- 
+
+    const TROPHY_HTML =
+        '<span class="tr-trophy" aria-label="Winner">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path fill="#f5c518" d="M19 4h-2V3a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1H5a1 1 0 0 0-1 1v2.5c0 2.4 1.6 4.4 3.8 5A5.02 5.02 0 0 0 11 15.9V19H8.5a.5.5 0 0 0-.5.5V21h8v-1.5a.5.5 0 0 0-.5-.5H13v-3.1a5.02 5.02 0 0 0 3.2-3.4c2.2-.6 3.8-2.6 3.8-5V5a1 1 0 0 0-1-1zM5.5 7.5V5.5H7v5.2A3.5 3.5 0 0 1 5.5 7.5zm13 0A3.5 3.5 0 0 1 17 10.7V5.5h1.5v2z"/>' +
+        '<path fill="#fff3b0" d="M9.2 4.5h1.6v6.2c0 1.1.3 2 .8 2.6-.9-.6-2.4-1.8-2.4-4V4.5z"/>' +
+        '</svg></span>';
+
+    const hasWinTag = s => /\[w\]/i.test(String(s));
+    const isOnlyWinTag = x => typeof x === 'string' && /^\s*\[w\]\s*$/i.test(x);
+    const itemHasWin = x => Array.isArray(x) ? x.some(hasWinTag) : hasWinTag(x);
+
     function nameHTML(n) {
         if (Array.isArray(n)) return n.map(nameHTML).join('<span class="tr-and">and</span>');
-        const cap = /\s*\[C\]\s*$/i.test(n);
-        return esc(String(n).replace(/\s*\[C\]\s*$/i, '')) + (cap ? '<span class="tr-cap">C</span>' : '');
+        const raw = String(n);
+        const cap = /\[c\]/i.test(raw);
+        const win = hasWinTag(raw);
+        const clean = raw.replace(/\s*\[[cw]\]\s*/gi, ' ').trim();
+        return esc(clean) + (cap ? '<span class="tr-cap">C</span>' : '') + (win ? TROPHY_HTML : '');
     }
- 
-    function cardHTML(team, g, sp) {
+
+    function buildCard(team, g, sp) {
         const sq = SQUADS[team.code] && SQUADS[team.code][g];
-        const data = (sq && sq[sp.k]) || [];
-        if (!data.length) {
-            if (sp.z === 'i') return '';
-            return '<div class="tr-card tr-blank"><div class="tr-head">' + sp.t + '</div></div>';
-        }
-        return '<div class="tr-card" data-icon="' + sp.i + '" data-seed="' + team.code + g + sp.k + '">' +
-            '<div class="tr-bg"></div><div class="tr-head">' + sp.t + '</div><div class="tr-line"></div>' +
-            '<ul class="tr-names">' + data.map(n => '<li>' + nameHTML(n) + '</li>').join('') + '</ul></div>';
+        const raw = (sq && sq[sp.k]) || [];
+        const hasTeamWin = raw.some(isOnlyWinTag) || hasWinTag(sp.t);
+        const players = raw.filter(x => !isOnlyWinTag(x));
+        if (!players.length) return null;
+
+        const hasPlayerWin = players.some(itemHasWin);
+        const sorted = [
+            ...players.filter(itemHasWin),
+            ...players.filter(x => !itemHasWin(x))
+        ];
+
+        const headText = esc(sp.t.replace(/\s*\[w\]\s*/gi, ' ').trim()) + (hasTeamWin ? TROPHY_HTML : '');
+        const html = '<div class="tr-card" data-icon="' + sp.i + '" data-seed="' + team.code + g + sp.k + '">' +
+            '<div class="tr-bg"></div><div class="tr-head">' + headText + '</div><div class="tr-line"></div>' +
+            '<ul class="tr-names">' + sorted.map(n => '<li>' + nameHTML(n) + '</li>').join('') + '</ul></div>';
+
+        return { z: sp.z, priority: hasTeamWin || hasPlayerWin, html };
     }
- 
+
     function listHTML(team, g) {
+        const cards = LAYOUT[g].map(sp => buildCard(team, g, sp)).filter(Boolean);
+        const prioritize = arr => [...arr.filter(c => c.priority), ...arr.filter(c => !c.priority)];
+        const ordered = [
+            ...prioritize(cards.filter(c => c.z === 'o')),
+            ...prioritize(cards.filter(c => c.z === 'i'))
+        ];
+
         let html = '', last = '';
-        LAYOUT[g].forEach(sp => {
-            const card = cardHTML(team, g, sp);
-            if (!card) return;
-            if (SHOW_SECTION_LABELS && sp.z !== last) {
-                html += '<div class="tr-sec">' + (sp.z === 'o' ? 'Outdoor' : 'Indoor') + '</div>';
-                last = sp.z;
+        ordered.forEach(c => {
+            if (SHOW_SECTION_LABELS && c.z !== last) {
+                html += '<div class="tr-sec">' + (c.z === 'o' ? 'Outdoor' : 'Indoor') + '</div>';
+                last = c.z;
             }
-            html += card;
+            html += c.html;
         });
         return html;
     }
- 
+
     roster.querySelectorAll('.logo-viewport').forEach(v => v.remove());   // clears any old blocks
- 
+
     TEAMS_INFO.forEach(team => {
         const v = document.createElement('div');
         v.className = 'logo-viewport';
         v.dataset.team = team.code;
         v.innerHTML =
             '<div class="roster-head"><img class="roster-logo" src="' + team.logo + '" alt="">' +
-            '<div class="roster-name">' + team.name + '</div></div>' +
+            '<div class="roster-name">' + nameHTML(team.name) + '</div></div>' +
             '<div class="tr-switch"><button type="button" class="on" data-g="boys">Boys</button>' +
             '<button type="button" data-g="girls">Girls</button></div>' +
             '<div class="tr-list is-on" data-g="boys">' + listHTML(team, 'boys') + '</div>' +
-            '<div class="tr-list" data-g="girls">' + listHTML(team, 'girls') + '</div>';
+            '<div class="tr-list" data-g="girls">' + listHTML(team, 'girls') + '</div>' +
+            '<div class="tr-note">* For changes please DM lakshya official instagram page</div>';
         roster.appendChild(v);
     });
  
