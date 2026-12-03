@@ -5613,11 +5613,7 @@ body.perf-mode .page-refresh-btn {
             overflow-y: auto;
             overflow-x: hidden;
             -webkit-overflow-scrolling: touch;
-            padding: 16px 20px 140px 20px;
-        }
-
-        #fixtures .fixtures-scroll.has-multi {
-            padding-bottom: 36vh;
+            padding: 12px 20px 20px 20px;
         }
 
         #fixtures .fx-stack-list {
@@ -5627,19 +5623,20 @@ body.perf-mode .page-refresh-btn {
             display: flex;
             flex-direction: column;
             gap: 18px;
+            padding-bottom: 24px;
         }
 
         #fixtures .fx-photo-card {
             position: -webkit-sticky;
             position: sticky;
-            top: calc(var(--fx-idx, 0) * 14px);
+            top: calc(8px + var(--fx-idx, 0) * 26px);
             z-index: calc(var(--fx-idx, 0) + 1);
             width: 100%;
             border-radius: 22px;
             overflow: hidden;
             background: #0d0d10;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.8), 0 18px 40px rgba(0, 0, 0, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.85), 0 18px 40px rgba(0, 0, 0, 0.75);
             transform-origin: center top;
             will-change: transform, filter;
         }
@@ -6152,7 +6149,44 @@ body.perf-mode .page-refresh-btn {
                                     style="text-align:center; color:rgba(255,255,255,0.18); font-size:0.72rem; letter-spacing:2.5px; text-transform:uppercase; margin-top:50px; font-family:system-ui,sans-serif; font-weight:500;">
                                     website made by abhyudayans</p>
 
-                                    
+                                    <!-- TEMP TEST TOGGLE: REMOVE LATER -->
+                                <div style="display:flex; justify-content:center; margin-top:24px;">
+                                    <button id="perfModeTestToggle" type="button"
+                                        style="touch-action:manipulation; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.22); color:#ffffff; padding:10px 18px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; cursor:pointer;">
+                                        Mode: Loading...
+                                    </button>
+                                </div>
+                                <script>
+                                    (function () {
+                                        const btn = document.getElementById('perfModeTestToggle');
+                                        if (!btn) return;
+
+                                        function syncLabel() {
+                                            const isPerf = document.body.classList.contains('perf-mode');
+                                            btn.textContent = isPerf ? 'Perf Mode (Low-End): ON' : 'Perf Mode (Main): OFF';
+                                            btn.style.borderColor = isPerf ? '#FFCC00' : 'rgba(255,255,255,0.22)';
+                                            btn.style.color = isPerf ? '#FFCC00' : '#ffffff';
+                                        }
+
+                                        btn.addEventListener('click', function () {
+                                            const wasPerf = document.body.classList.contains('perf-mode');
+                                            document.body.classList.toggle('perf-mode');
+                                            syncLabel();
+
+                                            // Re-sync Home page transforms & restart 3D idle loop when switching back to Main mode
+                                            if (typeof updateScrollTransformations === 'function') {
+                                                updateScrollTransformations();
+                                            }
+                                            if (wasPerf && typeof updateLogoIdleMovement === 'function') {
+                                                requestAnimationFrame(updateLogoIdleMovement);
+                                            }
+                                        });
+
+                                        syncLabel();
+                                    })();
+                                </script>
+                                <!-- /TEMP TEST TOGGLE -->
+
                             </div>
                         </div>
                     </div>
@@ -11197,37 +11231,52 @@ body.perf-mode #teams .tr-switch {
             return `${day}${suf} Dec`;
         }
 
-        function updateStackDepth() {
-            stackTicking = false;
+        function syncFixturesStackPadding() {
             const cards = listEl.querySelectorAll('.fx-photo-card');
-            if (!cards.length) return;
-
-            if (document.body.classList.contains('perf-mode')) {
-                cards.forEach(c => {
-                    c.style.transform = '';
-                    c.style.filter = '';
-                });
+            if (cards.length <= 1) {
+                listEl.style.paddingBottom = '24px';
                 return;
             }
+            const lastCard = cards[cards.length - 1];
+            const lastIdx = Math.min(cards.length - 1, 5);
+            const lastTop = 8 + lastIdx * 26;
+            const usableH = Math.max(0, scrollEl.clientHeight - 20);
+            const needed = Math.max(24, Math.ceil(usableH - (lastTop + lastCard.offsetHeight)));
+            listEl.style.paddingBottom = needed + 'px';
+        }
+
+        function updateStackDepth() {
+            stackTicking = false;
+            const cards = Array.from(listEl.querySelectorAll('.fx-photo-card'));
+            if (!cards.length) return;
 
             const baseTop = scrollEl.getBoundingClientRect().top;
-            cards.forEach((card, i) => {
+            const isPerf = document.body.classList.contains('perf-mode');
+
+            const pairCover = new Array(cards.length).fill(0);
+            for (let i = 0; i < cards.length - 1; i++) {
+                const cur = cards[i];
                 const next = cards[i + 1];
-                if (!next) {
-                    card.style.transform = 'scale(1)';
-                    card.style.filter = 'brightness(1)';
-                    return;
-                }
-                const curTop = card.getBoundingClientRect().top - baseTop;
+                const curTop = cur.getBoundingClientRect().top - baseTop;
                 const nextTop = next.getBoundingClientRect().top - baseTop;
-                const h = Math.max(card.offsetHeight, 1);
-                // 0 when sitting normally in list, 1 when next card has stacked over it
-                const progress = Math.max(0, Math.min(1, 1 - (nextTop - curTop - 14) / h));
-                const sc = 1 - progress * 0.055;
-                const br = 1 - progress * 0.35;
-                card.style.transform = `scale(${sc.toFixed(4)})`;
-                card.style.filter = `brightness(${br.toFixed(3)})`;
-            });
+                const restGap = (Math.min(i + 1, 5) - Math.min(i, 5)) * 26;
+                const startGap = Math.max(cur.offsetHeight * 0.75, restGap + 1);
+                pairCover[i] = Math.max(0, Math.min(1, 1 - (nextTop - curTop - restGap) / (startGap - restGap)));
+            }
+
+            let depth = 0;
+            for (let i = cards.length - 1; i >= 0; i--) {
+                if (i < cards.length - 1) depth += pairCover[i];
+                const cappedDepth = Math.min(depth, 4);
+                const sc = 1 - cappedDepth * 0.035;
+                cards[i].style.transform = `scale(${sc.toFixed(4)})`;
+                if (isPerf) {
+                    cards[i].style.filter = '';
+                } else {
+                    const br = 1 - Math.min(cappedDepth * 0.18, 0.55);
+                    cards[i].style.filter = `brightness(${br.toFixed(3)})`;
+                }
+            }
         }
 
         scrollEl.addEventListener('scroll', () => {
@@ -11250,12 +11299,11 @@ body.perf-mode #teams .tr-switch {
             scrollEl.scrollTop = 0;
 
             if (!files.length) {
-                scrollEl.classList.remove('has-multi');
+                listEl.style.paddingBottom = '24px';
                 listEl.innerHTML = '<div class="fx-empty-msg">Dropping soon</div>';
                 return;
             }
 
-            scrollEl.classList.toggle('has-multi', files.length > 1);
             listEl.innerHTML = '';
 
             files.forEach((file, idx) => {
@@ -11265,7 +11313,7 @@ body.perf-mode #teams .tr-switch {
 
                 const card = document.createElement('div');
                 card.className = 'fx-photo-card';
-                card.style.setProperty('--fx-idx', Math.min(idx, 6));
+                card.style.setProperty('--fx-idx', Math.min(idx, 5));
 
                 const img = document.createElement('img');
                 img.alt = `${formatDecDate(activeDay)} Fixture ${idx + 1}`;
@@ -11275,6 +11323,7 @@ body.perf-mode #teams .tr-switch {
                     if (this.src !== rawUrl) this.src = rawUrl;
                 };
                 img.onload = function () {
+                    syncFixturesStackPadding();
                     requestAnimationFrame(updateStackDepth);
                 };
 
@@ -11282,6 +11331,7 @@ body.perf-mode #teams .tr-switch {
                 listEl.appendChild(card);
             });
 
+            syncFixturesStackPadding();
             requestAnimationFrame(updateStackDepth);
         }
 
@@ -11366,10 +11416,15 @@ body.perf-mode #teams .tr-switch {
         window.addEventListener('appPageChanged', (e) => {
             if (e.detail.index === 2) {
                 loadFixtures(false);
+                requestAnimationFrame(() => {
+                    syncFixturesStackPadding();
+                    updateStackDepth();
+                });
             }
         });
 
         window.addEventListener('resize', () => {
+            syncFixturesStackPadding();
             requestAnimationFrame(updateStackDepth);
         });
 
