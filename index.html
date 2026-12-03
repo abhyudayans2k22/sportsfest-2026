@@ -6149,43 +6149,7 @@ body.perf-mode .page-refresh-btn {
                                     style="text-align:center; color:rgba(255,255,255,0.18); font-size:0.72rem; letter-spacing:2.5px; text-transform:uppercase; margin-top:50px; font-family:system-ui,sans-serif; font-weight:500;">
                                     website made by abhyudayans</p>
 
-                                    <!-- TEMP TEST TOGGLE: REMOVE LATER -->
-                                <div style="display:flex; justify-content:center; margin-top:24px;">
-                                    <button id="perfModeTestToggle" type="button"
-                                        style="touch-action:manipulation; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.22); color:#ffffff; padding:10px 18px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; cursor:pointer;">
-                                        Mode: Loading...
-                                    </button>
-                                </div>
-                                <script>
-                                    (function () {
-                                        const btn = document.getElementById('perfModeTestToggle');
-                                        if (!btn) return;
-
-                                        function syncLabel() {
-                                            const isPerf = document.body.classList.contains('perf-mode');
-                                            btn.textContent = isPerf ? 'Perf Mode (Low-End): ON' : 'Perf Mode (Main): OFF';
-                                            btn.style.borderColor = isPerf ? '#FFCC00' : 'rgba(255,255,255,0.22)';
-                                            btn.style.color = isPerf ? '#FFCC00' : '#ffffff';
-                                        }
-
-                                        btn.addEventListener('click', function () {
-                                            const wasPerf = document.body.classList.contains('perf-mode');
-                                            document.body.classList.toggle('perf-mode');
-                                            syncLabel();
-
-                                            // Re-sync Home page transforms & restart 3D idle loop when switching back to Main mode
-                                            if (typeof updateScrollTransformations === 'function') {
-                                                updateScrollTransformations();
-                                            }
-                                            if (wasPerf && typeof updateLogoIdleMovement === 'function') {
-                                                requestAnimationFrame(updateLogoIdleMovement);
-                                            }
-                                        });
-
-                                        syncLabel();
-                                    })();
-                                </script>
-                                <!-- /TEMP TEST TOGGLE -->
+                                   
 
                             </div>
                         </div>
