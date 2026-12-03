@@ -1681,7 +1681,31 @@
                 </div>
                 <div>
                     <label class="fx-lbl">Custom Sport Name (optional — overrides dropdown)</label>
-                    <input type="text" id="fxCustomSport" class="fx-input" placeholder="e.g. KHO KHO BOYS" oninput="renderFixturePoster()">
+                    <input type="text" id="fxCustomSport" class="fx-input" placeholder="e.g. KHO KHO BOYS" oninput="onFxCustomSportInput()">
+                </div>
+            </div>
+
+            <!-- Badminton Knockout Bracket Layout (shown in Badminton until a fixture row is added) -->
+            <div class="fx-card" id="fxBadmintonCard" style="display:none;">
+                <div>
+                    <label class="fx-lbl">Bracket Note</label>
+                    <input type="text" id="fxBdBracketText" class="fx-input"
+                        value="according to knockout tournament bracket" oninput="renderFixturePoster()">
+                </div>
+                <div>
+                    <label class="fx-lbl">Knockout Bracket Image (ImgBB)</label>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#161920;border:1px dashed #2d3345;border-radius:8px;padding:10px 12px;">
+                        <span id="fxBdImgStatus" style="font-size:0.78rem;color:#a0aec0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">No image uploaded</span>
+                        <label style="background:#ffffff;color:#000000;font-size:0.75rem;font-weight:800;padding:7px 14px;border-radius:6px;cursor:pointer;flex-shrink:0;">
+                            Upload Image
+                            <input type="file" id="fxBdFileInput" accept="image/*" style="display:none;" onchange="handleFxBracketImageUpload(event)">
+                        </label>
+                    </div>
+                    <div id="fxBdThumbWrap" style="display:none;margin-top:8px;position:relative;width:100%;max-height:180px;overflow:hidden;border-radius:8px;border:1px solid #242936;">
+                        <img id="fxBdImgThumb" src="" style="width:100%;max-height:180px;object-fit:contain;display:block;background:#090a0d;">
+                        <button type="button" onclick="clearFxBracketImage()"
+                            style="position:absolute;top:6px;right:6px;background:rgba(239,68,68,0.9);color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:0.7rem;font-weight:800;cursor:pointer;">Remove</button>
+                    </div>
                 </div>
             </div>
 
@@ -4034,9 +4058,11 @@
         };
 
         let fxFixtures = [];
+        let fxBdImageUrl = '';
         const fxImgCache = {};
 
         function fxLoadImage(url) {
+            if (!url) return Promise.resolve(null);
             if (fxImgCache[url]) return fxImgCache[url];
             fxImgCache[url] = new Promise((resolve) => {
                 const img = new Image();
@@ -4046,6 +4072,18 @@
                 img.src = url;
             });
             return fxImgCache[url];
+        }
+
+        function fxIsBadmintonMode() {
+            const custom = (document.getElementById('fxCustomSport')?.value || '').trim();
+            const sel = document.getElementById('fxSportSel')?.value || '';
+            return (custom || sel).toUpperCase().includes('BADMINTON');
+        }
+
+        function fxSyncModeUI() {
+            const isBdKnockout = fxIsBadmintonMode() && fxFixtures.length === 0;
+            const bdCard = document.getElementById('fxBadmintonCard');
+            if (bdCard) bdCard.style.display = isBdKnockout ? 'flex' : 'none';
         }
 
         function fxBuildTeamOptions(selectedCode) {
@@ -4059,41 +4097,46 @@
             if (!container) return;
             container.innerHTML = '';
 
+            const allowRemove = fxFixtures.length > 1 || fxIsBadmintonMode();
+
             fxFixtures.forEach((fx, idx) => {
                 const box = document.createElement('div');
                 box.className = 'fx-row-box';
                 box.innerHTML = `
                     <div class="fx-row-head">
                         <span>Fixture ${idx + 1}</span>
-                        ${fxFixtures.length > 1 ? `<button type="button" class="fx-del-btn" onclick="removeFixtureRow(${idx})">Remove</button>` : ''}
+                        ${allowRemove ? `<button type="button" class="fx-del-btn" onclick="removeFixtureRow(${idx})">Remove</button>` : ''}
                     </div>
                     <div class="fx-vs-grid">
                         <div class="fx-team-col">
                             <select onchange="updateFixtureField(${idx}, 't1', this.value)">
                                 ${fxBuildTeamOptions(fx.t1)}
                             </select>
-                            <input type="text" placeholder="Custom name (optional)" value="${fx.n1.replace(/"/g, '&quot;')}" oninput="updateFixtureField(${idx}, 'n1', this.value)">
+                            <input type="text" placeholder="Custom name (optional)" value="${(fx.n1 || '').replace(/"/g, '&quot;')}" oninput="updateFixtureField(${idx}, 'n1', this.value)">
                         </div>
                         <div class="fx-vs-badge">VS</div>
                         <div class="fx-team-col">
                             <select onchange="updateFixtureField(${idx}, 't2', this.value)">
                                 ${fxBuildTeamOptions(fx.t2)}
                             </select>
-                            <input type="text" placeholder="Custom name (optional)" value="${fx.n2.replace(/"/g, '&quot;')}" oninput="updateFixtureField(${idx}, 'n2', this.value)">
+                            <input type="text" placeholder="Custom name (optional)" value="${(fx.n2 || '').replace(/"/g, '&quot;')}" oninput="updateFixtureField(${idx}, 'n2', this.value)">
                         </div>
                     </div>
+                    <input type="text" placeholder="Match type (optional, e.g. LEAGUE, SEMI FINAL)" value="${(fx.mt || '').replace(/"/g, '&quot;')}" oninput="updateFixtureField(${idx}, 'mt', this.value)"
+                        style="width:100%;background:#0d0e12;border:1px solid #242936;color:#ffcc00;padding:8px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;text-align:center;outline:none;">
                 `;
                 container.appendChild(box);
             });
+
+            fxSyncModeUI();
         }
 
         window.openFixtureMaker = async function () {
-            if (fxFixtures.length === 0) {
-                fxFixtures = [{ t1: 'ABH', n1: '', t2: 'VYV', n2: '' }];
+            if (!fxIsBadmintonMode() && fxFixtures.length === 0) {
+                fxFixtures = [{ t1: 'ABH', n1: '', t2: 'VYV', n2: '', mt: '' }];
             }
             fxRenderFormRows();
             nav('fixture-p');
-            // Preload background & team logos
             await Promise.all([
                 document.fonts.ready,
                 fxLoadImage(FX_BG_URL),
@@ -4103,6 +4146,22 @@
         };
 
         window.onFxSportChange = function () {
+            if (fxIsBadmintonMode()) {
+                fxFixtures = [];
+            } else if (fxFixtures.length === 0) {
+                fxFixtures = [{ t1: 'ABH', n1: '', t2: 'VYV', n2: '', mt: '' }];
+            }
+            fxRenderFormRows();
+            renderFixturePoster();
+        };
+
+        window.onFxCustomSportInput = function () {
+            if (!fxIsBadmintonMode() && fxFixtures.length === 0) {
+                fxFixtures = [{ t1: 'ABH', n1: '', t2: 'VYV', n2: '', mt: '' }];
+                fxRenderFormRows();
+            } else {
+                fxSyncModeUI();
+            }
             renderFixturePoster();
         };
 
@@ -4113,14 +4172,15 @@
                 t1: FX_TEAMS[nextIdx].code,
                 n1: '',
                 t2: FX_TEAMS[pairIdx].code,
-                n2: ''
+                n2: '',
+                mt: ''
             });
             fxRenderFormRows();
             renderFixturePoster();
         };
 
         window.removeFixtureRow = function (idx) {
-            if (fxFixtures.length <= 1) return;
+            if (fxFixtures.length <= 1 && !fxIsBadmintonMode()) return;
             fxFixtures.splice(idx, 1);
             fxRenderFormRows();
             renderFixturePoster();
@@ -4129,6 +4189,78 @@
         window.updateFixtureField = function (idx, field, val) {
             if (!fxFixtures[idx]) return;
             fxFixtures[idx][field] = val;
+            renderFixturePoster();
+        };
+
+        window.handleFxBracketImageUpload = async function (event) {
+            const IMGBB_API_KEY = 'a5ca90326606c5c5f0ca1854b1109064';
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const statusEl = document.getElementById('fxBdImgStatus');
+            if (statusEl) statusEl.textContent = 'Uploading to ImgBB...';
+
+            try {
+                const blob = await new Promise((resolve) => {
+                    const MAX_DIM = 1600;
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            let { width, height } = img;
+                            if (width <= MAX_DIM && height <= MAX_DIM) { resolve(file); return; }
+                            if (width > height) { height = Math.round(height * MAX_DIM / width); width = MAX_DIM; }
+                            else { width = Math.round(width * MAX_DIM / height); height = MAX_DIM; }
+                            const c = document.createElement('canvas');
+                            c.width = width; c.height = height;
+                            c.getContext('2d').drawImage(img, 0, 0, width, height);
+                            c.toBlob((b) => resolve(b || file), 'image/jpeg', 0.85);
+                        };
+                        img.onerror = () => resolve(file);
+                        img.src = e.target.result;
+                    };
+                    reader.onerror = () => resolve(file);
+                    reader.readAsDataURL(file);
+                });
+
+                const base64 = await new Promise((res) => {
+                    const r = new FileReader();
+                    r.onload = () => res(r.result.split(',')[1]);
+                    r.readAsDataURL(blob);
+                });
+
+                const fd = new FormData();
+                fd.append('image', base64);
+                const resp = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: 'POST', body: fd });
+                if (!resp.ok) throw new Error(`ImgBB HTTP ${resp.status}`);
+                const data = await resp.json();
+                if (!data.success) throw new Error('ImgBB upload rejected');
+
+                fxBdImageUrl = data.data.url;
+                if (statusEl) statusEl.textContent = 'Uploaded ✓';
+                const thumb = document.getElementById('fxBdImgThumb');
+                const wrap = document.getElementById('fxBdThumbWrap');
+                if (thumb) thumb.src = fxBdImageUrl;
+                if (wrap) wrap.style.display = 'block';
+
+                await fxLoadImage(fxBdImageUrl);
+                renderFixturePoster();
+            } catch (err) {
+                console.error('Bracket upload error:', err);
+                if (statusEl) statusEl.textContent = 'Upload failed — try again';
+                alert('Image upload failed: ' + err.message);
+            }
+            event.target.value = '';
+        };
+
+        window.clearFxBracketImage = function () {
+            fxBdImageUrl = '';
+            const statusEl = document.getElementById('fxBdImgStatus');
+            const thumb = document.getElementById('fxBdImgThumb');
+            const wrap = document.getElementById('fxBdThumbWrap');
+            if (statusEl) statusEl.textContent = 'No image uploaded';
+            if (thumb) thumb.src = '';
+            if (wrap) wrap.style.display = 'none';
             renderFixturePoster();
         };
 
@@ -4179,6 +4311,24 @@
             ctx.restore();
         }
 
+        function fxWrapLines(ctx, text, maxWidth, tracking) {
+            const words = String(text || '').split(/\s+/).filter(Boolean);
+            if (!words.length) return [];
+            const lines = [];
+            let cur = words[0];
+            for (let i = 1; i < words.length; i++) {
+                const test = cur + ' ' + words[i];
+                if (fxMeasureTrackedText(ctx, test, tracking) <= maxWidth) {
+                    cur = test;
+                } else {
+                    lines.push(cur);
+                    cur = words[i];
+                }
+            }
+            lines.push(cur);
+            return lines;
+        }
+
         function fxDrawLogoWithGlow(ctx, img, boxX, boxY, boxSize) {
             if (!img) return;
             const scale = Math.min(boxSize / img.naturalWidth, boxSize / img.naturalHeight);
@@ -4189,13 +4339,11 @@
 
             ctx.save();
             ctx.filter = `brightness(${FX_CFG.logoBrightness})`;
-            // Outer glow pass
             ctx.shadowColor = FX_CFG.logoGlowColor;
             ctx.shadowBlur = FX_CFG.logoGlowBlur;
             ctx.shadowOffsetX = 0;
             ctx.shadowOffsetY = 0;
             ctx.drawImage(img, dx, dy, dw, dh);
-            // Tight inner halo pass
             ctx.shadowColor = FX_CFG.logoGlowTight;
             ctx.shadowBlur = FX_CFG.logoGlowBlur * 0.28;
             ctx.drawImage(img, dx, dy, dw, dh);
@@ -4227,23 +4375,53 @@
             const sportText = (customSport || selSport).toUpperCase();
             const locationText = (document.getElementById('fxLocation')?.value || '').trim().toUpperCase();
             const hasLocation = locationText.length > 0;
+            const isBdKnockout = fxIsBadmintonMode() && fxFixtures.length === 0;
 
-            const n = fxFixtures.length;
-            const rowsTotalH = n * FX_CFG.rowHeight + Math.max(0, n - 1) * FX_CFG.rowsGap;
+            const cardW = FX_CFG.cardWidth;
+            const rowsW = cardW - FX_CFG.cardPaddingX * 2;
             const locTotalH = hasLocation ? (FX_CFG.locationGapTop + FX_CFG.locationFontSize * 1.1) : 0;
+
+            let middleContentH = 0;
+            let bdLines = [];
+            let bdImg = null;
+            let bdDrawW = 0, bdDrawH = 0;
+            const bdNoteText = (document.getElementById('fxBdBracketText')?.value || 'according to knockout tournament bracket').trim().toUpperCase();
+            const bdLineH = 66;
+            const bdNoteGap = 44;
+
+            if (isBdKnockout) {
+                ctx.font = `600 50px "Oswald", sans-serif`;
+                bdLines = fxWrapLines(ctx, bdNoteText, rowsW - 80, 3);
+                const noteH = bdLines.length ? (bdLines.length * bdLineH + bdNoteGap) : 0;
+
+                if (fxBdImageUrl) {
+                    bdImg = await fxLoadImage(fxBdImageUrl);
+                }
+                if (bdImg && bdImg.naturalWidth && bdImg.naturalHeight) {
+                    const maxImgW = rowsW;
+                    const maxImgH = 880;
+                    const sc = Math.min(maxImgW / bdImg.naturalWidth, maxImgH / bdImg.naturalHeight);
+                    bdDrawW = bdImg.naturalWidth * sc;
+                    bdDrawH = bdImg.naturalHeight * sc;
+                } else {
+                    bdDrawW = 1100;
+                    bdDrawH = 440;
+                }
+                middleContentH = noteH + bdDrawH;
+            } else {
+                const n = fxFixtures.length;
+                middleContentH = n * FX_CFG.rowHeight + Math.max(0, n - 1) * FX_CFG.rowsGap;
+            }
 
             const contentH =
                 FX_CFG.headerSize * 0.95 +
                 FX_CFG.headerGapBottom +
                 FX_CFG.sportSize * 1.1 +
                 FX_CFG.sportGapBottom +
-                rowsTotalH +
+                middleContentH +
                 locTotalH;
 
             const cardH = FX_CFG.cardPaddingY * 2 + contentH;
-            const cardW = FX_CFG.cardWidth;
-
-            // Auto-scale down only if 5+ fixtures would exceed canvas height
             const fitScale = cardH > 1900 ? (1900 / cardH) : 1;
 
             ctx.save();
@@ -4266,104 +4444,176 @@
 
             let curY = cardY + FX_CFG.cardPaddingY;
 
-            // 3. Header: FIXTURES (Montserrat ExtraBold)
+            // 3. Header: FIXTURES
             ctx.fillStyle = '#ffffff';
             ctx.font = `800 ${FX_CFG.headerSize}px "Montserrat", sans-serif`;
             const hdrCenterY = curY + (FX_CFG.headerSize * 0.95) / 2;
             fxDrawTrackedText(ctx, 'FIXTURES', 0, hdrCenterY, FX_CFG.headerTracking, 'center');
             curY += FX_CFG.headerSize * 0.95 + FX_CFG.headerGapBottom;
 
-            // 4. Sport Title (Oswald)
+            // 4. Sport Title
             ctx.fillStyle = '#f5f5f5';
             ctx.font = `600 ${FX_CFG.sportSize}px "Oswald", sans-serif`;
             const sptCenterY = curY + (FX_CFG.sportSize * 1.1) / 2;
-            fxDrawTrackedText(ctx, sportText, 0, sptCenterY, FX_CFG.sportTracking, 'center', cardW - FX_CFG.cardPaddingX * 2);
+            fxDrawTrackedText(ctx, sportText, 0, sptCenterY, FX_CFG.sportTracking, 'center', rowsW);
             curY += FX_CFG.sportSize * 1.1 + FX_CFG.sportGapBottom;
 
-            // 5. Fixture Rows
-            const rowsW = cardW - FX_CFG.cardPaddingX * 2;
-            const rowLeft = -rowsW / 2;
-            const rowRight = rowsW / 2;
-            const vTopHalf = (FX_CFG.vBotWidth / 2) + FX_CFG.vSlant;
-            const vBotHalf = FX_CFG.vBotWidth / 2;
-            const gap = FX_CFG.vGapLine;
+            // 5. Middle Section: Badminton Knockout OR Team vs Team Rows
+            if (isBdKnockout) {
+                if (bdLines.length) {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = `600 50px "Oswald", sans-serif`;
+                    bdLines.forEach((line) => {
+                        fxDrawTrackedText(ctx, line, 0, curY + bdLineH / 2, 3, 'center', rowsW - 40);
+                        curY += bdLineH;
+                    });
+                    curY += bdNoteGap;
+                }
 
-            for (let i = 0; i < fxFixtures.length; i++) {
-                const fx = fxFixtures[i];
-                const t1Obj = FX_TEAMS.find(t => t.code === fx.t1) || FX_TEAMS[0];
-                const t2Obj = FX_TEAMS.find(t => t.code === fx.t2) || FX_TEAMS[1];
+                const imgX = -bdDrawW / 2;
+                const imgY = curY;
 
-                const name1 = (fx.n1.trim() || t1Obj.name).toUpperCase();
-                const name2 = (fx.n2.trim() || t2Obj.name).toUpperCase();
+                if (bdImg && bdImg.naturalWidth && bdImg.naturalHeight) {
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+                    ctx.shadowBlur = 32;
+                    ctx.shadowOffsetY = 12;
+                    fxRoundRectPath(ctx, imgX, imgY, bdDrawW, bdDrawH, 26);
+                    ctx.fillStyle = '#080808';
+                    ctx.fill();
+                    ctx.restore();
 
-                const [img1, img2] = await Promise.all([fxLoadImage(t1Obj.logo), fxLoadImage(t2Obj.logo)]);
+                    ctx.save();
+                    fxRoundRectPath(ctx, imgX, imgY, bdDrawW, bdDrawH, 26);
+                    ctx.clip();
+                    ctx.drawImage(bdImg, imgX, imgY, bdDrawW, bdDrawH);
+                    ctx.restore();
+                } else {
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(8, 8, 8, 0.72)';
+                    fxRoundRectPath(ctx, imgX, imgY, bdDrawW, bdDrawH, 26);
+                    ctx.fill();
+                    ctx.setLineDash([16, 12]);
+                    ctx.lineWidth = 4;
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+                    ctx.font = `600 44px "Oswald", sans-serif`;
+                    fxDrawTrackedText(ctx, 'UPLOAD BRACKET IMAGE', 0, imgY + bdDrawH / 2, 3, 'center');
+                    ctx.restore();
+                }
+                curY += bdDrawH;
+            } else {
+                const rowLeft = -rowsW / 2;
+                const rowRight = rowsW / 2;
+                const vTopHalf = (FX_CFG.vBotWidth / 2) + FX_CFG.vSlant;
+                const vBotHalf = FX_CFG.vBotWidth / 2;
+                const gap = FX_CFG.vGapLine;
 
-                const ry = curY;
-                const rh = FX_CFG.rowHeight;
+                for (let i = 0; i < fxFixtures.length; i++) {
+                    const fx = fxFixtures[i];
+                    const t1Obj = FX_TEAMS.find(t => t.code === fx.t1) || FX_TEAMS[0];
+                    const t2Obj = FX_TEAMS.find(t => t.code === fx.t2) || FX_TEAMS[1];
 
-                // Left black bar
-                ctx.fillStyle = FX_CFG.barBg;
-                ctx.beginPath();
-                ctx.moveTo(rowLeft, ry);
-                ctx.lineTo(-vTopHalf - gap, ry);
-                ctx.lineTo(-vBotHalf - gap, ry + rh);
-                ctx.lineTo(rowLeft, ry + rh);
-                ctx.closePath();
-                ctx.fill();
+                    const name1 = (fx.n1.trim() || t1Obj.name).toUpperCase();
+                    const name2 = (fx.n2.trim() || t2Obj.name).toUpperCase();
 
-                // Right black bar
-                ctx.beginPath();
-                ctx.moveTo(vTopHalf + gap, ry);
-                ctx.lineTo(rowRight, ry);
-                ctx.lineTo(rowRight, ry + rh);
-                ctx.lineTo(vBotHalf + gap, ry + rh);
-                ctx.closePath();
-                ctx.fill();
+                    const [img1, img2] = await Promise.all([fxLoadImage(t1Obj.logo), fxLoadImage(t2Obj.logo)]);
 
-                // Center Black V-Box
-                ctx.beginPath();
-                ctx.moveTo(-vTopHalf, ry);
-                ctx.lineTo(vTopHalf, ry);
-                ctx.lineTo(vBotHalf, ry + rh);
-                ctx.lineTo(-vBotHalf, ry + rh);
-                ctx.closePath();
-                ctx.fill();
+                    const ry = curY;
+                    const rh = FX_CFG.rowHeight;
 
-                // Center "V"
-                ctx.fillStyle = '#ffffff';
-                ctx.font = `700 ${FX_CFG.vSize}px "Oswald", sans-serif`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('V', 0, ry + rh / 2 + FX_CFG.vOffsetY);
+                    // Left black bar
+                    ctx.fillStyle = FX_CFG.barBg;
+                    ctx.beginPath();
+                    ctx.moveTo(rowLeft, ry);
+                    ctx.lineTo(-vTopHalf - gap, ry);
+                    ctx.lineTo(-vBotHalf - gap, ry + rh);
+                    ctx.lineTo(rowLeft, ry + rh);
+                    ctx.closePath();
+                    ctx.fill();
 
-                // Left Logo & Name
-                const leftLogoRight = -vBotHalf - gap - FX_CFG.barInnerPad - FX_CFG.vSlant;
-                const leftLogoX = leftLogoRight - FX_CFG.logoSize;
-                const logoY = ry + (rh - FX_CFG.logoSize) / 2;
-                fxDrawLogoWithGlow(ctx, img1, leftLogoX, logoY, FX_CFG.logoSize);
+                    // Right black bar
+                    ctx.beginPath();
+                    ctx.moveTo(vTopHalf + gap, ry);
+                    ctx.lineTo(rowRight, ry);
+                    ctx.lineTo(rowRight, ry + rh);
+                    ctx.lineTo(vBotHalf + gap, ry + rh);
+                    ctx.closePath();
+                    ctx.fill();
 
-                const leftTextX = leftLogoX - FX_CFG.logoTextGap;
-                const leftMaxW = Math.max(80, leftTextX - (rowLeft + FX_CFG.barOuterPad));
-                ctx.fillStyle = '#ffffff';
-                ctx.font = `600 ${FX_CFG.teamFontSize}px "Oswald", sans-serif`;
-                fxDrawTrackedText(ctx, name1, leftTextX, ry + rh / 2, FX_CFG.teamTracking, 'right', leftMaxW);
+                    // Center Black V-Box
+                    ctx.beginPath();
+                    ctx.moveTo(-vTopHalf, ry);
+                    ctx.lineTo(vTopHalf, ry);
+                    ctx.lineTo(vBotHalf, ry + rh);
+                    ctx.lineTo(-vBotHalf, ry + rh);
+                    ctx.closePath();
+                    ctx.fill();
 
-                // Right Logo & Name
-                const rightLogoX = vBotHalf + gap + FX_CFG.barInnerPad + FX_CFG.vSlant;
-                fxDrawLogoWithGlow(ctx, img2, rightLogoX, logoY, FX_CFG.logoSize);
+                    
+                    // Small Match Type Box above "V"
+                    const mtText = (fx.mt || '').trim().toUpperCase();
+                    if (mtText) {
+                        ctx.save();
+                        ctx.font = `700 42px "Oswald", sans-serif`;
+                        const mtMaxW = 440;
+                        const mtRawW = fxMeasureTrackedText(ctx, mtText, 2);
+                        const mtBoxW = Math.max(170, Math.min(mtMaxW + 52, mtRawW + 56));
+                        const mtBoxH = 60;
+                        const mtBoxX = -mtBoxW / 2;
+                        const mtBoxY = ry - 34;
 
-                const rightTextX = rightLogoX + FX_CFG.logoSize + FX_CFG.logoTextGap;
-                const rightMaxW = Math.max(80, (rowRight - FX_CFG.barOuterPad) - rightTextX);
-                ctx.fillStyle = '#ffffff';
-                ctx.font = `600 ${FX_CFG.teamFontSize}px "Oswald", sans-serif`;
-                fxDrawTrackedText(ctx, name2, rightTextX, ry + rh / 2, FX_CFG.teamTracking, 'left', rightMaxW);
+                        ctx.fillStyle = '#080808';
+                        fxRoundRectPath(ctx, mtBoxX, mtBoxY, mtBoxW, mtBoxH, 12);
+                        ctx.fill();
+                        ctx.lineWidth = 3;
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+                        ctx.stroke();
 
-                curY += rh + FX_CFG.rowsGap;
+                        ctx.fillStyle = '#ffcc00';
+                        fxDrawTrackedText(ctx, mtText, 0, mtBoxY + mtBoxH / 2 + 1, 2, 'center', mtMaxW);
+                        ctx.restore();
+                    }
+
+                    // Center "V"
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = `700 ${FX_CFG.vSize}px "Oswald", sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('V', 0, ry + rh / 2 + FX_CFG.vOffsetY);
+
+                    // Left Logo & Name
+                    const leftLogoRight = -vBotHalf - gap - FX_CFG.barInnerPad - FX_CFG.vSlant;
+                    const leftLogoX = leftLogoRight - FX_CFG.logoSize;
+                    const logoY = ry + (rh - FX_CFG.logoSize) / 2;
+                    fxDrawLogoWithGlow(ctx, img1, leftLogoX, logoY, FX_CFG.logoSize);
+
+                    const leftTextX = leftLogoX - FX_CFG.logoTextGap;
+                    const leftMaxW = Math.max(80, leftTextX - (rowLeft + FX_CFG.barOuterPad));
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = `600 ${FX_CFG.teamFontSize}px "Oswald", sans-serif`;
+                    fxDrawTrackedText(ctx, name1, leftTextX, ry + rh / 2, FX_CFG.teamTracking, 'right', leftMaxW);
+
+                    // Right Logo & Name
+                    const rightLogoX = vBotHalf + gap + FX_CFG.barInnerPad + FX_CFG.vSlant;
+                    fxDrawLogoWithGlow(ctx, img2, rightLogoX, logoY, FX_CFG.logoSize);
+
+                    const rightTextX = rightLogoX + FX_CFG.logoSize + FX_CFG.logoTextGap;
+                    const rightMaxW = Math.max(80, (rowRight - FX_CFG.barOuterPad) - rightTextX);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = `600 ${FX_CFG.teamFontSize}px "Oswald", sans-serif`;
+                    fxDrawTrackedText(ctx, name2, rightTextX, ry + rh / 2, FX_CFG.teamTracking, 'left', rightMaxW);
+
+                    curY += rh + FX_CFG.rowsGap;
+                }
+                curY -= FX_CFG.rowsGap;
             }
 
             // 6. Location Pin Icon + Text (if entered)
             if (hasLocation) {
-                curY = curY - FX_CFG.rowsGap + FX_CFG.locationGapTop;
+                curY += FX_CFG.locationGapTop;
                 const locY = curY + (FX_CFG.locationFontSize * 1.1) / 2;
 
                 ctx.fillStyle = '#ffffff';
