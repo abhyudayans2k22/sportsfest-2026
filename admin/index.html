@@ -1403,84 +1403,157 @@
             <button class="back-btn" onclick="window.resetToHome()">← Back to Home</button>
         </div>
 
-        <!-- ══════════════ BADMINTON ══════════════ -->
+                <!-- ══════════════ BADMINTON ══════════════ -->
         <div id="badmin-p" class="page-view">
             <div class="top-bar">
                 <span class="page-title" style="color:#00ffcc;">BADMINTON</span>
                 <button class="live-toggle-btn" id="bdLvBtn" onclick="tglLv()">LIVE</button>
             </div>
 
-            <div>
-                <select class="match-type-sel" id="crMatchType" onchange="onMatchTypeChange('crick')">
-                    <option value="league">League Match</option>
-                    <option value="semi_final">Semi-Final</option>
-                    <option value="grand_final">Grand Final</option>
-                </select>
+            <!-- MODE TOGGLE -->
+            <div class="gender-toggle" id="bdModeToggle">
+                <button class="g-btn active" id="bdModeResultBtn" onclick="setBdMode('result')">Result Only</button>
+                <button class="g-btn" id="bdModeLiveBtn" onclick="setBdMode('live')">Live</button>
             </div>
-            <!-- GENDER TOGGLE -->
-            <div class="gender-toggle" id="bdGenderToggle">
-                <button class="g-btn active" id="bdGirlsBtn" onclick="setGender('bd','G')">♀ Girls</button>
-                <button class="g-btn" id="bdBoysBtn" onclick="setGender('bd','B')">♂ Boys</button>
-            </div>
-            <div class="select-grid">
-                <div class="sel-wp"><select id="bdT1Sel" onchange="chkTmsBD(true)">
-                        <option value="" disabled selected>Team 1</option>
-                    </select></div>
-                <div class="sel-wp"><select id="bdT2Sel" onchange="chkTmsBD(true)">
-                        <option value="" disabled selected>Team 2</option>
-                    </select></div>
-            </div>
-            <div class="select-grid">
-                <div class="sel-wp"><select id="bdP1Sel" onchange="chkTmsBD(false)">
-                        <option value="" disabled selected>Select Player 1</option>
-                    </select></div>
-                <div class="sel-wp"><select id="bdP2Sel" onchange="chkTmsBD(false)">
-                        <option value="" disabled selected>Select Player 2</option>
-                    </select></div>
-            </div>
-            <div class="scorebox-card" id="bdSbCard" style="border-color:#00ffcc;display:none;">
-                <div class="sb-hd">
-                    <span class="sb-ttl" style="color:#00ffcc;">BADMINTON</span><span class="sb-period-tag"
-                        id="bdCardPd" style="color:#00ffcc;background:rgba(0,255,204,0.1);">GAME 1</span><span
-                        class="badge" id="bdCardSt"></span>
+
+            <!-- ═════ LIVE MODE ═════ -->
+            <div id="bdLiveWrap" style="display:none;width:100%;">
+                <div>
+                    <select class="match-type-sel" id="bdMatchType" onchange="onMatchTypeChange('badmin')">
+                        <option value="league">League Match</option>
+                        <option value="semi_final">Semi-Final</option>
+                        <option value="grand_final">Grand Final</option>
+                    </select>
                 </div>
-                <div class="bb-main-display">
-                    <div class="bb-side-block"><img src="" id="bdT1Lg" alt=""><span id="bdT1Txt">TEAM 1</span><span
-                            class="sub-lbl" id="bdP1Txt">Player</span></div>
-                    <div class="bb-center-score" style="font-size:2.2rem;"><span id="bdT1S">0</span> - <span
-                            id="bdT2S">0</span></div>
-                    <div class="bb-side-block"><img src="" id="bdT2Lg" alt=""><span id="bdT2Txt">TEAM 2</span><span
-                            class="sub-lbl" id="bdP2Txt">Player</span></div>
+                <div class="gender-toggle" id="bdGenderToggle">
+                    <button class="g-btn active" id="bdGirlsBtn" onclick="setGender('bd','G')">♀ Girls</button>
+                    <button class="g-btn" id="bdBoysBtn" onclick="setGender('bd','B')">♂ Boys</button>
                 </div>
-                <div class="bd-won-banner" id="bdWonBanner">Games Won: 0 - 0</div>
-                <div class="bd-timeline" id="bdTimeline"></div>
-            </div>
-            <div class="bb-control-layout" id="bdCtrlCont">
-                <div class="bd-ctrl-row">
-                    <button class="bd-add-btn" onclick="scBD(1)">+1</button>
-                    <button class="bd-add-btn" onclick="scBD(2)">+1</button>
+                <div class="gender-toggle" id="bdFormatToggle">
+                    <button class="g-btn" id="bdSinglesBtn" onclick="setBdFormat('S')">Singles</button>
+                    <button class="g-btn active" id="bdDoublesBtn" onclick="setBdFormat('D')">Doubles</button>
                 </div>
-                <button class="act-btn mn" style="width:100%;margin-top:6px;" onclick="opMdBD()">Man</button>
-                <button class="bd-eg-btn" id="bdEgBtn" onclick="instEndGameBD()">End Game</button>
-            </div>
-            <div class="panel-media-box"
-                style="display:flex;flex-direction:column;gap:10px;padding:14px;background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.12);border-radius:8px;margin:20px 0 12px 0;width:100%;box-sizing:border-box;">
-                <div style="display:flex;align-items:center;justify-content:space-between;">
-                    <div style="display:flex;flex-direction:column;gap:3px;min-width:0;">
-                        <span style="color:#ffffff;font-size:13px;font-weight:600;letter-spacing:0.3px;">Live Match
-                            Gallery</span>
-                        <span id="imgSlotLabel" style="color:rgba(255,255,255,0.45);font-size:11px;">0/3 slots
-                            used</span>
+                <div class="select-grid">
+                    <div class="sel-wp"><select id="bdT1Sel" onchange="chkTmsBD(true)">
+                            <option value="" disabled selected>Team 1</option>
+                        </select></div>
+                    <div class="sel-wp"><select id="bdT2Sel" onchange="chkTmsBD(true)">
+                            <option value="" disabled selected>Team 2</option>
+                        </select></div>
+                </div>
+                <div class="select-grid">
+                    <div class="sel-wp"><select id="bdP1Sel" onchange="chkTmsBD(false)">
+                            <option value="" disabled selected>Select Player 1</option>
+                        </select></div>
+                    <div class="sel-wp"><select id="bdP2Sel" onchange="chkTmsBD(false)">
+                            <option value="" disabled selected>Select Player 2</option>
+                        </select></div>
+                </div>
+                <div class="scorebox-card" id="bdSbCard" style="border-color:#00ffcc;display:none;">
+                    <div class="sb-hd">
+                        <span class="sb-ttl" style="color:#00ffcc;">BADMINTON</span><span class="sb-period-tag"
+                            id="bdCardPd" style="color:#00ffcc;background:rgba(0,255,204,0.1);">GAME 1</span><span
+                            class="badge" id="bdCardSt"></span>
                     </div>
-                    <label
-                        style="background:#ffffff;color:#000000;font-size:12px;font-weight:700;padding:8px 16px;border-radius:6px;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.2);">
-                        Upload Files
-                        <input type="file" accept="image/*" multiple style="display:none;"
-                            onchange="handleMatchImageUpload(event)">
-                    </label>
+                    <div class="bb-main-display">
+                        <div class="bb-side-block"><img src="" id="bdT1Lg" alt=""><span id="bdT1Txt">TEAM 1</span><span
+                                class="sub-lbl" id="bdP1Txt">Player</span></div>
+                        <div class="bb-center-score" style="font-size:2.2rem;"><span id="bdT1S">0</span> - <span
+                                id="bdT2S">0</span></div>
+                        <div class="bb-side-block"><img src="" id="bdT2Lg" alt=""><span id="bdT2Txt">TEAM 2</span><span
+                                class="sub-lbl" id="bdP2Txt">Player</span></div>
+                    </div>
+                    <div class="bd-won-banner" id="bdWonBanner">Games Won: 0 - 0</div>
+                    <div class="bd-timeline" id="bdTimeline"></div>
                 </div>
-                <div id="imgThumbnailRow" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+                <div class="bb-control-layout" id="bdCtrlCont">
+                    <div class="bd-ctrl-row">
+                        <button class="bd-add-btn" onclick="scBD(1)">+1</button>
+                        <button class="bd-add-btn" onclick="scBD(2)">+1</button>
+                    </div>
+                    <button class="act-btn mn" style="width:100%;margin-top:6px;" onclick="opMdBD()">Man</button>
+                    <button class="bd-eg-btn" id="bdEgBtn" onclick="instEndGameBD()">End Game</button>
+                </div>
+                <div class="panel-media-box"
+                    style="display:flex;flex-direction:column;gap:10px;padding:14px;background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.12);border-radius:8px;margin:20px 0 12px 0;width:100%;box-sizing:border-box;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                        <div style="display:flex;flex-direction:column;gap:3px;min-width:0;">
+                            <span style="color:#ffffff;font-size:13px;font-weight:600;letter-spacing:0.3px;">Live Match
+                                Gallery</span>
+                            <span id="imgSlotLabel" style="color:rgba(255,255,255,0.45);font-size:11px;">0/3 slots
+                                used</span>
+                        </div>
+                        <label
+                            style="background:#ffffff;color:#000000;font-size:12px;font-weight:700;padding:8px 16px;border-radius:6px;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.2);">
+                            Upload Files
+                            <input type="file" accept="image/*" multiple style="display:none;"
+                                onchange="handleMatchImageUpload(event)">
+                        </label>
+                    </div>
+                    <div id="imgThumbnailRow" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+                </div>
             </div>
+
+            <!-- ═════ RESULT ONLY MODE ═════ -->
+            <div id="bdResultWrap" style="display:block;width:100%;">
+                <div>
+                    <select class="match-type-sel" id="bdRoMatchType">
+                        <option value="league">League Match</option>
+                        <option value="semi_final">Semi-Final</option>
+                        <option value="grand_final">Grand Final</option>
+                    </select>
+                </div>
+                <div class="gender-toggle">
+                    <button class="g-btn active" id="bdRoGirlsBtn" onclick="setBdRoGender('G')">♀ Girls</button>
+                    <button class="g-btn" id="bdRoBoysBtn" onclick="setBdRoGender('B')">♂ Boys</button>
+                </div>
+                <div class="gender-toggle">
+                    <button class="g-btn" id="bdRoSinglesBtn" onclick="setBdRoFormat('S')">Singles</button>
+                    <button class="g-btn active" id="bdRoDoublesBtn" onclick="setBdRoFormat('D')">Doubles</button>
+                </div>
+                <div class="select-grid">
+                    <div class="sel-wp"><select id="bdRoT1Sel" onchange="onBdRoTeamChange(1)"></select></div>
+                    <div class="sel-wp"><select id="bdRoT2Sel" onchange="onBdRoTeamChange(2)"></select></div>
+                </div>
+                <div class="select-grid" style="align-items:start;">
+                    <div>
+                        <div class="sel-wp"><select id="bdRoP1Sel" onchange="onBdRoPlayerChange(1)"></select></div>
+                        <input type="text" id="bdRoP1CustA" class="fx-input" style="display:none;margin-top:6px;" placeholder="Player name">
+                        <input type="text" id="bdRoP1CustB" class="fx-input" style="display:none;margin-top:6px;" placeholder="Player 2 name">
+                    </div>
+                    <div>
+                        <div class="sel-wp"><select id="bdRoP2Sel" onchange="onBdRoPlayerChange(2)"></select></div>
+                        <input type="text" id="bdRoP2CustA" class="fx-input" style="display:none;margin-top:6px;" placeholder="Player name">
+                        <input type="text" id="bdRoP2CustB" class="fx-input" style="display:none;margin-top:6px;" placeholder="Player 2 name">
+                    </div>
+                </div>
+
+                <div class="fx-card" style="margin-top:4px;">
+                    <label class="fx-lbl" style="text-align:center;margin-bottom:0;">Set scores — leave blank if set not played</label>
+                    <div style="display:grid;grid-template-columns:1fr 52px 1fr;gap:8px;align-items:center;">
+                        <span id="bdRoT1Hdr" class="md-lbl" style="margin:0;text-align:center;color:#00ffcc;">TEAM 1</span>
+                        <span></span>
+                        <span id="bdRoT2Hdr" class="md-lbl" style="margin:0;text-align:center;color:#00ffcc;">TEAM 2</span>
+
+                        <input type="number" inputmode="numeric" min="0" id="bdRoS1A" class="md-ipt" style="margin-bottom:0;" oninput="updBdRoWon()">
+                        <span class="md-lbl" style="margin:0;text-align:center;">SET 1</span>
+                        <input type="number" inputmode="numeric" min="0" id="bdRoS1B" class="md-ipt" style="margin-bottom:0;" oninput="updBdRoWon()">
+
+                        <input type="number" inputmode="numeric" min="0" id="bdRoS2A" class="md-ipt" style="margin-bottom:0;" oninput="updBdRoWon()">
+                        <span class="md-lbl" style="margin:0;text-align:center;">SET 2</span>
+                        <input type="number" inputmode="numeric" min="0" id="bdRoS2B" class="md-ipt" style="margin-bottom:0;" oninput="updBdRoWon()">
+
+                        <input type="number" inputmode="numeric" min="0" id="bdRoS3A" class="md-ipt" style="margin-bottom:0;" oninput="updBdRoWon()">
+                        <span class="md-lbl" style="margin:0;text-align:center;">SET 3</span>
+                        <input type="number" inputmode="numeric" min="0" id="bdRoS3B" class="md-ipt" style="margin-bottom:0;" oninput="updBdRoWon()">
+                    </div>
+                    <div class="bd-won-banner" id="bdRoWonBanner" style="margin:0;">Sets Won: 0 - 0</div>
+                </div>
+
+                <button class="md-btn ap" id="bdRoPublishBtn" style="width:100%;margin-top:4px;font-size:0.95rem;"
+                    onclick="publishBadmintonResult()">🏆 Publish Result</button>
+            </div>
+
             <button class="back-btn" onclick="window.resetToHome()">← Back to Home</button>
         </div>
 
@@ -1805,6 +1878,7 @@
                     <option value="carrom">Carrom</option>
                     <option value="chess">Chess</option>
                     <option value="custom">Custom Game</option>
+                    <option value="set_based">Set Based Game</option>
                 </select>
             </div>
             <div id="roCustomSportWrap" style="display:none;margin-bottom:12px;">
@@ -1863,6 +1937,29 @@
                     <label class="md-lbl" id="roT2ScoreLbl">Team 2 Score</label>
                     <input type="text" id="roT2Score" class="md-ipt" placeholder="e.g. 15">
                 </div>
+            </div>
+
+            <!-- Set Score Boxes (Table Tennis + Set Based Game) -->
+            <div id="roSetBoxes" style="display:none;margin-bottom:12px;">
+                <label class="md-lbl" style="text-align:center;">Set scores — leave blank if set not played</label>
+                <div style="display:grid;grid-template-columns:1fr 46px 1fr;gap:8px;align-items:center;">
+                    <span id="roSetT1Hdr" class="md-lbl" style="margin:0;text-align:center;color:#00ffcc;">Team 1</span>
+                    <span></span>
+                    <span id="roSetT2Hdr" class="md-lbl" style="margin:0;text-align:center;color:#00ffcc;">Team 2</span>
+
+                    <input type="number" inputmode="numeric" min="0" id="roS1A" class="md-ipt" style="margin-bottom:0;" oninput="updRoSetsWon()">
+                    <span class="md-lbl" style="margin:0;text-align:center;">SET 1</span>
+                    <input type="number" inputmode="numeric" min="0" id="roS1B" class="md-ipt" style="margin-bottom:0;" oninput="updRoSetsWon()">
+
+                    <input type="number" inputmode="numeric" min="0" id="roS2A" class="md-ipt" style="margin-bottom:0;" oninput="updRoSetsWon()">
+                    <span class="md-lbl" style="margin:0;text-align:center;">SET 2</span>
+                    <input type="number" inputmode="numeric" min="0" id="roS2B" class="md-ipt" style="margin-bottom:0;" oninput="updRoSetsWon()">
+
+                    <input type="number" inputmode="numeric" min="0" id="roS3A" class="md-ipt" style="margin-bottom:0;" oninput="updRoSetsWon()">
+                    <span class="md-lbl" style="margin:0;text-align:center;">SET 3</span>
+                    <input type="number" inputmode="numeric" min="0" id="roS3B" class="md-ipt" style="margin-bottom:0;" oninput="updRoSetsWon()">
+                </div>
+                <div class="bd-won-banner" id="roSetsWonBanner" style="margin:8px 0 0 0;">Sets Won: 0 - 0</div>
             </div>
 
             <!-- Remarks -->
@@ -2568,11 +2665,186 @@
         };
 
         // ─── BADMINTON ────────────────────────────────────────────────────────────
+        // ─── BADMINTON: MODES, SINGLES/DOUBLES, RESULT ONLY ───────────────────────
+        let bdMode = 'result';   // 'result' | 'live'
+        let bdFormat = 'D';      // live mode: 'S' singles | 'D' doubles
+        let bdRoGender = 'G';    // result-only
+        let bdRoFormat = 'D';    // result-only
+
+        // Doubles names contain " & ", singles names don't
+        function bdRosterFor(gender, teamKey, format) {
+            const roster = gender === 'B' ? badmintonRostersBoys : badmintonRostersGirls;
+            return (roster[teamKey] || []).filter(n => format === 'D' ? n.includes(' & ') : !n.includes(' & '));
+        }
+
         function popBDPlayers(selId, teamKey) {
             let d = el(selId); d.innerHTML = '<option value="" disabled selected>Select Player</option>';
-            const roster = genderState.bd === 'B' ? badmintonRostersBoys : badmintonRostersGirls;
-            if (roster[teamKey]) roster[teamKey].forEach(p => d.options[d.options.length] = new Option(p, p));
+            bdRosterFor(genderState.bd, teamKey, bdFormat).forEach(p => d.options[d.options.length] = new Option(p, p));
         }
+
+        window.setBdMode = function (mode) {
+            if (mode === 'result' && st.badmin.lv) { alert('Turn LIVE off before switching to Result Only.'); return; }
+            bdMode = mode;
+            el('bdModeResultBtn').classList.toggle('active', mode === 'result');
+            el('bdModeLiveBtn').classList.toggle('active', mode === 'live');
+            el('bdResultWrap').style.display = mode === 'result' ? 'block' : 'none';
+            el('bdLiveWrap').style.display = mode === 'live' ? 'block' : 'none';
+            el('bdLvBtn').style.display = (mode === 'live' && el('bdSbCard').style.display === 'flex') ? 'flex' : 'none';
+        };
+
+        // Live mode singles / doubles
+        window.setBdFormat = function (f) {
+            if (st.badmin.lv) return;
+            bdFormat = f;
+            el('bdSinglesBtn').classList.toggle('active', f === 'S');
+            el('bdDoublesBtn').classList.toggle('active', f === 'D');
+            el('bdP1Sel').innerHTML = '<option value="" disabled selected>Select Player 1</option>';
+            el('bdP2Sel').innerHTML = '<option value="" disabled selected>Select Player 2</option>';
+            if (el('bdT1Sel').value) popBDPlayers('bdP1Sel', el('bdT1Sel').value);
+            if (el('bdT2Sel').value) popBDPlayers('bdP2Sel', el('bdT2Sel').value);
+            chkTmsBD(false);
+        };
+
+        // Result-only: gender / format / teams / players
+        function refreshBdRoPlayers(side) {
+            const team = el(`bdRoT${side}Sel`).value;
+            const sel = el(`bdRoP${side}Sel`);
+            sel.innerHTML = `<option value="" disabled selected>Select Player ${side}</option>`;
+            bdRosterFor(bdRoGender, team, bdRoFormat).forEach(p => sel.options[sel.options.length] = new Option(p, p));
+            sel.options[sel.options.length] = new Option('✎ Custom name…', '__custom__');
+            onBdRoPlayerChange(side);
+        }
+
+        window.setBdRoGender = function (g) {
+            bdRoGender = g;
+            el('bdRoGirlsBtn').classList.toggle('active', g === 'G');
+            el('bdRoBoysBtn').classList.toggle('active', g === 'B');
+            populateTeamDropdown('bdRoT1Sel', g);
+            populateTeamDropdown('bdRoT2Sel', g);
+            [1, 2].forEach(s => { el(`bdRoT${s}Hdr`).textContent = `TEAM ${s}`; refreshBdRoPlayers(s); });
+        };
+
+        window.setBdRoFormat = function (f) {
+            bdRoFormat = f;
+            el('bdRoSinglesBtn').classList.toggle('active', f === 'S');
+            el('bdRoDoublesBtn').classList.toggle('active', f === 'D');
+            refreshBdRoPlayers(1); refreshBdRoPlayers(2);
+        };
+
+        window.onBdRoTeamChange = function (side) {
+            const t = el(`bdRoT${side}Sel`).value;
+            el(`bdRoT${side}Hdr`).textContent = t ? teamLabel(t) : `TEAM ${side}`;
+            refreshBdRoPlayers(side);
+        };
+
+        window.onBdRoPlayerChange = function (side) {
+            const isCustom = el(`bdRoP${side}Sel`).value === '__custom__';
+            const a = el(`bdRoP${side}CustA`), b = el(`bdRoP${side}CustB`);
+            a.style.display = isCustom ? 'block' : 'none';
+            b.style.display = (isCustom && bdRoFormat === 'D') ? 'block' : 'none';
+            a.placeholder = bdRoFormat === 'D' ? 'Player 1 name' : 'Player name';
+        };
+
+        function getBdRoName(side) {
+            const v = el(`bdRoP${side}Sel`).value;
+            if (v === '__custom__') {
+                const a = el(`bdRoP${side}CustA`).value.trim().toUpperCase();
+                const b = el(`bdRoP${side}CustB`).value.trim().toUpperCase();
+                if (bdRoFormat === 'D') return (a && b) ? `${a} & ${b}` : '';
+                return a;
+            }
+            return v;
+        }
+
+        function readBdRoSets() {
+            const out = [];
+            for (let i = 1; i <= 3; i++) {
+                const a = el(`bdRoS${i}A`).value.trim(), b = el(`bdRoS${i}B`).value.trim();
+                out.push(a === '' && b === '' ? null : [parseInt(a) || 0, parseInt(b) || 0]);
+            }
+            return out;
+        }
+
+        window.updBdRoWon = function () {
+            let w1 = 0, w2 = 0;
+            readBdRoSets().forEach(s => { if (!s) return; if (s[0] > s[1]) w1++; else if (s[1] > s[0]) w2++; });
+            el('bdRoWonBanner').textContent = `Sets Won: ${w1} - ${w2}`;
+            return { w1, w2 };
+        };
+
+        window.resetBdResultForm = function () {
+            el('bdRoMatchType').value = 'league';
+            for (let i = 1; i <= 3; i++) { el(`bdRoS${i}A`).value = ''; el(`bdRoS${i}B`).value = ''; }
+            [1, 2].forEach(s => { el(`bdRoP${s}CustA`).value = ''; el(`bdRoP${s}CustB`).value = ''; });
+            bdRoFormat = 'D';
+            el('bdRoSinglesBtn').classList.remove('active');
+            el('bdRoDoublesBtn').classList.add('active');
+            setBdRoGender('G');
+            updBdRoWon();
+        };
+
+        window.resetBdModes = function () {
+            bdFormat = 'D';
+            el('bdSinglesBtn').classList.remove('active');
+            el('bdDoublesBtn').classList.add('active');
+            setBdMode('result');
+            resetBdResultForm();
+        };
+
+        window.publishBadmintonResult = async function () {
+            const t1 = el('bdRoT1Sel').value, t2 = el('bdRoT2Sel').value;
+            if (!t1 || !t2) { alert('Please select both teams.'); return; }
+            const p1 = getBdRoName(1), p2 = getBdRoName(2);
+            if (!p1 || !p2) { alert(bdRoFormat === 'D' ? 'Please select or enter both players of each pair.' : 'Please select or enter a player for both sides.'); return; }
+            if (t1 === t2 && p1.toLowerCase() === p2.toLowerCase()) { alert('Same players cannot play against each other!'); return; }
+
+            const raw = readBdRoSets();
+            const sets = [];
+            for (let i = 0; i < 3; i++) {
+                if (!raw[i]) continue;
+                if (sets.length !== i) { alert(`Please fill Set ${sets.length + 1} before Set ${i + 1}.`); return; }
+                if (raw[i][0] === raw[i][1]) { alert(`Set ${i + 1} is tied. One side must lead.`); return; }
+                sets.push(raw[i]);
+            }
+            if (!sets.length) { alert('Enter at least the Set 1 score.'); return; }
+            if (sets.length === 3 && ((sets[0][0] > sets[0][1]) === (sets[1][0] > sets[1][1]))) {
+                alert('One side already won Set 1 and Set 2, so Set 3 should be blank.'); return;
+            }
+            let w1 = 0, w2 = 0;
+            sets.forEach(s => { if (s[0] > s[1]) w1++; else w2++; });
+
+            const gender = bdRoGender === 'B' ? 'boys' : 'girls';
+            const now = new Date().toISOString();
+            const matchId = `badminton_${gender}_${getNextMatchNumber('badmin')}_${t1}vs${t2}`;
+            const record = {
+                matchId, sport: 'badminton', gender,
+                matchType: el('bdRoMatchType').value || 'league',
+                createdAt: now, lastUpdated: now,
+                status: 'FINAL', fn: true,
+                team1: t1, team2: t2,
+                team1Logo: logos[t1] || '', team2Logo: logos[t2] || '',
+                team1Player: p1, team2Player: p2,
+                gamesWon: `${w1}-${w2}`,
+                sets,
+                format: bdRoFormat === 'D' ? 'doubles' : 'singles'
+            };
+
+            const btn = el('bdRoPublishBtn');
+            btn.disabled = true;
+            try {
+                await set(ref(db, `matches_archive/badminton/${matchId}`), record);
+                alert('Result published successfully!');
+                resetBdResultForm();
+                renderHistory();
+            } catch (e) {
+                alert('Failed to publish: ' + e.message);
+            }
+            btn.disabled = false;
+        };
+
+        // initial state of the result-only form
+        setBdRoGender('G');
+        updBdRoWon();
 
         function syncOppositeBadmintonPlayers() {
             const t1 = el('bdT1Sel').value, t2 = el('bdT2Sel').value;
@@ -2611,35 +2883,27 @@
             }
         };
 
-        function checkGameEndBD(s1, s2) {
-            if (s1 >= 21 || s2 >= 21) {
-                if (Math.abs(s1 - s2) >= 2) return true;
-                if (s1 === 30 || s2 === 30) return true;
-            }
-            return false;
-        }
-
-        window.scBD = function (side) {
-            let b = st.badmin, s = b.sets[b.cg];
+                window.scBD = function (side) {
+            let b = st.badmin;
+            if (b.fn) return;
+            let s = b.sets[b.cg];
             if (side === 1) s[0]++; else s[1]++;
-            if (checkGameEndBD(s[0], s[1])) processSetWinBD();
             updUI(); saveToStorage();
             if (b.currentMatchId && !b._isFresh) saveMatchToFirebase(b.currentMatchId, JSON.parse(JSON.stringify(b)), b.lv);
         };
 
         window.instEndGameBD = function () {
-            let b = st.badmin, s = b.sets[b.cg];
-            if (s[0] === s[1]) s[0]++;
+            let b = st.badmin;
+            if (b.fn) return;
+            let s = b.sets[b.cg];
+            if (s[0] === s[1]) { alert('Scores are tied. One side must be leading to end the game.'); return; }
             processSetWinBD();
             updUI(); saveToStorage();
             if (b.currentMatchId && !b._isFresh) saveMatchToFirebase(b.currentMatchId, JSON.parse(JSON.stringify(b)), b.lv);
         };
 
         function processSetWinBD() {
-            let b = st.badmin, s = b.sets[b.cg];
-            if (s[0] > s[1]) b.w1++; else b.w2++;
-            if (b.w1 === 2 || b.w2 === 2) b.fn = true;
-            else { b.sets.push([0, 0]); b.cg++; }
+            settleMatch(st.badmin, true);
         }
 
         window.opMdBD = function () {
@@ -2653,17 +2917,10 @@
             let idx = parseInt(el('mdBdGameSel').value), s = st.badmin.sets[idx];
             el('mdBdS1').value = s[0]; el('mdBdS2').value = s[1];
         };
-        window.svMdBD = function () {
+                window.svMdBD = function () {
             let b = st.badmin, idx = parseInt(el('mdBdGameSel').value);
             b.sets[idx] = [parseInt(el('mdBdS1').value) || 0, parseInt(el('mdBdS2').value) || 0];
-            b.w1 = 0; b.w2 = 0; b.fn = false;
-            b.sets.forEach(s => { if (s[0] > s[1]) b.w1++; else if (s[1] > s[0]) b.w2++; });
-            if (b.w1 >= 2 || b.w2 >= 2) b.fn = true;
-            else {
-                let last = b.sets[b.sets.length - 1];
-                if (checkGameEndBD(last[0], last[1])) { b.sets.push([0, 0]); b.cg = b.sets.length - 1; }
-                else { b.cg = b.sets.length - 1; }
-            }
+            recountSets(b);
             updUI(); saveToStorage(); window.clMdBD();
             if (b.currentMatchId && !b._isFresh) saveMatchToFirebase(b.currentMatchId, JSON.parse(JSON.stringify(b)), b.lv);
         };
@@ -2692,35 +2949,60 @@
             }
         };
 
-        function checkCourtSetEnd(s1, s2) {
-            if (s1 >= 25 || s2 >= 25) {
-                if (Math.abs(s1 - s2) >= 2) return true;
-                if (s1 === 30 || s2 === 30) return true;
+                // ONE place that decides sets won + whether the match is over (used by End Set and by Man dialogs)
+        // includeCurrent = true  -> the set in progress has just been ended and counts
+        // includeCurrent = false -> only sets before the current one count (or all sets if match already finished)
+        function settleMatch(b, includeCurrent) {
+            const upto = (includeCurrent || b.fn) ? b.cg + 1 : b.cg;   // number of completed sets
+            let w1 = 0, w2 = 0, doneAt = -1;
+            for (let i = 0; i < upto && i < b.sets.length; i++) {
+                const s = b.sets[i];
+                if (s[0] > s[1]) w1++; else if (s[1] > s[0]) w2++;
+                if (w1 >= 2 || w2 >= 2) { doneAt = i; break; }
             }
-            return false;
+            b.w1 = w1; b.w2 = w2;
+
+            if (doneAt !== -1) {
+                // someone won 2 sets -> match over, any later set is removed
+                b.sets = b.sets.slice(0, doneAt + 1);
+                b.cg = doneAt;
+                b.fn = true;
+            } else if (upto >= 3) {
+                // all 3 sets played
+                b.cg = 2;
+                b.fn = true;
+            } else {
+                // match continues, next set is open for scoring
+                b.fn = false;
+                if (b.sets.length <= upto) b.sets.push([0, 0]);
+                b.cg = upto;
+            }
         }
 
+        // kept under the old name so svMdBD / svMdCourt keep working unchanged
+        function recountSets(b) { settleMatch(b, false); }
+
         window.scCourt = function (sportKey, side) {
-            let b = st[sportKey], s = b.sets[b.cg];
+            let b = st[sportKey];
+            if (b.fn) return;
+            let s = b.sets[b.cg];
             if (side === 1) s[0]++; else s[1]++;
-            if (checkCourtSetEnd(s[0], s[1])) processCourtSetWin(sportKey);
             updUI(); saveToStorage();
             if (b.currentMatchId && !b._isFresh) saveMatchToFirebase(b.currentMatchId, JSON.parse(JSON.stringify(b)), b.lv);
         };
 
         window.instEndSetCourt = function (sportKey) {
-            let b = st[sportKey], s = b.sets[b.cg];
-            if (s[0] === s[1]) s[0]++;
+            let b = st[sportKey];
+            if (b.fn) return;
+            let s = b.sets[b.cg];
+            if (s[0] === s[1]) { alert('Scores are tied. One side must be leading to end the set.'); return; }
             processCourtSetWin(sportKey);
             updUI(); saveToStorage();
             if (b.currentMatchId && !b._isFresh) saveMatchToFirebase(b.currentMatchId, JSON.parse(JSON.stringify(b)), b.lv);
         };
 
         function processCourtSetWin(sportKey) {
-            let b = st[sportKey], s = b.sets[b.cg];
-            if (s[0] > s[1]) b.w1++; else b.w2++;
-            if (b.w1 === 2 || b.w2 === 2) b.fn = true;
-            else { b.sets.push([0, 0]); b.cg++; }
+            settleMatch(st[sportKey], true);
         }
 
         window.opMdCourt = function (sportKey) {
@@ -2737,19 +3019,11 @@
             let idx = parseInt(d.value), s = st[sportKey].sets[idx];
             el('mdCrtS1').value = s[0]; el('mdCrtS2').value = s[1];
         };
-        window.svMdCourt = function () {
+                window.svMdCourt = function () {
             let d = el('mdCrtSetSel'), sportKey = d.getAttribute('data-sport'), idx = parseInt(d.value);
             let b = st[sportKey];
             b.sets[idx] = [parseInt(el('mdCrtS1').value) || 0, parseInt(el('mdCrtS2').value) || 0];
-            b.w1 = 0; b.w2 = 0; b.fn = false;
-            b.sets.forEach(s => { if (s[0] > s[1]) b.w1++; else if (s[1] > s[0]) b.w2++; });
-            if (b.w1 >= 2 || b.w2 >= 2) {
-                b.fn = true;
-            } else {
-                let lastIdx = b.sets.length - 1, lastSet = b.sets[lastIdx];
-                if (checkCourtSetEnd(lastSet[0], lastSet[1])) b.sets.push([0, 0]);
-                b.cg = b.sets.length - 1;
-            }
+            recountSets(b);
             updUI(); saveToStorage(); window.clMdCourt();
             if (b.currentMatchId && !b._isFresh) saveMatchToFirebase(b.currentMatchId, JSON.parse(JSON.stringify(b)), b.lv);
         };
@@ -2886,6 +3160,7 @@
             }
 
             try { initMatchState(); } catch (e) { console.log(e); }
+            try { resetBdModes(); } catch (e) { console.log(e); }
 
             genderState.cr = 'G'; genderState.bb = 'G'; genderState.bd = 'G';
             ['cr', 'bb', 'bd'].forEach(prefix => {
@@ -3217,9 +3492,16 @@
                 } else if (sportFolder === 'basketball' && t1k && t2k) {
                     el('bbT1Sel').value = t1k; el('bbT2Sel').value = t2k; chkTmsBB();
                 } else if (sportFolder === 'badminton' && t1k && t2k) {
+                    setBdMode('live');
+                    bdFormat = (rec.team1Player || '').includes(' & ') ? 'D' : 'S';
+                    el('bdSinglesBtn').classList.toggle('active', bdFormat === 'S');
+                    el('bdDoublesBtn').classList.toggle('active', bdFormat === 'D');
                     el('bdT1Sel').value = t1k; el('bdT2Sel').value = t2k;
                     chkTmsBD(true);
                     setTimeout(() => {
+                        const ensureOpt = (id, v) => { const s = el(id); if (v && !Array.from(s.options).some(o => o.value === v)) s.options[s.options.length] = new Option(v, v); };
+                        ensureOpt('bdP1Sel', rec.team1Player);
+                        ensureOpt('bdP2Sel', rec.team2Player);
                         if (rec.team1Player) el('bdP1Sel').value = rec.team1Player;
                         if (rec.team2Player) el('bdP2Sel').value = rec.team2Player;
                         chkTmsBD(false);
@@ -3308,6 +3590,7 @@
                     let scoreLine = '';
                     if (rec.resultOnly) {
                         scoreLine = `${rec.team1Score ?? 0} — ${rec.team2Score ?? 0}`;
+                        if (rec.sets && rec.sets.length) scoreLine += ' (' + rec.sets.map(s => `${s[0]}-${s[1]}`).join(', ') + ')';
                         if (rec.remarks) scoreLine += ` · ${rec.remarks}`;
                     } else if (sportFolder === 'cricket') {
                         scoreLine = `${rec.team1Score || '0/0'} (${rec.team1Overs || '0.0'}) — ${rec.team2Score || '0/0'} (${rec.team2Overs || '0.0'})`;
@@ -3411,7 +3694,7 @@
             const pSel = el(side === 1 ? 'roP1Sel' : 'roP2Sel');
             if (!pSel || !teamSel) return;
 
-            if (sport === 'custom') {
+            if (isCustomSport(sport)) {
                 pSel.style.display = 'none';
                 pSel.innerHTML = '';
                 return;
@@ -3448,17 +3731,26 @@
             updateRoScoreLabels();
         };
 
-        window.onRoSportChange = function () {
+                window.onRoSportChange = function () {
             const sport = el('roSportSel')?.value || 'table_tennis';
             const customWrap = el('roCustomSportWrap');
             const n1 = el('roT1Name'), n2 = el('roT2Name');
-            if (customWrap) customWrap.style.display = sport === 'custom' ? 'block' : 'none';
-            if (n1) n1.placeholder = sport === 'custom' ? 'Custom player/team name (optional)' : 'Custom player name (optional)';
-            if (n2) n2.placeholder = sport === 'custom' ? 'Custom player/team name (optional)' : 'Custom player name (optional)';
+            if (customWrap) customWrap.style.display = isCustomSport(sport) ? 'block' : 'none';
+            const ph = isCustomSport(sport) ? 'Custom player/team name (optional)' : 'Custom player name (optional)';
+            if (n1) n1.placeholder = ph;
+            if (n2) n2.placeholder = ph;
+
+            // set-based sports show 3 set boxes, other sports show the single score boxes
+            const setBased = isSetSport(sport);
+            const scoreGrid = el('roT1Score').parentElement.parentElement;
+            if (scoreGrid) scoreGrid.style.display = setBased ? 'none' : 'grid';
+            if (el('roSetBoxes')) el('roSetBoxes').style.display = setBased ? 'block' : 'none';
+
             populateRoPlayers(1);
             populateRoPlayers(2);
             syncRoOppositePlayers();
             updateRoScoreLabels();
+            updRoSetsWon();
         };
 
         window.onRoTeamChange = function (side) {
@@ -3481,9 +3773,30 @@
             updateRoScoreLabels();
         };
 
+                function isCustomSport(v) { return v === 'custom' || v === 'set_based'; }
+        function isSetSport(v) { return v === 'table_tennis' || v === 'set_based'; }
+
+        function readRoSets() {
+            const out = [];
+            for (let i = 1; i <= 3; i++) {
+                const a = document.getElementById(`roS${i}A`).value.trim();
+                const b = document.getElementById(`roS${i}B`).value.trim();
+                out.push(a === '' && b === '' ? null : [parseInt(a) || 0, parseInt(b) || 0]);
+            }
+            return out;
+        }
+
+        window.updRoSetsWon = function () {
+            let w1 = 0, w2 = 0;
+            readRoSets().forEach(s => { if (!s) return; if (s[0] > s[1]) w1++; else if (s[1] > s[0]) w2++; });
+            const b = document.getElementById('roSetsWonBanner');
+            if (b) b.textContent = `Sets Won: ${w1} - ${w2}`;
+            return { w1, w2 };
+        };
+
         function updateRoScoreLabels() {
-            const isIndoor = el('roSportSel')?.value !== 'custom';
-            const getLabel = (selId, pSelId, nameId) => {
+            const isIndoor = !isCustomSport(el('roSportSel')?.value);
+            const getName = (selId, pSelId, nameId) => {
                 const sel = document.getElementById(selId);
                 const pSel = document.getElementById(pSelId);
                 const nameBox = document.getElementById(nameId);
@@ -3491,12 +3804,15 @@
                 const custom = nameBox ? nameBox.value.trim() : '';
                 const picked = isIndoor && pSel ? pSel.value : '';
                 const extra = custom || picked;
-                return (extra ? baseName + ' ' + extra : baseName) + ' Score';
+                return extra ? baseName + ' ' + extra : baseName;
             };
-            const lbl1 = document.getElementById('roT1ScoreLbl');
-            const lbl2 = document.getElementById('roT2ScoreLbl');
-            if (lbl1) lbl1.textContent = getLabel('roT1Sel', 'roP1Sel', 'roT1Name');
-            if (lbl2) lbl2.textContent = getLabel('roT2Sel', 'roP2Sel', 'roT2Name');
+            const n1 = getName('roT1Sel', 'roP1Sel', 'roT1Name');
+            const n2 = getName('roT2Sel', 'roP2Sel', 'roT2Name');
+            const set = (id, txt) => { const e = document.getElementById(id); if (e) e.textContent = txt; };
+            set('roT1ScoreLbl', n1 + ' Score');
+            set('roT2ScoreLbl', n2 + ' Score');
+            set('roSetT1Hdr', n1);
+            set('roSetT2Hdr', n2);
         }
 
         // Wire up live label updates when custom names change
@@ -3527,6 +3843,8 @@
             document.getElementById('roT1Score').value = '';
             document.getElementById('roT2Score').value = '';
             document.getElementById('roRemarks').value = '';
+            for (let i = 1; i <= 3; i++) { document.getElementById(`roS${i}A`).value = ''; document.getElementById(`roS${i}B`).value = ''; }
+            updRoSetsWon();
             document.getElementById('roImgSlotLabel').textContent = '0/3 slots used';
             refreshRoThumbs();
             updateRoScoreLabels();
@@ -3545,7 +3863,7 @@
 
             const sportKey = (rec.sport || sportFolder || '').toLowerCase();
             const isKnownIndoor = ['table_tennis', 'carrom', 'chess'].includes(sportKey);
-            document.getElementById('roSportSel').value = isKnownIndoor ? sportKey : 'custom';
+            document.getElementById('roSportSel').value = isKnownIndoor ? sportKey : (rec.setBased ? 'set_based' : 'custom');
             const displaySport = (rec.sport || sportFolder).replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
             document.getElementById('roCustomSport').value = isKnownIndoor ? '' : displaySport;
 
@@ -3577,6 +3895,12 @@
 
             document.getElementById('roT1Score').value = rec.team1Score || '';
             document.getElementById('roT2Score').value = rec.team2Score || '';
+            for (let i = 0; i < 3; i++) {
+                const s = (rec.sets || [])[i];
+                document.getElementById(`roS${i + 1}A`).value = s ? s[0] : '';
+                document.getElementById(`roS${i + 1}B`).value = s ? s[1] : '';
+            }
+            updRoSetsWon();
             document.getElementById('roRemarks').value = rec.remarks || '';
 
             updateRoScoreLabels();
@@ -3667,7 +3991,7 @@
         window.publishResultOnly = async function () {
             const selSport = document.getElementById('roSportSel').value;
             let sportName = selSport;
-            if (selSport === 'custom') {
+            if (isCustomSport(selSport)) {
                 const rawSport = document.getElementById('roCustomSport').value.trim();
                 if (!rawSport) { alert('Please enter a sport name.'); return; }
                 sportName = rawSport.toLowerCase().replace(/[.#$/[\]]/g, '').replace(/\s+/g, '_') || 'custom';
@@ -3675,7 +3999,7 @@
 
             const t1 = document.getElementById('roT1Sel').value;
             const t2 = document.getElementById('roT2Sel').value;
-            const isIndoor = selSport !== 'custom';
+            const isIndoor = !isCustomSport(selSport);
             const p1Drop = isIndoor ? (document.getElementById('roP1Sel')?.value || '') : '';
             const p2Drop = isIndoor ? (document.getElementById('roP2Sel')?.value || '') : '';
             const t1Name = document.getElementById('roT1Name').value.trim() || p1Drop;
@@ -3693,8 +4017,26 @@
                 }
             }
 
-            const score1 = document.getElementById('roT1Score').value.trim() || '0';
-            const score2 = document.getElementById('roT2Score').value.trim() || '0';
+            let score1 = document.getElementById('roT1Score').value.trim() || '0';
+            let score2 = document.getElementById('roT2Score').value.trim() || '0';
+            let roSets = null;
+            if (isSetSport(selSport)) {
+                const rawSets = readRoSets();
+                roSets = [];
+                for (let i = 0; i < 3; i++) {
+                    if (!rawSets[i]) continue;
+                    if (roSets.length !== i) { alert(`Please fill Set ${roSets.length + 1} before Set ${i + 1}.`); return; }
+                    if (rawSets[i][0] === rawSets[i][1]) { alert(`Set ${i + 1} is tied. One side must lead.`); return; }
+                    roSets.push(rawSets[i]);
+                }
+                if (!roSets.length) { alert('Enter at least the Set 1 score.'); return; }
+                if (roSets.length === 3 && ((roSets[0][0] > roSets[0][1]) === (roSets[1][0] > roSets[1][1]))) {
+                    alert('One side already won Set 1 and Set 2, so Set 3 should be blank.'); return;
+                }
+                const w = updRoSetsWon();
+                score1 = String(w.w1);   // sets won become the main score
+                score2 = String(w.w2);
+            }
             const remarks = document.getElementById('roRemarks').value.trim();
 
             const now = new Date().toISOString();
@@ -3726,7 +4068,8 @@
                 team1Score: score1,
                 team2Score: score2,
                 remarks: remarks || '',
-                uploadedImages: roImages,
+                                uploadedImages: roImages,
+                ...(roSets ? { sets: roSets, setBased: true } : {}),
                 resultOnly: true
             };
 
