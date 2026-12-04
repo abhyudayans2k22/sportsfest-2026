@@ -4626,6 +4626,20 @@ body.perf-mode #teams .th-roster { transition: none !important; }
             row-gap: 6px;
         }
 
+        #results.results-v2 .result-date-badge {
+            margin: 0 auto;
+            font-size: clamp(8.5px, 2.2cqw, 10px);
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            color: rgba(255, 255, 255, 0.42);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        #results.results-v2 .match-type-badge {
+            margin-left: 0;
+        }
+
         #results.results-v2 .innings-status-badge {
             padding: clamp(2px, 0.9cqw, 4px) clamp(6px, 2cqw, 9px);
             border-radius: clamp(7px, 2cqw, 9px);
@@ -5187,6 +5201,20 @@ body.perf-mode #teams .th-roster { transition: none !important; }
             animation: shareSpin 0.8s linear infinite;
         }
         @keyframes shareSpin { to { transform: rotate(360deg); } }
+        .share-retry-btn {
+            padding: 9px 18px;
+            border: 1px solid rgba(255, 204, 0, 0.45);
+            border-radius: 999px;
+            background: rgba(255, 204, 0, 0.14);
+            color: #FFCC00;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
             /* ============================================================
            POST CONTROL PANEL — edit ONLY the numbers in this first block
            (1 unit = about 10px on the 1000px post)
@@ -5196,15 +5224,21 @@ body.perf-mode #teams .th-roster { transition: none !important; }
             --sz-lakshya: 6.2;        /* "LAKSHYA" */
             --sz-fest: 4.2;           /* "SPORTS FEST - 26" */
             --sz-sport: 2.8;          /* "CRICKET SCORECARD" */
+            --sz-meta-date: 2.2;      /* date above "LEAGUE MATCH" (top right) */
             --sz-meta-match: 2.6;     /* "LEAGUE MATCH" (top right) */
             --sz-meta-period: 2.8;    /* "FINISHED" / period (top right) */
-            --sz-logo: 28;            /* team logo size */
+            --sz-logo: 30;            /* team logo size */
             --sz-vs: 4.8;             /* "VS" */
             --sz-team-name: 2.9;      /* team names */
             --sz-team-sub: 2.5;       /* player / custom name under team */
             --sz-score: 8;            /* big score numbers */
             --sz-score-sm: 5.2;       /* cricket and long scores */
-            --sz-dash: 5;           /* "-" between the scores */
+            --sz-dash: 5;             /* "-" between the scores */
+            --sets-scale: 1.6;        /* <<< OVERALL SIZE OF THE WHOLE SET SCORE BOX (try 1.0 to 1.5) */
+            --sz-sets: 2.4;           /* set score numbers base size */
+            --sz-sets-team: 2.3;      /* team code text base size inside set score box */
+            --sets-cell-w: 4.8;       /* width of each set score box (multiplied by --sets-scale) */
+            --sets-cell-h: 3.3;       /* height of each set score box (multiplied by --sets-scale) */
             --sz-winner: 3.1;         /* winner line */
             --sz-footer: 2.1;         /* hashtags at the bottom */
 
@@ -5214,9 +5248,12 @@ body.perf-mode #teams .th-roster { transition: none !important; }
             --pad-right: 4.5;
             --pad-bottom: 4.5;
             --gap-header: 3;          /* space under the header */
-            --gap-matchup: 3;         /* space above and below the logos/scores block */
-            --gap-logo-name: -2;     /* space between the logo and the team name */
+            --gap-matchup-top: 2.5;     /* space between FIRST divider line and team vs team layout */
+            --gap-matchup-bottom: 3.3;  /* space between scores and SECOND divider line */
+            --gap-logo-name: -2;      /* space between the logo and the team name */
+            --gap-sets: 1.6;          /* space above the set score box */
             --gap-winner: 3.5;        /* space above the winner line */
+            --gap-winner-sets: 1.6;   /* space above the winner line when set score box is shown */
             --footer-bottom: 4;       /* hashtags distance from the bottom */
 
                         /* team-colour glow in the top-right corner of the black box */
@@ -5236,9 +5273,89 @@ body.perf-mode #teams .th-roster { transition: none !important; }
         .sp-lakshya { font-size: calc(var(--sz-lakshya) * var(--u)); }
         .sp-fest { font-size: calc(var(--sz-fest) * var(--u)); }
         .sp-sport { font-size: calc(var(--sz-sport) * var(--u)); }
+        .sp-meta-date {
+            font-size: calc(var(--sz-meta-date) * var(--u));
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: calc(0.18 * var(--u));
+            text-transform: uppercase;
+            color: rgba(var(--sp-fg-rgb, 255, 255, 255), 0.55);
+            margin-bottom: calc(0.4 * var(--u));
+        }
         .sp-meta-match { font-size: calc(var(--sz-meta-match) * var(--u)); }
         .sp-meta-period { font-size: calc(var(--sz-meta-period) * var(--u)); }
-        .sp-matchup { margin: calc(var(--gap-matchup) * var(--u)) 0; }
+        .sp-matchup { margin: calc(var(--gap-matchup-top) * var(--u)) 0 calc(var(--gap-matchup-bottom) * var(--u)) 0; }
+        .sp-header, .sp-divider, .sp-matchup, .sp-sets-box, .sp-winner {
+            flex-shrink: 0;
+        }
+        .sp-poster.has-sets {
+            --sz-logo: 22;
+            --sz-score: 7.0;
+            --gap-matchup-top: 1.8;
+            --gap-matchup-bottom: 1.8;
+        }
+        .sp-sets-box {
+            margin-top: calc(var(--gap-sets) * var(--u));
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: calc(1.0 * var(--sets-scale, 1) * var(--u)) calc(1.7 * var(--sets-scale, 1) * var(--u));
+            border-radius: calc(1.4 * var(--sets-scale, 1) * var(--u));
+            background: rgba(255, 255, 255, 0.05);
+            border: calc(0.16 * var(--u)) solid rgba(255, 255, 255, 0.16);
+        }
+        .sp-sets-teams {
+            display: flex;
+            flex-direction: column;
+            gap: calc(0.75 * var(--sets-scale, 1) * var(--u));
+        }
+        .sp-sets-tname {
+            height: calc(var(--sets-cell-h) * var(--sets-scale, 1) * var(--u));
+            display: flex;
+            align-items: center;
+            font-size: calc(var(--sz-sets-team) * var(--sets-scale, 1) * var(--u));
+            font-weight: 700;
+            letter-spacing: calc(0.08 * var(--u));
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+        .sp-sets-lanes {
+            display: flex;
+            align-items: center;
+            gap: calc(0.8 * var(--sets-scale, 1) * var(--u));
+        }
+        .sp-set-col {
+            display: flex;
+            flex-direction: column;
+            gap: calc(0.75 * var(--sets-scale, 1) * var(--u));
+            align-items: center;
+        }
+        .sp-set-cell {
+            width: calc(var(--sets-cell-w) * var(--sets-scale, 1) * var(--u));
+            height: calc(var(--sets-cell-h) * var(--sets-scale, 1) * var(--u));
+            border-radius: calc(0.75 * var(--sets-scale, 1) * var(--u));
+            border: calc(0.16 * var(--u)) solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: calc(var(--sz-sets) * var(--sets-scale, 1) * var(--u));
+            font-weight: 700;
+            line-height: 1;
+            color: #ffffff;
+        }
+        .sp-set-cell.win {
+            background-color: rgba(46, 125, 50, 0.62);
+            border-color: #388e3c;
+        }
+        .sp-set-cell.loss {
+            background-color: rgba(198, 40, 40, 0.62);
+            border-color: #d32f2f;
+        }
+        .sp-sets-box + .sp-winner {
+            margin-top: calc(var(--gap-winner-sets) * var(--u));
+        }
         .sp-team { margin-top: calc(var(--gap-logo-name) * var(--u)); }
         .sp-logo { width: calc(var(--sz-logo) * var(--u)); height: calc(var(--sz-logo) * var(--u)); }
         .sp-vs { font-size: calc(var(--sz-vs) * var(--u)); }
@@ -6149,7 +6266,43 @@ body.perf-mode .page-refresh-btn {
                                     style="text-align:center; color:rgba(255,255,255,0.18); font-size:0.72rem; letter-spacing:2.5px; text-transform:uppercase; margin-top:50px; font-family:system-ui,sans-serif; font-weight:500;">
                                     website made by abhyudayans</p>
 
-                                   
+                                    <!-- TEMP TEST TOGGLE: REMOVE LATER -->
+                                <div style="display:flex; justify-content:center; margin-top:24px;">
+                                    <button id="perfModeTestToggle" type="button"
+                                        style="touch-action:manipulation; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.22); color:#ffffff; padding:10px 18px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; cursor:pointer;">
+                                        Mode: Loading...
+                                    </button>
+                                </div>
+                                <script>
+                                    (function () {
+                                        const btn = document.getElementById('perfModeTestToggle');
+                                        if (!btn) return;
+
+                                        function syncLabel() {
+                                            const isPerf = document.body.classList.contains('perf-mode');
+                                            btn.textContent = isPerf ? 'Perf Mode (Low-End): ON' : 'Perf Mode (Main): OFF';
+                                            btn.style.borderColor = isPerf ? '#FFCC00' : 'rgba(255,255,255,0.22)';
+                                            btn.style.color = isPerf ? '#FFCC00' : '#ffffff';
+                                        }
+
+                                        btn.addEventListener('click', function () {
+                                            const wasPerf = document.body.classList.contains('perf-mode');
+                                            document.body.classList.toggle('perf-mode');
+                                            syncLabel();
+
+                                            // Re-sync Home page transforms & restart 3D idle loop when switching back to Main mode
+                                            if (typeof updateScrollTransformations === 'function') {
+                                                updateScrollTransformations();
+                                            }
+                                            if (wasPerf && typeof updateLogoIdleMovement === 'function') {
+                                                requestAnimationFrame(updateLogoIdleMovement);
+                                            }
+                                        });
+
+                                        syncLabel();
+                                    })();
+                                </script>
+                                <!-- /TEMP TEST TOGGLE -->
 
                             </div>
                         </div>
@@ -6780,7 +6933,7 @@ body.perf-mode .page-refresh-btn {
                 <div class="share-mount" id="shareMount"></div>
                 <div class="share-loading" id="shareLoading"><div class="share-spin"></div><span>Preparing post</span></div>
             </div>
-            <button type="button" class="share-dl" id="shareDownloadBtn">Download</button>
+            <button type="button" class="share-dl" id="shareDownloadBtn" disabled>Download</button>
         </div>
     </div>
 
@@ -8900,6 +9053,46 @@ body.perf-mode .page-refresh-btn {
         }
 };
 
+        const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        function formatDateOrdinal(d) {
+            const day = d.getDate();
+            const m100 = day % 100;
+            let suf = 'th';
+            if (m100 < 11 || m100 > 13) {
+                if (day % 10 === 1) suf = 'st';
+                else if (day % 10 === 2) suf = 'nd';
+                else if (day % 10 === 3) suf = 'rd';
+            }
+            return `${day}${suf} ${SHORT_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+        }
+
+        function getMatchDateLabel(rec) {
+            const fallbackDate = '4th Dec 2026';
+            const minDec4 = new Date(2026, 11, 4, 0, 0, 0);
+            if (!rec) return fallbackDate;
+
+            const parseValue = (val) => {
+                const s = String(val).trim();
+                const ymd = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                if (ymd) return new Date(parseInt(ymd[1], 10), parseInt(ymd[2], 10) - 1, parseInt(ymd[3], 10));
+                return new Date(s);
+            };
+
+            if (rec.date) {
+                const s = String(rec.date).trim();
+                if (/^\d{1,2}(st|nd|rd|th)\s+[A-Za-z]{3}\s+\d{4}$/i.test(s)) return s;
+                const d = parseValue(s);
+                if (!isNaN(d.getTime())) return d < minDec4 ? fallbackDate : formatDateOrdinal(d);
+            }
+            const rawTs = rec.lastUpdated || rec.timestamp || rec.createdAt;
+            if (rawTs) {
+                const d = parseValue(rawTs);
+                if (!isNaN(d.getTime())) return d < minDec4 ? fallbackDate : formatDateOrdinal(d);
+            }
+            return fallbackDate;
+        }
+
         function getCarouselHTML(images) {
             if (images && images.length === 3) {
                 return `
@@ -8967,6 +9160,7 @@ body.perf-mode .page-refresh-btn {
                         <div class="innings-status-badge">
     <span>${inn === 1 ? '1st Innings' : '2nd Innings'}</span>
 </div>
+<span class="result-date-badge">${getMatchDateLabel(rec)}</span>
 ${matchTypeBadgeHTML(rec.matchType)}
                         <div class="finished-broadcast-indicator">
                             <span class="finished-tag-text">FINISHED</span>
@@ -9045,6 +9239,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
                         <div class="innings-status-badge">
     <span>${period}</span>
 </div>
+<span class="result-date-badge">${getMatchDateLabel(rec)}</span>
 ${matchTypeBadgeHTML(rec.matchType)}
                         <div class="finished-broadcast-indicator">
                             <span class="finished-tag-text">FINISHED</span>
@@ -9132,6 +9327,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
                         <div class="innings-status-badge">
     <span>Game ${cg + 1}</span>
 </div>
+<span class="result-date-badge">${getMatchDateLabel(rec)}</span>
 ${matchTypeBadgeHTML(rec.matchType)}
                         <div class="finished-broadcast-indicator">
                             <span class="finished-tag-text">FINISHED</span>
@@ -9145,20 +9341,17 @@ ${matchTypeBadgeHTML(rec.matchType)}
                             <div class="player-glow-subtext"><span>${player1}</span></div>
                         </div>
                         <div class="scoreline-block left-align">
-                            <span class="live-score-value">${curSet[0]}</span>
+                            <span class="live-score-value">${w1}</span>
                         </div>
                         <div class="match-mid-split"><span class="vs-middle-text">VS</span></div>
                         <div class="scoreline-block right-align">
-                            <span class="live-score-value">${curSet[1]}</span>
+                            <span class="live-score-value">${w2}</span>
                         </div>
                         <div class="team-block-identity">
                             <img class="team-logo-shield" src="${logo2}" alt="">
                             <div class="team-name-tag"><span>${t2}</span></div>
                             <div class="player-glow-subtext"><span>${player2}</span></div>
                         </div>
-                    </div>
-                    <div class="match-insight-ticker">
-                        <span class="match-insight-text">Games won: ${w1} - ${w2}</span>
                     </div>
                     <div class="${bannerClass}">${winnerMsg}</div>
                     <div class="card-below-victory">
@@ -9218,6 +9411,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
                         <div class="innings-status-badge">
     <span>Set ${cg + 1}</span>
 </div>
+<span class="result-date-badge">${getMatchDateLabel(rec)}</span>
 ${matchTypeBadgeHTML(rec.matchType)}
                         <div class="finished-broadcast-indicator">
                             <span class="finished-tag-text">FINISHED</span>
@@ -9230,19 +9424,16 @@ ${matchTypeBadgeHTML(rec.matchType)}
                             <div class="team-name-tag"><span>${t1}</span></div>
                         </div>
                         <div class="scoreline-block left-align">
-                            <span class="live-score-value">${curSet[0]}</span>
+                            <span class="live-score-value">${w1}</span>
                         </div>
                         <div class="match-mid-split"><span class="vs-middle-text">VS</span></div>
                         <div class="scoreline-block right-align">
-                            <span class="live-score-value">${curSet[1]}</span>
+                            <span class="live-score-value">${w2}</span>
                         </div>
                         <div class="team-block-identity">
                             <img class="team-logo-shield" src="${logo2}" alt="">
                             <div class="team-name-tag"><span>${t2}</span></div>
                         </div>
-                    </div>
-                    <div class="match-insight-ticker">
-                        <span class="match-insight-text">Sets won: ${w1} - ${w2}</span>
                     </div>
                     <div class="${bannerClass}">${winnerMsg}</div>
                     <div class="card-below-victory">
@@ -9294,6 +9485,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
         <div class="sport-brand-identity">
           <span class="sport-label-text">${sportLabel}</span>
         </div>
+        <span class="result-date-badge">${getMatchDateLabel(rec)}</span>
         ${matchTypeBadgeHTML(rec.matchType)}
 <div class="finished-broadcast-indicator">
     <span class="finished-tag-text">FINISHED</span>
@@ -9344,7 +9536,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
                 rec.team1, rec.team2,
                 rec.team1DisplayName, rec.team2DisplayName,
                 rec.team1Player, rec.team2Player,
-                rec.gender, rec.remarks, rec.period
+                rec.gender, rec.remarks, rec.period, getMatchDateLabel(rec)
             ];
             const mt = rec.matchType || 'league';
             parts.push(String(mt).replace(/_/g, ' '));
@@ -9430,13 +9622,16 @@ ${matchTypeBadgeHTML(rec.matchType)}
                 side = w1 > w2 ? 1 : w2 > w1 ? 2 : 0;
             }
 
-            const name1 = shareTeamName(t1), name2 = shareTeamName(t2);
-            const sub1 = clean(rec.team1DisplayName) || (sport === 'badminton' ? clean(rec.team1Player) : '');
-            const sub2 = clean(rec.team2DisplayName) || (sport === 'badminton' ? clean(rec.team2Player) : '');
+            const p1 = clean(rec.team1Player) || clean(rec.team1DisplayName);
+            const p2 = clean(rec.team2Player) || clean(rec.team2DisplayName);
+            const name1 = p1 || shareTeamName(t1);
+            const name2 = p2 || shareTeamName(t2);
+            const sub1 = '';
+            const sub2 = '';
 
-            const w = side === 1 ? [name1, sub1] : side === 2 ? [name2, sub2] : null;
-            let winnerText = w ? `${w[0]}${w[1] ? ' (' + w[1] + ')' : ''} WON THE GAME` : 'MATCH TIED';
-            if (sport === 'cricket' && w && rec.resultOnly !== true) {
+            const wName = side === 1 ? name1 : side === 2 ? name2 : null;
+            let winnerText = wName ? `${wName} WON THE GAME` : 'MATCH TIED';
+            if (sport === 'cricket' && wName && rec.resultOnly !== true) {
                 const cp = s => { const p = String(s || '0/0').split('/'); return { r: parseInt(p[0]) || 0, w: parseInt(p[1]) || 0 }; };
                 const cr1 = cp(rec.team1Score), cr2 = cp(rec.team2Score);
                 const runsMargin = cr1.r - cr2.r;
@@ -9444,19 +9639,25 @@ ${matchTypeBadgeHTML(rec.matchType)}
                 const margin = side === 1
                     ? `${runsMargin} RUN${runsMargin !== 1 ? 'S' : ''}`
                     : `${wktsLeft} WICKET${wktsLeft !== 1 ? 'S' : ''}`;
-                winnerText = `${w[0]}${w[1] ? ' (' + w[1] + ')' : ''} WON BY ${margin}`;
+                winnerText = `${wName} WON BY ${margin}`;
             }
 
             const themeCode = normalizeTeamCode(side === 2 ? t2 : t1) || normalizeTeamCode(t1) || normalizeTeamCode(t2) || 'PRJ';
             const sportLabel = String(rec.sport || sport).replace(/_/g, ' ').toUpperCase();
+            const rawSets = Array.isArray(rec.sets) ? rec.sets : (rec.sets && typeof rec.sets === 'object' ? Object.values(rec.sets) : []);
+            const sets = (rec.resultOnly !== true && (sport === 'volleyball' || sport === 'throwball' || sport === 'badminton'))
+                ? rawSets.filter(s => s && ((Number(s[0]) || 0) > 0 || (Number(s[1]) || 0) > 0))
+                : null;
 
             return {
                 sportTitle: `${sportLabel} SCORECARD`,
+                matchDate: getMatchDateLabel(rec),
                 matchType: SHARE_MATCH_TYPE[rec.matchType || 'league'] || String(rec.matchType).replace(/_/g, ' ').toUpperCase(),
                 period: sport === 'basketball' ? String(rec.period || 'Full Time').toUpperCase() : 'FINISHED',
+                t1Code: t1 || '--', t2Code: t2 || '--',
                 name1, name2, sub1, sub2,
                 logo1: getLogo(t1, rec), logo2: getLogo(t2, rec),
-                score1, score2, small, winnerText, themeCode,
+                score1, score2, small, sets, winnerText, themeCode,
                 hashtag: '#' + TEAMS[themeCode].name.toUpperCase(),
                 fileName: `Lakshya26_${sportLabel}_${t1}_vs_${t2}`.replace(/[^A-Za-z0-9_-]+/g, '_')
             };
@@ -9466,8 +9667,25 @@ ${matchTypeBadgeHTML(rec.matchType)}
             const sub = s => s ? `<div class="sp-team-sub">${shEsc(s)}</div>` : '';
             const sm = d.small ? ' sm' : '';
             const twoLine = n => { const m = String(n).match(/^(.*)\s+(Boys|Girls)$/i); return m ? shEsc(m[1]) + '<br>' + shEsc(m[2]) : shEsc(n); };
+            let setsHTML = '';
+            if (d.sets && d.sets.length) {
+                const totalCols = Math.max(3, d.sets.length);
+                let colsHTML = '';
+                for (let i = 0; i < totalCols; i++) {
+                    const s = d.sets[i];
+                    if (!s) {
+                        colsHTML += `<div class="sp-set-col"><div class="sp-set-cell">-</div><div class="sp-set-cell">-</div></div>`;
+                    } else {
+                        const a = Number(s[0]) || 0, b = Number(s[1]) || 0;
+                        const c1 = a > b ? ' win' : (a < b ? ' loss' : '');
+                        const c2 = b > a ? ' win' : (b < a ? ' loss' : '');
+                        colsHTML += `<div class="sp-set-col"><div class="sp-set-cell${c1}">${a}</div><div class="sp-set-cell${c2}">${b}</div></div>`;
+                    }
+                }
+                setsHTML = `<div class="sp-sets-box"><div class="sp-sets-teams"><div class="sp-sets-tname">${shEsc(d.t1Code)}</div><div class="sp-sets-tname">${shEsc(d.t2Code)}</div></div><div class="sp-sets-lanes">${colsHTML}</div></div>`;
+            }
             return `
-<div class="sp-poster" id="spPoster" style="background-image:url('${theme.img}');background-size:${theme.size} auto;background-position:${theme.x} ${theme.y};--sp-accent:${theme.accent};--sp-glow-rgb:${theme.glow};">
+<div class="sp-poster${setsHTML ? ' has-sets' : ''}" id="spPoster" data-bg-ready="1" style="background-image:url('${theme.img}');background-size:${theme.size} auto;background-position:${theme.x} ${theme.y};--sp-accent:${theme.accent};--sp-glow-rgb:${theme.glow};">
   <div class="sp-main">
     <div class="sp-card">
       <div class="sp-header">
@@ -9477,6 +9695,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
           <div class="sp-sport">${shEsc(d.sportTitle)}</div>
         </div>
         <div class="sp-hr">
+          <div class="sp-meta-date">${shEsc(d.matchDate)}</div>
           <div class="sp-meta-match">${shEsc(d.matchType)}</div>
           <div class="sp-meta-period">${shEsc(d.period)}</div>
         </div>
@@ -9496,6 +9715,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
         <div class="sp-score${sm}">${d.score2}</div>
       </div>
       <div class="sp-divider"></div>
+      ${setsHTML}
       <div class="sp-winner">${shEsc(d.winnerText)}</div>
     </div>
     <div class="sp-footer"><span>${shEsc(d.hashtag)}</span><span>#LAKSHYA26</span></div>
@@ -9503,7 +9723,55 @@ ${matchTypeBadgeHTML(rec.matchType)}
 </div>`;
         }
 
-        // loads images with CORS first so the download never comes out blank/tainted
+        // downloads & decodes an image into a cached Data URL so html2canvas never renders a blank background
+        const shareDataUrlCache = {};
+        const shareInflightCache = {};
+
+        function fetchImageAsDataURL(url, timeoutMs = 30000) {
+            if (!url) return Promise.reject(new Error('No image URL'));
+            if (shareDataUrlCache[url]) return Promise.resolve(shareDataUrlCache[url]);
+            if (shareInflightCache[url]) return shareInflightCache[url];
+
+            const job = (async () => {
+                const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, timeoutMs);
+                try {
+                    const res = await fetch(url, { mode: 'cors', signal: ctrl ? ctrl.signal : undefined });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const blob = await res.blob();
+                    const dataUrl = await new Promise((resolve, reject) => {
+                        const fr = new FileReader();
+                        fr.onload = () => resolve(fr.result);
+                        fr.onerror = () => reject(new Error('Read error'));
+                        fr.readAsDataURL(blob);
+                    });
+                    await new Promise((resolve, reject) => {
+                        const im = new Image();
+                        im.onload = () => (im.naturalWidth > 0 ? resolve() : reject(new Error('Empty image')));
+                        im.onerror = () => reject(new Error('Decode error'));
+                        im.src = dataUrl;
+                    });
+                    shareDataUrlCache[url] = dataUrl;
+                    return dataUrl;
+                } finally {
+                    clearTimeout(timer);
+                    delete shareInflightCache[url];
+                }
+            })();
+
+            shareInflightCache[url] = job;
+            return job;
+        }
+
+        let shareWarmStarted = false;
+        async function warmShareBackgrounds() {
+            if (shareWarmStarted) return;
+            shareWarmStarted = true;
+            for (const t of Object.values(SHARE_THEMES)) {
+                try { await fetchImageAsDataURL(t.img, 30000); } catch (e) {}
+            }
+        }
+
         function preloadShareImages(urls) {
             return Promise.all(urls.filter(Boolean).map(u => new Promise(res => {
                 const im = new Image();
@@ -9543,41 +9811,68 @@ ${matchTypeBadgeHTML(rec.matchType)}
             const d = getShareMatchData(entry.sport, entry.rec);
             const theme = SHARE_THEMES[d.themeCode] || SHARE_THEMES.PRJ;
 
-            // 1) open the popup immediately with the spinner
+            // 1) open the popup immediately with the spinner; keep Download locked
             const myToken = ++shareToken;
+            const loadingEl = el('shareLoading');
             el('shareMount').innerHTML = '';
-            el('shareLoading').classList.add('show');
+            loadingEl.innerHTML = '<div class="share-spin"></div><span>Preparing post</span>';
+            loadingEl.classList.add('show');
             el('shareDownloadBtn').disabled = true;
             el('shareOv').classList.add('open');
             fitSharePreview();
 
-            // 2) load the images (gives up waiting after 8s and builds anyway)
-            await Promise.race([
-                preloadShareImages([theme.img, d.logo1, d.logo2]),
-                new Promise(r => setTimeout(r, 8000))
-            ]);
-            if (myToken !== shareToken) return;   // popup was closed or reopened meanwhile
+            try {
+                // 2) strictly wait until winning team background is fully fetched & decoded (no early timeout)
+                const [bgDataUrl, l1, l2] = await Promise.all([
+                    fetchImageAsDataURL(theme.img, 30000),
+                    fetchImageAsDataURL(d.logo1, 12000).catch(() => d.logo1),
+                    fetchImageAsDataURL(d.logo2, 12000).catch(() => d.logo2),
+                    preloadShareImages([d.logo1, d.logo2])
+                ]);
+                if (myToken !== shareToken) return;
 
-            // 3) show the poster, hide the spinner
-            el('shareMount').innerHTML = buildSharePosterHTML(d, theme);
-            el('shareMount').dataset.file = d.fileName;
-            el('shareLoading').classList.remove('show');
-            el('shareDownloadBtn').disabled = false;
-            fitSharePreview();
+                // 3) render poster with embedded Data URLs, wait a paint frame, then unlock Download
+                d.logo1 = l1 || d.logo1;
+                d.logo2 = l2 || d.logo2;
+                el('shareMount').innerHTML = buildSharePosterHTML(d, { ...theme, img: bgDataUrl });
+                el('shareMount').dataset.file = d.fileName;
+                fitSharePreview();
+
+                requestAnimationFrame(() => {
+                    if (myToken !== shareToken) return;
+                    loadingEl.classList.remove('show');
+                    el('shareDownloadBtn').disabled = false;
+                });
+            } catch (err) {
+                if (myToken !== shareToken) return;
+                el('shareDownloadBtn').disabled = true;
+                el('shareMount').innerHTML = '';
+                loadingEl.innerHTML =
+                    '<span>Winning team poster failed to load</span>' +
+                    '<button type="button" class="share-retry-btn" id="shareRetryBtn">Tap to Retry</button>';
+                loadingEl.classList.add('show');
+                const retryBtn = el('shareRetryBtn');
+                if (retryBtn) retryBtn.addEventListener('click', () => openResultShare(cardId));
+            }
         }
 
         function closeResultShare() {
             shareToken++;
             el('shareOv').classList.remove('open');
             el('shareLoading').classList.remove('show');
+            el('shareDownloadBtn').disabled = true;
             el('shareMount').innerHTML = '';
         }
 
         async function downloadSharePost() {
             const btn = el('shareDownloadBtn');
             const poster = el('spPoster');
+            if (!poster || poster.dataset.bgReady !== '1') {
+                alert('Winning team background is still loading. Please wait.');
+                return;
+            }
             try { await ensureHtml2Canvas(); } catch (e) {}
-            if (!poster || typeof html2canvas !== 'function') { alert('Image tool not loaded. Please try again.'); return; }
+            if (typeof html2canvas !== 'function') { alert('Image tool not loaded. Please try again.'); return; }
             const label = btn.textContent;
             btn.disabled = true; btn.textContent = 'Preparing...';
 
@@ -9968,6 +10263,9 @@ window.setResultsDefaultBg = function (on) {
         window.addEventListener('appPageChanged', (e) => {
             if (e.detail.index === 3 || e.detail.index === 4) {
                 loadArchiveOnce(false);
+            }
+            if (e.detail.index === 3) {
+                warmShareBackgrounds();
             }
         });
 
@@ -10789,25 +11087,25 @@ body.perf-mode #teams .tr-switch {
         },
         ADH: {
             boys: {
-                cricket: ['SRINIVAS [C]', 'AYUSH', 'AKSHAY', 'PRINCE', 'MOURYA', 'SAI KARTHEEK', 'SRI RAM',
+                cricket: ['SRINIVAS', 'AYUSH [C]', 'AKSHAY', 'PRINCE', 'MOURYA', 'SAI KARTHEEK', 'SRI RAM',
                           'ROHITH', 'PAVAN SAI', 'BHANU', 'ABHI', 'HEMANTH', 'TEJA', 'TARAK'],
                 basketball: ['PRINCE [C]', 'SIVAKRISHNA', 'AYUSH', 'BHANU', 'ABHISHEK', 'MASTAN', 'JOEL'],
-                volleyball: ['SIVA KRISHNA [C]', 'SRINIVAS', 'HEMANTH', 'AYUSH', 'M.AKSHAY', 'BHANU', 'ABHI', 'PAVAN SAI'],
+                volleyball: ['SIVA KRISHNA', 'SRINIVAS', 'HEMANTH', 'AYUSH', 'M.AKSHAY', 'BHANU', 'ABHI', 'PAVAN SAI'],
                 ballBadminton: [],
                 badmintonDoubles: [['MURALI', 'MOURYA'], ['BHANU', 'SIVA KRISHNA'], ['AKSHAY', 'ABHI'], ['DEEKSHITH', 'SAI KARTHEEK']],
                 badmintonSingles: ['MURALI PRASHANTH', 'MOURYA', 'BHANU', 'DEEKSHITH'],
                 tableTennis: ['SIVA KRISHNA', 'AYUSH', 'BHANU'],
-                carrom: [['PRINCE', 'SRINIVAS'], ['HITESH', 'DEEKSHITH'], ['BALAJI', 'SIDDARTHA'], ['SUMANTH', 'HESHWANTH'], ['RANJAN', 'TARAK'],['MASTAN','AYUSH'],['AKSHAY','ABHISHEK']],
+                carrom: [['PRINCE', 'SRINIVAS'], ['HITESH', 'MASTAN'], ['BALAJI', 'SIDDARTHA'], ['SUMANTH', 'HESHWANTH'], ['RANJAN', 'TARAK']],
                 chess: ['RAJESH [W]', 'ABHISHEK', 'M.AKSHAY', 'BHANU', 'SHIVA']
             },
             girls: {
                 cricket: ['SRISA [C]', 'KUMKUM', 'KAVYA', 'POOJITHA', 'JASHMITHA', 'RUCHITHA', 'HARINYA',
                           'TASHKIN', 'MANASA', 'DHANYATHA', 'SPANDANA', 'BINDU'],
-                basketball: ['GAYATRI[C]', 'KUMKUM', 'NEHA', 'PUJITHA.A', 'DHANYATHA', 'SPANDANA', 'HEMASREE'],
-                throwball: ['HIMA BINDU[C]', 'SHARMILA', 'TASHKIN', 'MANOGNA', 'MANASA', 'SUSHRITHA', 'DEEPIKA', 'SAHITHI', 'RUCHITHA'],
+                basketball: ['GAYATRI', 'KUMKUM', 'NEHA', 'PUJITHA.A', 'DHANYATHA', 'SPANDANA', 'HEMASREE'],
+                throwball: ['HIMA BINDU', 'SHARMILA', 'TASHKIN', 'MANOGNA', 'MANASA', 'SUSHRITHA', 'DEEPIKA', 'SAHITHI', 'RUCHITHA'],
                 badmintonDoubles: [['RUCHITHA', 'PRIYA'], ['GAYATRI HARINYA', 'CHARISHMA'], ['POOJITHA', 'ANJALI'], ['SAHITHI', 'NEHA']],
                 badmintonSingles: ['NEHA', 'P.POOJITHA', 'SPANDANA', 'RUCHITHA'],
-                tableTennis: ['GAYATRI'],
+                tableTennis: [],
                 carrom: [['MANASA', 'SAHITHI'], ['NIROSHA', 'POOJITHA'], ['RUCHITHA', 'BINDHU'], ['HEMASREE', 'KAVYA']],
                 chess: ['ANJALI', 'NIROSHA', 'RUCHITHA']
             }
