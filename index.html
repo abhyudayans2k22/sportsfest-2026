@@ -5808,23 +5808,39 @@ body.perf-mode .page-refresh-btn {
     <div id="appLoader" aria-hidden="true">
         <div class="ld-bg" id="ldBg"></div>
         <div class="ld-logo" id="ldLogo">
-            <img class="ld-sil"  id="ldSil"  src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/Lakshya%20loading.PNG" crossorigin="anonymous" fetchpriority="high" alt="" draggable="false">
-            <img class="ld-fill" id="ldFill" src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/Lakshya%20loading.PNG" crossorigin="anonymous" fetchpriority="high" alt="" draggable="false">
+            <img class="ld-sil"  id="ldSil"  src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/Lakshya%20loading.PNG" fetchpriority="high" alt="" draggable="false">
+            <img class="ld-fill" id="ldFill" src="https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/Lakshya%20loading.PNG" fetchpriority="high" alt="" draggable="false">
         </div>
     </div>
 
     <script>
     (function () {
         /* ===== EDITABLE SETTINGS ===== */
-        var LOGO_URL     = 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/logo/Lakshya%20loading.PNG';
+        var CDN_BASE     = 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/';
+        var RAW_BASE     = 'https://raw.githubusercontent.com/abhyudayans2k22/sportsfest-2026/main/';
+        var LOGO_URL     = CDN_BASE + 'assets/logo/Lakshya%20loading.PNG';
         var FILL_MIN_MS  = 1100;    // fastest the logo can fill (even when everything is cached)
         var HOLD_MS      = 100;     // short pause on the full logo
-        var REVEAL_MS    = 800;     // reveal animation   (1100 + 100 + 800 = 2 s minimum in total)
-        var MAX_WAIT_MS  = 15000;   // hard limit: after this the site opens anyway
-        var ITEM_TIMEOUT = 9000;    // give up on ONE slow file after this
+        var REVEAL_MS    = 800;     // reveal animation
+        var MAX_WAIT_MS  = 22000;   // hard limit: after this the site opens anyway
+        var ITEM_TIMEOUT = 7000;    // timeout per source before trying fallback
         var PARALLEL     = 6;       // files downloading at the same time
-        var LOGO_WAIT_MS = 3500;    // how long to wait for the loader logo itself
+        var LOGO_WAIT_MS = 2500;    // max wait before falling back/starting loader animation
         /* ============================= */
+
+        window.__cdnToRaw = window.__cdnToRaw || {};
+        function toRaw(u) { return u.indexOf(CDN_BASE) === 0 ? RAW_BASE + u.slice(CDN_BASE.length) : u; }
+
+        // Global fallback for any <img> tag on the site if jsDelivr drops a file
+        document.addEventListener('error', function (e) {
+            var img = e.target;
+            if (!img || img.tagName !== 'IMG' || img.dataset.rawTried) return;
+            var s = img.getAttribute('src') || '';
+            if (s.indexOf(CDN_BASE) === 0) {
+                img.dataset.rawTried = '1';
+                img.src = toRaw(s);
+            }
+        }, true);
 
         // safety net: the loader can never get stuck on screen
         setTimeout(function () {
@@ -5838,28 +5854,37 @@ body.perf-mode .page-refresh-btn {
         var sil = document.getElementById('ldSil');
         var fill = document.getElementById('ldFill');
         var perf = document.body.classList.contains('perf-mode');
-        var useMask = !perf;        // zoom reveal on high-end, slide reveal on low-end
+        var useMask = !perf;
         var keep = [];              // keeps preloaded images in memory
 
-        /* ---------- 1) LOADER LOGO FIRST ---------- */
+        /* ---------- 1) LOADER LOGO (with instant raw fallback) ---------- */
         var logoOK = false;
         var logoReady = new Promise(function (resolve) {
+            var settled = false;
+            var fallbackTimer = setTimeout(function () {
+                if (!logoOK) {
+                    var rawLogo = toRaw(LOGO_URL);
+                    if (sil.src !== rawLogo) { sil.src = rawLogo; fill.src = rawLogo; }
+                }
+            }, 2200);
+
             function ready(img) {
+                if (settled) return;
+                settled = true;
+                clearTimeout(fallbackTimer);
                 if (img.naturalWidth) {
                     loader.style.setProperty('--ld-ratio', (img.naturalHeight / img.naturalWidth).toFixed(4));
                     logoOK = true;
                 }
+                loader.classList.add('ld-ready');
                 resolve();
             }
             function arm(img, onReady) {
                 var retried = false;
                 function bad() {
-                    if (!retried && img.hasAttribute('crossorigin')) {
-                        // server refused CORS -> logo still shows, but the zoom (mask) reveal can't be used
+                    if (!retried) {
                         retried = true;
-                        useMask = false;
-                        img.removeAttribute('crossorigin');
-                        img.src = LOGO_URL;
+                        img.src = toRaw(LOGO_URL);
                     } else {
                         onReady(img);
                     }
@@ -5873,7 +5898,7 @@ body.perf-mode .page-refresh-btn {
         });
 
         /* ---------- 2) WHAT TO PRELOAD (in priority order) ---------- */
-        var I = 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/';
+        var I = CDN_BASE + 'assets/';
         var items = [];
         var dataItems = { ticker: { w: 2, done: false }, archive: { w: 2, done: false } };
 
@@ -5882,22 +5907,20 @@ body.perf-mode .page-refresh-btn {
             items.push({ w: w, done: false, run: function () { return loadImage(url, hi); } });
         }
 
-        // TIER 1: what you see the moment the site opens
-        addImg('logo/lakshya%20main%203d%20logo.PNG', 4, true);          // LAKSHYA logo
-        addImg('page%20background/home%20page%20background.jpg', 3, true); // home background
-
-        // TIER 2: team logos + jerseys + fonts
+        // TIER 1: home screen + all 5 team logos & jerseys (must be ready before opening)
+        addImg('logo/lakshya%20main%203d%20logo.PNG', 4, true);
+        addImg('page%20background/home%20page%20background.jpg', 3, true);
         ['logo/ABH.PNG', 'logo/VYV.PNG', 'logo/ADH.PNG',
          'logo/PRJ.PNG', 'logo/SHO.PNG'].forEach(function (p) { addImg(p, 2, true); });
         ['jersey/ABH.PNG', 'jersey/VYV.PNG', 'jersey/ADH.PNG',
-         'jersey/PRJ.PNG', 'jersey/SHO.PNG'].forEach(function (p) { addImg(p, 2, false); });
-        items.push({ w: 2, done: false, run: loadFonts });
-        addImg('logo/GEMS.PNG', 1, false);
+         'jersey/PRJ.PNG', 'jersey/SHO.PNG'].forEach(function (p) { addImg(p, 2, true); });
+        addImg('logo/GEMS.PNG', 1, true);
 
-        // TIER 3: everything else
+        // TIER 2: fonts + other assets
+        items.push({ w: 2, done: false, run: loadFonts });
         addImg('logo/Oriental-circular-pattern-round-baroque-frame-machine-embroidery-design-removebg-preview.png', 1, false);
-        addImg('page%20background/live%20page%20background.jpg', 1, false); // live page background
-        if (perf) {                                                         // low-end menu pictures
+        addImg('page%20background/live%20page%20background.jpg', 1, false);
+        if (perf) {
             ['background/HOME.jpg', 'background/LIVE.jpg', 'background/FIXTURE.jpg',
              'background/RESULT.jpg', 'background/STANDINGS.jpg',
              'background/TEAMS.jpg', 'background/GALLERY.jpg'
@@ -5918,16 +5941,38 @@ body.perf-mode .page-refresh-btn {
         // the home ticker + results data call this when their first fetch finishes
         window.__ldMark = function (key) { if (dataItems[key]) complete(dataItems[key]); };
 
-        function loadImage(url, hi) {
-            return new Promise(function (resolve) {
+        function trySingleImg(url, hi, ms) {
+            return new Promise(function (resolve, reject) {
                 var im = new Image(), done = false;
-                var timer = setTimeout(finish, ITEM_TIMEOUT);
-                function finish() { if (done) return; done = true; clearTimeout(timer); resolve(); }
+                var timer = setTimeout(function () {
+                    if (done) return;
+                    done = true; im.onload = im.onerror = null;
+                    reject(new Error('timeout'));
+                }, ms);
+                function ok() {
+                    if (done) return;
+                    done = true; clearTimeout(timer);
+                    keep.push(im);
+                    resolve(im);
+                }
                 if (hi && 'fetchPriority' in im) im.fetchPriority = 'high';
-                im.onload = function () { if (im.decode) im.decode().then(finish, finish); else finish(); };
-                im.onerror = finish;                       // a broken file never blocks the loading
+                im.onload = function () { if (im.decode) im.decode().then(ok, ok); else ok(); };
+                im.onerror = function () {
+                    if (done) return;
+                    done = true; clearTimeout(timer);
+                    reject(new Error('error'));
+                };
                 im.src = url;
-                keep.push(im);
+            });
+        }
+
+        function loadImage(url, hi) {
+            return trySingleImg(url, hi, ITEM_TIMEOUT).catch(function () {
+                var raw = toRaw(url);
+                if (raw === url) return;
+                return trySingleImg(raw, hi, ITEM_TIMEOUT + 2000).then(function () {
+                    window.__cdnToRaw[url] = raw;
+                }).catch(function () {});
             });
         }
 
@@ -6024,14 +6069,14 @@ body.perf-mode .page-refresh-btn {
         }
 
         /* ---------- 5) START ---------- */
+        pump();                                       // start downloading team logos & jerseys immediately
         Promise.race([
             logoReady,
             new Promise(function (r) { setTimeout(r, LOGO_WAIT_MS); })
         ]).then(function () {
             loader.classList.add('ld-ready');
-            pump();                                   // everything else only starts AFTER the loader logo
             requestAnimationFrame(frame);
-        });;
+        });
     })();
     </script>
 
@@ -7480,13 +7525,12 @@ body.perf-mode .page-refresh-btn {
                 }, 4200);
             };
 
-                        /* ── GALLERY LOADER: only fully loaded photos are shown; more load as you scroll ── */
+            /* ── GALLERY LOADER: only fully loaded photos are shown; more load as you scroll ── */
             const USE_THUMBS = true;     // true = small fast previews in the grid (the full photo opens in the viewer). false = always load full photos
             const FIRST_BATCH = 12;      // photos shown at the start
             const NEXT_BATCH = 10;       // photos added each time you reach the bottom
-            const LOAD_TIMEOUT = 12000;  // ms to wait for one photo before trying the backup source
+            const LOAD_TIMEOUT = 18000;  // ms to wait for one photo before trying the backup source
             const TAP_DELAY = 320;       // ms: two taps within this time = like (raise to 400 for a more forgiving double tap)
-
             const apiURL = `https://api.github.com/repos/${user}/${repo}/contents/${folder}?ref=${branch}`;
             const galleryItems = [];
             let galleryQueue = [];
@@ -7546,17 +7590,18 @@ body.perf-mode .page-refresh-btn {
                 });
             }
 
-            /* tries: small preview -> jsDelivr full -> GitHub raw. If all fail the photo is skipped */
+            /* tries raw.githubusercontent.com first (instant for new uploads) with jsDelivr backup */
             async function loadPhoto(file) {
                 const name = encodeURIComponent(file.name);
                 const full = `https://cdn.jsdelivr.net/gh/${user}/${repo}@${branch}/${folder}/${name}`;
                 const raw = `https://raw.githubusercontent.com/${user}/${repo}/${branch}/${folder}/${name}`;
-                const thumb = `https://wsrv.nl/?url=${encodeURIComponent(full)}&w=700&we&q=80`;
-                const chain = USE_THUMBS ? [thumb, full, raw] : [full, raw];
+                const thumbRaw = `https://wsrv.nl/?url=${encodeURIComponent(raw)}&w=700&we&q=80`;
+                const thumbCdn = `https://wsrv.nl/?url=${encodeURIComponent(full)}&w=700&we&q=80`;
+                const chain = USE_THUMBS ? [thumbRaw, thumbCdn, raw, full] : [raw, full];
                 for (const u of chain) {
                     try {
                         const im = await tryLoad(u);
-                        return { im: im, full: full, shown: u };
+                        return { im: im, full: full, raw: raw, shown: u };
                     } catch (e) { /* try the next source */ }
                 }
                 return null;
@@ -7566,6 +7611,7 @@ body.perf-mode .page-refresh-btn {
                 const item = document.createElement('div');
                 item.className = 'gallery-item';
                 item.dataset.full = result.full;
+                item.dataset.raw = result.raw;
                 item.dataset.shown = result.shown;
                 item.dataset.name = file.name;
                 item.setAttribute('data-url', result.full);
@@ -7619,14 +7665,15 @@ body.perf-mode .page-refresh-btn {
             });
 
             function openLightbox(item) {
-                const full = item.dataset.full, shown = item.dataset.shown;
-                lightbox.setAttribute('data-active-url', full);
+                const full = item.dataset.full, raw = item.dataset.raw || full, shown = item.dataset.shown;
+                lightbox.setAttribute('data-active-url', raw);
                 lightbox.setAttribute('data-active-filename', item.dataset.name);
                 lightboxImg.src = shown;                         // instant: this one is already loaded
-                if (shown !== full) {                            // then swap to the full-quality photo when it is ready
+                if (shown !== raw) {                             // swap to full-quality photo from raw (instant for new uploads)
                     const hi = new Image();
-                    hi.onload = function () { if (lightbox.getAttribute('data-active-url') === full) lightboxImg.src = full; };
-                    hi.src = full;
+                    hi.onload = function () { if (lightbox.getAttribute('data-active-url') === raw) lightboxImg.src = raw; };
+                    hi.onerror = function () { if (lightbox.getAttribute('data-active-url') === raw) lightboxImg.src = full; };
+                    hi.src = raw;
                 }
                 updateLightboxControlsState(full);
                 lightbox.classList.add('active');
@@ -7636,24 +7683,95 @@ body.perf-mode .page-refresh-btn {
                 if (galleryScroll) galleryScroll.style.overflow = 'auto';
             }
 
-            /* file list from GitHub (cached 10 min so mobile networks don't hit GitHub's rate limit) */
+            /* always fetches latest file list from GitHub; falls back to jsDelivr API / localStorage if rate-limited */
             async function getFileList() {
-                const KEY = 'gallery_file_cache_v1';
+                const KEY = 'gallery_file_cache_v2';
                 let cached = null;
                 try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { }
-                if (cached && Array.isArray(cached.files) && cached.files.length && Date.now() - cached.t < 10 * 60 * 1000) return cached.files;
                 try {
-                    const r = await fetch(apiURL);
+                    const r = await fetch(apiURL, { cache: 'no-store' });
                     if (!r.ok) throw new Error('GitHub ' + r.status);
                     const data = await r.json();
-                    const names = data.map(f => ({ name: f.name }));
+                    const names = Array.isArray(data) ? data.map(f => ({ name: f.name })) : [];
                     try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), files: names })); } catch (e) { }
                     return names;
                 } catch (err) {
-                    if (cached && Array.isArray(cached.files) && cached.files.length) return cached.files;   // use the older list
+                    try {
+                        const jr = await fetch(`https://data.jsdelivr.com/v1/packages/gh/${user}/${repo}@${branch}?structure=flat`, { cache: 'no-store' });
+                        if (jr.ok) {
+                            const jd = await jr.json();
+                            const prefix = `/${folder}/`;
+                            const names = (jd.files || [])
+                                .filter(f => f.name && f.name.startsWith(prefix))
+                                .map(f => ({ name: f.name.slice(prefix.length) }))
+                                .filter(f => !f.name.includes('/'));
+                            if (names.length) return names;
+                        }
+                    } catch (e2) { }
+                    if (cached && Array.isArray(cached.files) && cached.files.length) return cached.files;
                     throw err;
                 }
             }
+
+            /* puts files from the most recent GitHub commits at the very top (newest upload first) */
+            async function orderByLatestUploads(imageFiles) {
+                const byName = new Map(imageFiles.map(f => [f.name, f]));
+                const COMMIT_CACHE_KEY = 'gallery_commit_files_v1';
+                let commitMap = {};
+                try { commitMap = JSON.parse(localStorage.getItem(COMMIT_CACHE_KEY) || '{}') || {}; } catch (e) { }
+
+                const recentNames = [];
+                const seen = new Set();
+                try {
+                    const cr = await fetch(`https://api.github.com/repos/${user}/${repo}/commits?path=${encodeURIComponent(folder)}&sha=${encodeURIComponent(branch)}&per_page=10`, { cache: 'no-store' });
+                    if (cr.ok) {
+                        const commits = await cr.json();
+                        const topCommits = Array.isArray(commits) ? commits.slice(0, 8) : [];
+                        const prefix = `${folder}/`;
+                        let cacheDirty = false;
+
+                        await Promise.all(topCommits.map(async (c) => {
+                            if (!c || !c.sha || commitMap[c.sha]) return;
+                            try {
+                                const dr = await fetch(`https://api.github.com/repos/${user}/${repo}/commits/${c.sha}`);
+                                if (!dr.ok) return;
+                                const detail = await dr.json();
+                                const touched = (detail.files || [])
+                                    .filter(fl => fl && fl.status !== 'removed' && fl.filename && fl.filename.startsWith(prefix))
+                                    .map(fl => fl.filename.slice(prefix.length))
+                                    .filter(n => !n.includes('/'));
+                                commitMap[c.sha] = touched;
+                                cacheDirty = true;
+                            } catch (e) { }
+                        }));
+
+                        if (cacheDirty) {
+                            const keys = Object.keys(commitMap);
+                            if (keys.length > 40) keys.slice(0, keys.length - 40).forEach(k => delete commitMap[k]);
+                            try { localStorage.setItem(COMMIT_CACHE_KEY, JSON.stringify(commitMap)); } catch (e) { }
+                        }
+
+                        topCommits.forEach(c => {
+                            const list = commitMap[c.sha] || [];
+                            list.slice().reverse().forEach(n => {
+                                if (byName.has(n) && !seen.has(n)) {
+                                    seen.add(n);
+                                    recentNames.push(byName.get(n));
+                                }
+                            });
+                        });
+                    }
+                } catch (e) { }
+
+                const olderFiles = imageFiles
+                    .filter(f => !seen.has(f.name))
+                    .sort((a, b) => b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: 'base' }));
+
+                return recentNames.concat(olderFiles);
+            }
+
+            let lastGalleryCheck = 0;
+            let currentGallerySig = '';
 
             async function initGallery() {
                 galleryItems.length = 0;
@@ -7673,14 +7791,9 @@ body.perf-mode .page-refresh-btn {
                         statusText.textContent = "Vault connected, but it's empty!";
                         return;
                     }
-                    imageFiles.reverse();
-                    const pinnedCount = 4;
-                    if (imageFiles.length > pinnedCount) {
-                        const newestImages = imageFiles.slice(0, pinnedCount);
-                        const olderPool = imageFiles.slice(pinnedCount);
-                        olderPool.sort(() => Math.random() - 0.5);
-                        imageFiles = newestImages.concat(olderPool);
-                    }
+                    imageFiles = await orderByLatestUploads(imageFiles);
+                    currentGallerySig = imageFiles.map(f => f.name).join('|');
+                    lastGalleryCheck = Date.now();
                     galleryQueue = imageFiles;
                     statusText.textContent = 'Loading photos...';
                     await loadMore(FIRST_BATCH);
@@ -7699,6 +7812,25 @@ body.perf-mode .page-refresh-btn {
                 }
             }
             initGallery();
+
+            // Also check for new uploads when navigating back to the Gallery tab (30s cooldown)
+            window.addEventListener('appPageChanged', async (e) => {
+                if (e.detail.index !== 6 || Date.now() - lastGalleryCheck < 30000) return;
+                lastGalleryCheck = Date.now();
+                try {
+                    const files = await getFileList();
+                    const validExtensions = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
+                    let imageFiles = files.filter(file => {
+                        const dot = file.name.lastIndexOf('.');
+                        return dot > -1 && validExtensions.includes(file.name.substring(dot).toLowerCase());
+                    });
+                    imageFiles = await orderByLatestUploads(imageFiles);
+                    const sig = imageFiles.map(f => f.name).join('|');
+                    if (sig && sig !== currentGallerySig && !galleryLoading) {
+                        initGallery();
+                    }
+                } catch (err) { }
+            });
 
             function triggerInstaHeartAnimation(parentCard) {
                 const heart = document.createElement("div");
@@ -7918,8 +8050,15 @@ body.perf-mode .page-refresh-btn {
 
     function loadImg(src) {
         const im = new Image();
+        let retried = false;
         im.onload = () => { layerCache.clear(); requestFrame(); };
-        im.src = src;
+        im.onerror = () => {
+            if (!retried) {
+                retried = true;
+                im.src = src.replace('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/', 'https://raw.githubusercontent.com/abhyudayans2k22/sportsfest-2026/main/');
+            }
+        };
+        im.src = (window.__cdnToRaw && window.__cdnToRaw[src]) || src;
         return im;
     }
     const imgs = TEAMS_HUB.map(t => ({ logo: loadImg(t.logo), jersey: loadImg(t.jersey) }));
@@ -11017,6 +11156,7 @@ body.perf-mode #teams .tr-switch {
                     ['PREMA', 'SOWMYA'],
                     ['MYTHILI', 'PARVATHI'],
                     ['NIKITHA', 'ALEKHYA'],
+                    ['ASRITHA', 'LAVANYA'],
                     ['MONIKA', 'HARIKA']
                 ],
                 chess: ['SHUBANGEE', 'PAUL']
@@ -11087,8 +11227,8 @@ body.perf-mode #teams .tr-switch {
         },
         ADH: {
             boys: {
-                cricket: ['SRINIVAS', 'AYUSH [C]', 'AKSHAY', 'PRINCE', 'MOURYA', 'SAI KARTHEEK', 'SRI RAM',
-                          'ROHITH', 'PAVAN SAI', 'BHANU', 'ABHI', 'HEMANTH', 'TEJA', 'TARAK'],
+                cricket: ['SRINIVAS [C]', 'AYUSH', 'AKSHAY', 'PRINCE', 'MOURYA', 'SAI KARTHEEK', 'SRI RAM',
+                          'ROHITH', 'PAVAN SAI', 'BHANU', 'ABHI', 'HEMANTH', 'TEJA', 'TARAK','TIRUMALESH'],
                 basketball: ['PRINCE [C]', 'SIVAKRISHNA', 'AYUSH', 'BHANU', 'ABHISHEK', 'MASTAN', 'JOEL'],
                 volleyball: ['SIVA KRISHNA', 'SRINIVAS', 'HEMANTH', 'AYUSH', 'M.AKSHAY', 'BHANU', 'ABHI', 'PAVAN SAI'],
                 ballBadminton: [],
@@ -11105,7 +11245,7 @@ body.perf-mode #teams .tr-switch {
                 throwball: ['HIMA BINDU', 'SHARMILA', 'TASHKIN', 'MANOGNA', 'MANASA', 'SUSHRITHA', 'DEEPIKA', 'SAHITHI', 'RUCHITHA'],
                 badmintonDoubles: [['RUCHITHA', 'PRIYA'], ['GAYATRI HARINYA', 'CHARISHMA'], ['POOJITHA', 'ANJALI'], ['SAHITHI', 'NEHA']],
                 badmintonSingles: ['NEHA', 'P.POOJITHA', 'SPANDANA', 'RUCHITHA'],
-                tableTennis: [],
+                tableTennis: ['GAYATRI HARINYA'],
                 carrom: [['MANASA', 'SAHITHI'], ['NIROSHA', 'POOJITHA'], ['RUCHITHA', 'BINDHU'], ['HEMASREE', 'KAVYA']],
                 chess: ['ANJALI', 'NIROSHA', 'RUCHITHA']
             }
