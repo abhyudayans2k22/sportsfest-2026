@@ -5783,26 +5783,75 @@ body.perf-mode .page-refresh-btn {
 <body>
 
     <script>
-        // Auto-detect genuinely low-end devices while allowing high-end Androids, iOS, and desktops into main mode
-        (function () {
-            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-            const cores = navigator.hardwareConcurrency;
-            const mem = navigator.deviceMemory; // Chrome reports 4 for both 4GB and 6GB RAM devices
+// Perf-mode detection: Android = perf mode, unless it is proven high-end
+(function () {
+    var KEY = 'lakshya_perf_v1';
+    var TTL = 14 * 24 * 3600 * 1000;           // re-test a device every 14 days
+    var body = document.body;
+    var ua = navigator.userAgent || '';
+    var isAndroid = /Android/i.test(ua);
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var cores = navigator.hardwareConcurrency || 0;
+    var mem = navigator.deviceMemory || 0;      // Chrome caps this at 8; Firefox gives nothing (0)
+    var conn = navigator.connection || {};
+    var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            let isLowEnd = false;
-            if (isIOS) {
-                isLowEnd = !!(cores && cores <= 2);
-            } else {
-                isLowEnd = (cores && cores <= 2) ||
-                           (mem && mem <= 2) ||
-                           (cores && cores <= 4 && mem && mem <= 4);
-            }
+    function setPerf(on) { body.classList.toggle('perf-mode', !!on); }
+    function save(v, manual) {
+        try { localStorage.setItem(KEY, JSON.stringify({ v: v, t: Date.now(), manual: !!manual })); } catch (e) { }
+    }
 
-            if (isLowEnd) {
-                document.body.classList.add('perf-mode');
+    // Manual override for testing: add ?mode=perf or ?mode=full to the site address
+    var q = new URLSearchParams(location.search).get('mode');
+    if (q === 'perf' || q === 'full') save(q, true);
+
+    // Remembered result from an earlier visit
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { }
+    if (saved && (saved.manual || Date.now() - saved.t < TTL)) { setPerf(saved.v === 'perf'); return; }
+
+    // iPhone / iPad: same rule as before
+    if (isIOS) { setPerf(cores && cores <= 2); return; }
+
+    // Desktop / laptop: same rule as before
+    if (!isAndroid) {
+        setPerf((cores && cores <= 2) || (mem && mem <= 2) || (cores && cores <= 4 && mem && mem <= 4));
+        return;
+    }
+
+    // ANDROID: perf mode unless it looks high-end
+    var looksHighEnd = mem >= 8 && cores >= 8 && !conn.saveData && !reduceMotion;
+    if (!looksHighEnd) { setPerf(true); return; }
+
+    // Looks high-end: start in full mode, then verify with a real frame-rate test
+    // on the home page. A mid-range phone with 8 GB RAM and 8 cores can still lag.
+    setPerf(false);
+    var started = false;
+    function runBench() {
+        if (started) return; started = true;
+        var frames = [], last = 0, t0 = 0;
+        function tick(t) {
+            if (document.visibilityState !== 'visible') return;       // tab hidden: cancel, test again next visit
+            if (last && t - last > 250) return;                       // tab was paused: cancel
+            if (!t0) t0 = t;
+            if (last) frames.push(t - last);
+            last = t;
+            if (t - t0 < 2500) { requestAnimationFrame(tick); return; }
+            frames = frames.slice(5).sort(function (a, b) { return a - b; });   // skip warm-up frames
+            var p90 = frames[Math.floor(frames.length * 0.9)] || 99;  // time of the slow frames
+            var good = p90 <= 24;                                     // 24 ms = about 40+ fps
+            save(good ? 'full' : 'perf');
+            if (!good) {
+                setPerf(true);
+                if (typeof updateScrollTransformations === 'function') updateScrollTransformations();
             }
-        })();
-    </script>
+        }
+        requestAnimationFrame(tick);
+    }
+    window.addEventListener('appLoaderDone', function () { setTimeout(runBench, 600); });
+    setTimeout(runBench, 12000);   // fallback if the loader event never fires
+})();
+</script>
 
         <!-- ================= LOADING SCREEN ================= -->
     <div id="appLoader" aria-hidden="true">
@@ -5916,16 +5965,21 @@ body.perf-mode .page-refresh-btn {
          'jersey/PRJ.PNG', 'jersey/SHO.PNG'].forEach(function (p) { addImg(p, 2, true); });
         addImg('logo/GEMS.PNG', 1, true);
 
+                // NAVIGATION BOX PICTURES: loaded right after logos + jerseys, high priority.
+        // Android is included even in full mode, because the speed test can switch it to perf mode later.
+        var needNav = perf || /Android/i.test(navigator.userAgent);
+        if (needNav) {
+            ['background/HOME.jpg', 'background/LIVE.jpg', 'background/FIXTURE.jpg',
+             'background/RESULT.jpg', 'background/STANDINGS.jpg',
+             'background/TEAMS.jpg', 'background/GALLERY.jpg'
+            ].forEach(function (p) { addImg(p, 1, true); });
+        }
+
         // TIER 2: fonts + other assets
         items.push({ w: 2, done: false, run: loadFonts });
         addImg('logo/Oriental-circular-pattern-round-baroque-frame-machine-embroidery-design-removebg-preview.png', 1, false);
         addImg('page%20background/live%20page%20background.jpg', 1, false);
-        if (perf) {
-            ['background/HOME.jpg', 'background/LIVE.jpg', 'background/FIXTURE.jpg',
-             'background/RESULT.jpg', 'background/STANDINGS.jpg',
-             'background/TEAMS.jpg', 'background/GALLERY.jpg'
-            ].forEach(function (p) { addImg(p, 1, false); });
-        }
+
 
         var total = 0, loaded = 0, target = 0;
         items.forEach(function (it) { total += it.w; });
@@ -6056,13 +6110,18 @@ body.perf-mode .page-refresh-btn {
             finish(REVEAL_MS + 80);
         }
 
-        function finish(ms) {
+                function finish(ms) {
             setTimeout(function () {
                 var app = document.getElementById('appWrapper');
                 if (app) {
                     app.style.transition = '';
                     app.style.transform = '';
                 }
+                // nav boxes: if jsDelivr failed for a picture, use the raw GitHub copy that did load
+                document.querySelectorAll('.perf-nav-box').forEach(function (b) {
+                    var m = (b.getAttribute('style') || '').match(/url\('([^']+)'\)/);
+                    if (m && window.__cdnToRaw[m[1]]) b.style.setProperty('--nav-img', "url('" + window.__cdnToRaw[m[1]] + "')");
+                });
                 loader.remove();
                 window.dispatchEvent(new Event('appLoaderDone'));
             }, ms);
