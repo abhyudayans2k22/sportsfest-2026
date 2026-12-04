@@ -4383,6 +4383,13 @@
             vGapLine: 21,
             vSize: 106,
             vOffsetY: -2,
+            vOffsetY: -2,
+            // Position offsets (in px) for the boxes above & below "V"
+            matchTypeOffsetX: 0,     // + moves right, - moves left
+            matchTypeOffsetY: -34,   // relative to top edge of "V" box (ry)
+            timeOffsetX: 0,          // + moves right, - moves left
+            timeOffsetY: -26,        // relative to bottom edge of "V" box (ry + rh)
+            timeScale: 1.3,          // 1.0 = normal, 0.8 = 20% smaller, 1.25 = 25% bigger
             teamFontSize: 65,
             teamTracking: 2,
             logoSize: 232,
@@ -4465,8 +4472,12 @@
                             <input type="text" placeholder="Custom name (optional)" value="${(fx.n2 || '').replace(/"/g, '&quot;')}" oninput="updateFixtureField(${idx}, 'n2', this.value)">
                         </div>
                     </div>
-                    <input type="text" placeholder="Match type (optional, e.g. LEAGUE, SEMI FINAL)" value="${(fx.mt || '').replace(/"/g, '&quot;')}" oninput="updateFixtureField(${idx}, 'mt', this.value)"
-                        style="width:100%;background:#0d0e12;border:1px solid #242936;color:#ffcc00;padding:8px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;text-align:center;outline:none;">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                        <input type="text" placeholder="Match type (e.g. LEAGUE)" value="${(fx.mt || '').replace(/"/g, '&quot;')}" oninput="updateFixtureField(${idx}, 'mt', this.value)"
+                            style="width:100%;background:#0d0e12;border:1px solid #242936;color:#ffcc00;padding:8px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;text-align:center;outline:none;">
+                        <input type="text" placeholder="Time (e.g. 4:00 PM)" value="${(fx.tm || '').replace(/"/g, '&quot;')}" oninput="updateFixtureField(${idx}, 'tm', this.value)"
+                            style="width:100%;background:#0d0e12;border:1px solid #242936;color:#ffcc00;padding:8px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;text-align:center;outline:none;">
+                    </div>
                 `;
                 container.appendChild(box);
             });
@@ -4476,7 +4487,7 @@
 
         window.openFixtureMaker = async function () {
             if (!fxIsBadmintonMode() && fxFixtures.length === 0) {
-                fxFixtures = [{ t1: 'ABH', n1: '', t2: 'VYV', n2: '', mt: '' }];
+                fxFixtures = [{ t1: 'ABH', n1: '', t2: 'VYV', n2: '', mt: '', tm: '' }];
             }
             fxRenderFormRows();
             nav('fixture-p');
@@ -4492,7 +4503,7 @@
             if (fxIsBadmintonMode()) {
                 fxFixtures = [];
             } else if (fxFixtures.length === 0) {
-                fxFixtures = [{ t1: 'ABH', n1: '', t2: 'VYV', n2: '', mt: '' }];
+                fxFixtures = [{ t1: 'ABH', n1: '', t2: 'VYV', n2: '', mt: '', tm: '' }];
             }
             fxRenderFormRows();
             renderFixturePoster();
@@ -4500,7 +4511,7 @@
 
         window.onFxCustomSportInput = function () {
             if (!fxIsBadmintonMode() && fxFixtures.length === 0) {
-                fxFixtures = [{ t1: 'ABH', n1: '', t2: 'VYV', n2: '', mt: '' }];
+                fxFixtures = [{ t1: 'ABH', n1: '', t2: 'VYV', n2: '', mt: '', tm: '' }];
                 fxRenderFormRows();
             } else {
                 fxSyncModeUI();
@@ -4512,12 +4523,13 @@
             const nextIdx = fxFixtures.length % FX_TEAMS.length;
             const pairIdx = (nextIdx + 1) % FX_TEAMS.length;
             fxFixtures.push({
-                t1: FX_TEAMS[nextIdx].code,
-                n1: '',
-                t2: FX_TEAMS[pairIdx].code,
-                n2: '',
-                mt: ''
-            });
+    t1: FX_TEAMS[nextIdx].code,
+    n1: '',
+    t2: FX_TEAMS[pairIdx].code,
+    n2: '',
+    mt: '',
+    tm: ''
+});
             fxRenderFormRows();
             renderFixturePoster();
         };
@@ -4896,29 +4908,38 @@
                     ctx.fill();
 
                     
-                    // Small Match Type Box above "V"
-                    const mtText = (fx.mt || '').trim().toUpperCase();
-                    if (mtText) {
+                    const drawVBadge = (badgeText, centerX, boxY, scale = 1) => {
+                        if (!badgeText) return;
                         ctx.save();
-                        ctx.font = `700 42px "Oswald", sans-serif`;
-                        const mtMaxW = 440;
-                        const mtRawW = fxMeasureTrackedText(ctx, mtText, 2);
-                        const mtBoxW = Math.max(170, Math.min(mtMaxW + 52, mtRawW + 56));
-                        const mtBoxH = 60;
-                        const mtBoxX = -mtBoxW / 2;
-                        const mtBoxY = ry - 34;
+                        const fontSize = Math.round(42 * scale);
+                        const tracking = 2 * scale;
+                        ctx.font = `700 ${fontSize}px "Oswald", sans-serif`;
+
+                        const maxW = 440 * scale;
+                        const rawW = fxMeasureTrackedText(ctx, badgeText, tracking);
+                        const boxW = Math.max(170 * scale, Math.min(maxW + 52 * scale, rawW + 56 * scale));
+                        const boxH = 60 * scale;
+                        const boxX = centerX - boxW / 2;
 
                         ctx.fillStyle = '#080808';
-                        fxRoundRectPath(ctx, mtBoxX, mtBoxY, mtBoxW, mtBoxH, 12);
+                        fxRoundRectPath(ctx, boxX, boxY, boxW, boxH, 12 * scale);
                         ctx.fill();
-                        ctx.lineWidth = 3;
+                        ctx.lineWidth = 3 * scale;
                         ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
                         ctx.stroke();
 
                         ctx.fillStyle = '#ffcc00';
-                        fxDrawTrackedText(ctx, mtText, 0, mtBoxY + mtBoxH / 2 + 1, 2, 'center', mtMaxW);
+                        fxDrawTrackedText(ctx, badgeText, centerX, boxY + boxH / 2 + 1 * scale, tracking, 'center', maxW);
                         ctx.restore();
-                    }
+                    };
+
+                    // Small Match Type Box above "V"
+                    const mtText = (fx.mt || '').trim().toUpperCase();
+                    drawVBadge(mtText, FX_CFG.matchTypeOffsetX, ry + FX_CFG.matchTypeOffsetY, 1);
+
+                    // Small Time Box below "V"
+                    const tmText = (fx.tm || '').trim().toUpperCase();
+                    drawVBadge(tmText, FX_CFG.timeOffsetX, ry + rh + FX_CFG.timeOffsetY, FX_CFG.timeScale);
 
                     // Center "V"
                     ctx.fillStyle = '#ffffff';
