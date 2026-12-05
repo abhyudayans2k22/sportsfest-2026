@@ -6873,7 +6873,7 @@ body.perf-mode .page-refresh-btn {
                                             </select>
                                         </div>
                                         <div class="param-row">
-                                            <span>#</span><span>TEAM</span><span>W</span><span>L</span><span>PCT</span>
+                                            <span>#</span><span>TEAM</span><span>W</span><span>L</span><span>DIFF</span>
                                         </div>
                                         <div class="teams-container">
                                             <div class="boys-grid visible" id="basketball-boys"></div>
@@ -9045,7 +9045,7 @@ body.perf-mode .page-refresh-btn {
         function blankStats(sport) {
             const base = { w: 0, l: 0 };
             if (sport === 'cricket') return { ...base, runsScored: 0, oversFaced: 0, runsConceded: 0, oversBowled: 0 };
-            if (sport === 'basketball') return { ...base };
+            if (sport === 'basketball') return { ...base, ptsFor: 0, ptsAgainst: 0 };
             return { ...base, setsWon: 0, setsLost: 0 };
         }
 
@@ -9118,6 +9118,11 @@ body.perf-mode .page-refresh-btn {
                 const t1score = Number(match.team1Score) || 0;
                 const t2score = Number(match.team2Score) || 0;
 
+                table[t1].ptsFor += t1score;
+                table[t1].ptsAgainst += t2score;
+                table[t2].ptsFor += t2score;
+                table[t2].ptsAgainst += t1score;
+
                 if (t1score === t2score) return;
 
                 const winner = t1score > t2score ? t1 : t2;
@@ -9129,10 +9134,9 @@ body.perf-mode .page-refresh-btn {
             return TEAM_CODES.map(code => {
                 const s = table[code];
                 const pts = s.w * 2;
-                const gp = s.w + s.l;
-                const pct = gp > 0 ? s.w / gp : 0;
-                return { code, name: TEAMS[code].name, w: s.w, l: s.l, pts, pct };
-            }).sort((a, b) => b.pts - a.pts || b.pct - a.pct);
+                const diff = s.ptsFor - s.ptsAgainst;
+                return { code, name: TEAMS[code].name, w: s.w, l: s.l, pts, diff };
+            }).sort((a, b) => b.pts - a.pts || b.diff - a.diff);
         }
 
         function computeSets(matches, sport) {
@@ -9147,12 +9151,17 @@ body.perf-mode .page-refresh-btn {
                 const sets = match.sets || [];
                 let t1sets = 0, t2sets = 0;
 
-                sets.forEach(set => {
-                    const s1 = Number(set[0]) || 0;
-                    const s2 = Number(set[1]) || 0;
-                    if (s1 > s2) t1sets++;
-                    else if (s2 > s1) t2sets++;
-                });
+                if (Array.isArray(sets) && sets.length > 0) {
+                    sets.forEach(set => {
+                        const s1 = Number(set[0]) || 0;
+                        const s2 = Number(set[1]) || 0;
+                        if (s1 > s2) t1sets++;
+                        else if (s2 > s1) t2sets++;
+                    });
+                } else if (match.resultOnly === true || (match.team1Score !== undefined && match.team2Score !== undefined)) {
+                    t1sets = parseInt(match.team1Score, 10) || 0;
+                    t2sets = parseInt(match.team2Score, 10) || 0;
+                }
 
                 table[t1].setsWon += t1sets;
                 table[t1].setsLost += t2sets;
@@ -9194,7 +9203,7 @@ body.perf-mode .page-refresh-btn {
                     <span class="t-name">${r.name}</span>
                     <span class="t-stat">${r.w}</span>
                     <span class="t-stat">${r.l}</span>
-                    <span class="t-stat accent">${r.pct === 1 ? '1.000' : r.pct.toFixed(3).replace('0.', '.')}</span>
+                    <span class="t-stat accent">${r.diff > 0 ? '+' : ''}${r.diff}</span>
                 </div>`).join('');
         }
 
@@ -10433,7 +10442,10 @@ window.setResultsDefaultBg = function (on) {
                 renderSetsTable(computeSets(volleyballData, 'volleyball'), 'volleyball-all');
                 syncClones('volleyball');
 
-                const throwballData = allData.throwball || {};
+                const throwballData = {
+                    ...(allData.throwball_girls || {}),
+                    ...(allData.throwball || {})
+                };
                 renderSetsTable(computeSets(throwballData, 'throwball'), 'throwball-all');
                 syncClones('throwball');
 
