@@ -1792,11 +1792,15 @@
                 <button type="button" class="fx-add-btn" onclick="addFixtureRow()">+ Add Another Fixture</button>
             </div>
 
-            <!-- Location Input -->
+            <!-- Location & Main Time Input -->
             <div class="fx-card">
                 <div>
                     <label class="fx-lbl">Location</label>
                     <input type="text" id="fxLocation" class="fx-input" placeholder="Enter venue (e.g. GEMS VOLLEYBALL COURT)" oninput="renderFixturePoster()">
+                </div>
+                <div>
+                    <label class="fx-lbl">Main Time (bottom edge center, optional)</label>
+                    <input type="text" id="fxMainTime" class="fx-input" placeholder="e.g. 4:00 PM ONWARDS" oninput="renderFixturePoster()">
                 </div>
             </div>
 
@@ -4427,7 +4431,10 @@
             locationFontSize: 59,
             locationIconSize: 48,
             locationIconGap: 16,
-            locationTracking: 4
+            locationTracking: 4,
+            badgeClearance: 30,      // minimum gap between adjacent V-badges
+            mainTimeScale: 1.35,     // size of the bottom-edge main time box
+            mainTimeOffsetY: 0       // 0 = centered directly on the bottom edge of the red card
         };
 
         let fxFixtures = [];
@@ -4753,11 +4760,31 @@
             const sportText = (customSport || selSport).toUpperCase();
             const locationText = (document.getElementById('fxLocation')?.value || '').trim().toUpperCase();
             const hasLocation = locationText.length > 0;
+            const mainTimeText = (document.getElementById('fxMainTime')?.value || '').trim().toUpperCase();
+            const hasMainTime = mainTimeText.length > 0;
             const isBdKnockout = fxIsBadmintonMode() && fxFixtures.length === 0;
 
             const cardW = FX_CFG.cardWidth;
             const rowsW = cardW - FX_CFG.cardPaddingX * 2;
-            const locTotalH = hasLocation ? (FX_CFG.locationGapTop + FX_CFG.locationFontSize * 1.1) : 0;
+
+            // Dynamic vertical spacing between fixture i and i+1 so adjacent V-badges never overlap
+            const getRowGapAfter = (i) => {
+                const cur = fxFixtures[i];
+                const next = fxFixtures[i + 1];
+                if (!cur || !next) return 0;
+                const curHasTm = (cur.tm || '').trim().length > 0;
+                const nextHasMt = (next.mt || '').trim().length > 0;
+                const botOut = curHasTm ? Math.max(0, FX_CFG.timeOffsetY + 60 * FX_CFG.timeScale) : 0;
+                const topOut = nextHasMt ? Math.max(0, -FX_CFG.matchTypeOffsetY) : 0;
+                return Math.max(FX_CFG.rowsGap, botOut + topOut + FX_CFG.badgeClearance);
+            };
+
+            const lastFx = fxFixtures[fxFixtures.length - 1];
+            const lastBotOut = (!isBdKnockout && lastFx && (lastFx.tm || '').trim().length > 0)
+                ? Math.max(0, FX_CFG.timeOffsetY + 60 * FX_CFG.timeScale)
+                : 0;
+            const locGapTop = Math.max(FX_CFG.locationGapTop, lastBotOut + FX_CFG.badgeClearance);
+            const locTotalH = hasLocation ? (locGapTop + FX_CFG.locationFontSize * 1.1) : 0;
 
             let middleContentH = 0;
             let bdLines = [];
@@ -4787,20 +4814,29 @@
                 }
                 middleContentH = noteH + bdDrawH;
             } else {
-                const n = fxFixtures.length;
-                middleContentH = n * FX_CFG.rowHeight + Math.max(0, n - 1) * FX_CFG.rowsGap;
+                for (let i = 0; i < fxFixtures.length; i++) {
+                    middleContentH += FX_CFG.rowHeight;
+                    if (i < fxFixtures.length - 1) middleContentH += getRowGapAfter(i);
+                }
             }
+
+            const firstFxHasMt = !isBdKnockout && fxFixtures[0] && (fxFixtures[0].mt || '').trim().length > 0;
+            const firstTopOut = firstFxHasMt ? Math.max(0, -FX_CFG.matchTypeOffsetY) : 0;
+            const effectiveSportGapBottom = Math.max(FX_CFG.sportGapBottom, firstTopOut + FX_CFG.badgeClearance);
 
             const contentH =
                 FX_CFG.headerSize * 0.95 +
                 FX_CFG.headerGapBottom +
                 FX_CFG.sportSize * 1.1 +
-                FX_CFG.sportGapBottom +
+                effectiveSportGapBottom +
                 middleContentH +
                 locTotalH;
 
+            const mainTimeBoxH = 60 * FX_CFG.mainTimeScale;
+            const bottomProtrusion = hasMainTime ? Math.max(0, mainTimeBoxH / 2 + FX_CFG.mainTimeOffsetY) : 0;
             const cardH = FX_CFG.cardPaddingY * 2 + contentH;
-            const fitScale = cardH > 1900 ? (1900 / cardH) : 1;
+            const fitTotalH = cardH + bottomProtrusion;
+            const fitScale = fitTotalH > 1900 ? (1900 / fitTotalH) : 1;
 
             ctx.save();
             ctx.translate(1000, 1000);
@@ -4820,6 +4856,31 @@
             ctx.fill();
             ctx.restore();
 
+            const drawVBadge = (badgeText, centerX, boxY, scale = 1, maxWidthLimit = 440) => {
+                if (!badgeText) return;
+                ctx.save();
+                const fontSize = Math.round(42 * scale);
+                const tracking = 2 * scale;
+                ctx.font = `700 ${fontSize}px "Oswald", sans-serif`;
+
+                const maxW = maxWidthLimit * scale;
+                const rawW = fxMeasureTrackedText(ctx, badgeText, tracking);
+                const boxW = Math.max(170 * scale, Math.min(maxW + 52 * scale, rawW + 56 * scale));
+                const boxH = 60 * scale;
+                const boxX = centerX - boxW / 2;
+
+                ctx.fillStyle = '#080808';
+                fxRoundRectPath(ctx, boxX, boxY, boxW, boxH, 12 * scale);
+                ctx.fill();
+                ctx.lineWidth = 3 * scale;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffcc00';
+                fxDrawTrackedText(ctx, badgeText, centerX, boxY + boxH / 2 + 1 * scale, tracking, 'center', maxW);
+                ctx.restore();
+            };
+
             let curY = cardY + FX_CFG.cardPaddingY;
 
             // 3. Header: FIXTURES
@@ -4834,7 +4895,7 @@
             ctx.font = `600 ${FX_CFG.sportSize}px "Oswald", sans-serif`;
             const sptCenterY = curY + (FX_CFG.sportSize * 1.1) / 2;
             fxDrawTrackedText(ctx, sportText, 0, sptCenterY, FX_CFG.sportTracking, 'center', rowsW);
-            curY += FX_CFG.sportSize * 1.1 + FX_CFG.sportGapBottom;
+            curY += FX_CFG.sportSize * 1.1 + effectiveSportGapBottom;
 
             // 5. Middle Section: Badminton Knockout OR Team vs Team Rows
             if (isBdKnockout) {
@@ -4930,32 +4991,6 @@
                     ctx.closePath();
                     ctx.fill();
 
-                    
-                    const drawVBadge = (badgeText, centerX, boxY, scale = 1) => {
-                        if (!badgeText) return;
-                        ctx.save();
-                        const fontSize = Math.round(42 * scale);
-                        const tracking = 2 * scale;
-                        ctx.font = `700 ${fontSize}px "Oswald", sans-serif`;
-
-                        const maxW = 440 * scale;
-                        const rawW = fxMeasureTrackedText(ctx, badgeText, tracking);
-                        const boxW = Math.max(170 * scale, Math.min(maxW + 52 * scale, rawW + 56 * scale));
-                        const boxH = 60 * scale;
-                        const boxX = centerX - boxW / 2;
-
-                        ctx.fillStyle = '#080808';
-                        fxRoundRectPath(ctx, boxX, boxY, boxW, boxH, 12 * scale);
-                        ctx.fill();
-                        ctx.lineWidth = 3 * scale;
-                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
-                        ctx.stroke();
-
-                        ctx.fillStyle = '#ffcc00';
-                        fxDrawTrackedText(ctx, badgeText, centerX, boxY + boxH / 2 + 1 * scale, tracking, 'center', maxW);
-                        ctx.restore();
-                    };
-
                     // Small Match Type Box above "V"
                     const mtText = (fx.mt || '').trim().toUpperCase();
                     drawVBadge(mtText, FX_CFG.matchTypeOffsetX, ry + FX_CFG.matchTypeOffsetY, 1);
@@ -4993,14 +5028,13 @@
                     ctx.font = `600 ${FX_CFG.teamFontSize}px "Oswald", sans-serif`;
                     fxDrawTrackedText(ctx, name2, rightTextX, ry + rh / 2, FX_CFG.teamTracking, 'left', rightMaxW);
 
-                    curY += rh + FX_CFG.rowsGap;
+                    curY += rh + (i < fxFixtures.length - 1 ? getRowGapAfter(i) : 0);
                 }
-                curY -= FX_CFG.rowsGap;
             }
 
             // 6. Location Pin Icon + Text (if entered)
             if (hasLocation) {
-                curY += FX_CFG.locationGapTop;
+                curY += locGapTop;
                 const locY = curY + (FX_CFG.locationFontSize * 1.1) / 2;
 
                 ctx.fillStyle = '#ffffff';
@@ -5022,6 +5056,17 @@
 
                 const textStartX = startX + FX_CFG.locationIconSize + FX_CFG.locationIconGap;
                 fxDrawTrackedText(ctx, locationText, textStartX, locY, FX_CFG.locationTracking, 'left', maxLocTextW);
+            }
+
+            // 7. Main Time Box centered on the very bottom edge of the red card
+            if (hasMainTime) {
+                drawVBadge(
+                    mainTimeText,
+                    0,
+                    cardY + cardH - mainTimeBoxH / 2 + FX_CFG.mainTimeOffsetY,
+                    FX_CFG.mainTimeScale,
+                    900
+                );
             }
 
             ctx.restore();
