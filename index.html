@@ -8577,8 +8577,16 @@ body.perf-mode .page-refresh-btn {
 
         const el = id => document.getElementById(id);
 
-        function matchTypeBadgeHTML(matchType) {
-            if (!matchType || matchType === 'league') return '<span class="match-type-badge">League</span>';
+        function isKnockoutSport(sport, rec) {
+            const s = String(rec?.sport || sport || '').trim().toLowerCase().replace(/[_-]+/g, ' ');
+            if (!s || /\bball\s*badminton\b/.test(s)) return false;
+            return /\bbadminton\b/.test(s) || /\b(table\s*tennis|tt|carroms?|chess|indoor)\b/.test(s);
+        }
+
+        function matchTypeBadgeHTML(matchType, knockout = false) {
+            if (!matchType || matchType === 'league') {
+                return `<span class="match-type-badge">${knockout ? 'Knockout' : 'League'}</span>`;
+            }
             if (matchType === 'semi_final') return '<span class="match-type-badge semi-final">Semi-Final</span>';
             if (matchType === 'grand_final') return '<span class="match-type-badge grand-final">Grand Final</span>';
             return `<span class="match-type-badge">${matchType}</span>`;
@@ -8843,7 +8851,7 @@ body.perf-mode .page-refresh-btn {
             const bdBadge = el('badmintonMatchTypeBadge');
             if (bdBadge) {
                 const mt = rec.matchType || 'league';
-                bdBadge.textContent = mt === 'league' ? 'League' : mt === 'semi_final' ? 'Semi-Final' : 'Grand Final';
+                bdBadge.textContent = mt === 'league' ? 'Knockout' : mt === 'semi_final' ? 'Semi-Final' : 'Grand Final';
                 bdBadge.className = 'match-type-badge' + (mt === 'grand_final' ? ' grand-final' : mt === 'semi_final' ? ' semi-final' : '');
             }
             el('badmintonInsightText').textContent = `Games won: ${w1} - ${w2}`;
@@ -9553,7 +9561,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
     <span>Game ${cg + 1}</span>
 </div>
 <span class="result-date-badge">${getMatchDateLabel(rec)}</span>
-${matchTypeBadgeHTML(rec.matchType)}
+${matchTypeBadgeHTML(rec.matchType, true)}
                         <div class="finished-broadcast-indicator">
                             <span class="finished-tag-text">FINISHED</span>
                         </div>
@@ -9711,7 +9719,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
           <span class="sport-label-text">${sportLabel}</span>
         </div>
         <span class="result-date-badge">${getMatchDateLabel(rec)}</span>
-        ${matchTypeBadgeHTML(rec.matchType)}
+        ${matchTypeBadgeHTML(rec.matchType, isKnockoutSport(rec.sport, rec))}
 <div class="finished-broadcast-indicator">
     <span class="finished-tag-text">FINISHED</span>
 </div>
@@ -9764,7 +9772,11 @@ ${matchTypeBadgeHTML(rec.matchType)}
                 rec.gender, rec.remarks, rec.period, getMatchDateLabel(rec)
             ];
             const mt = rec.matchType || 'league';
-            parts.push(String(mt).replace(/_/g, ' '));
+            if (mt === 'league' && isKnockoutSport(sport, rec)) {
+                parts.push('knockout');
+            } else {
+                parts.push(String(mt).replace(/_/g, ' '));
+            }
             if (mt === 'semi_final') parts.push('semi-final semifinal');
             if (mt === 'grand_final') parts.push('grand-final final');
 
@@ -9874,10 +9886,15 @@ ${matchTypeBadgeHTML(rec.matchType)}
                 ? rawSets.filter(s => s && ((Number(s[0]) || 0) > 0 || (Number(s[1]) || 0) > 0))
                 : null;
 
+            const mt = rec.matchType || 'league';
+            const shareMatchType = (mt === 'league' && isKnockoutSport(sport, rec))
+                ? 'KNOCKOUT'
+                : (SHARE_MATCH_TYPE[mt] || String(mt).replace(/_/g, ' ').toUpperCase());
+
             return {
                 sportTitle: `${sportLabel} SCORECARD`,
                 matchDate: getMatchDateLabel(rec),
-                matchType: SHARE_MATCH_TYPE[rec.matchType || 'league'] || String(rec.matchType).replace(/_/g, ' ').toUpperCase(),
+                matchType: shareMatchType,
                 period: sport === 'basketball' ? String(rec.period || 'Full Time').toUpperCase() : 'FINISHED',
                 t1Code: t1 || '--', t2Code: t2 || '--',
                 name1, name2, sub1, sub2,
