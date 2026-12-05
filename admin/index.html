@@ -1323,7 +1323,7 @@
             </div>
 
             <div>
-                <select class="match-type-sel" id="crMatchType" onchange="onMatchTypeChange('crick')">
+                <select class="match-type-sel" id="bbMatchType" onchange="onMatchTypeChange('bball')">
                     <option value="league">League Match</option>
                     <option value="semi_final">Semi-Final</option>
                     <option value="grand_final">Grand Final</option>
@@ -1472,7 +1472,10 @@
                         <button class="bd-add-btn" onclick="scBD(2)">+1</button>
                     </div>
                     <button class="act-btn mn" style="width:100%;margin-top:6px;" onclick="opMdBD()">Man</button>
-                    <button class="bd-eg-btn" id="bdEgBtn" onclick="instEndGameBD()">End Game</button>
+                    <div class="bd-ctrl-row" style="margin-top:6px;">
+                        <button class="bd-eg-btn" id="bdEsBtn" style="margin-top:0;" onclick="instEndGameBD()">End Set</button>
+                        <button class="bd-eg-btn" id="bdEgBtn" style="margin-top:0;" onclick="instEndMatchBD()">End Game</button>
+                    </div>
                 </div>
                 <div class="panel-media-box"
                     style="display:flex;flex-direction:column;gap:10px;padding:14px;background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.12);border-radius:8px;margin:20px 0 12px 0;width:100%;box-sizing:border-box;">
@@ -1565,7 +1568,7 @@
             </div>
 
             <div>
-                <select class="match-type-sel" id="crMatchType" onchange="onMatchTypeChange('crick')">
+                <select class="match-type-sel" id="vlMatchType" onchange="onMatchTypeChange('vl')">
                     <option value="league">League Match</option>
                     <option value="semi_final">Semi-Final</option>
                     <option value="grand_final">Grand Final</option>
@@ -1646,7 +1649,7 @@
             </div>
 
             <div>
-                <select class="match-type-sel" id="crMatchType" onchange="onMatchTypeChange('crick')">
+                <select class="match-type-sel" id="thMatchType" onchange="onMatchTypeChange('th')">
                     <option value="league">League Match</option>
                     <option value="semi_final">Semi-Final</option>
                     <option value="grand_final">Grand Final</option>
@@ -2237,7 +2240,7 @@
                 sport: activeSport, id: Date.now(),
                 crick: { t1: { k: '', r: 0, w: 0, b: 0 }, t2: { k: '', r: 0, w: 0, b: 0 }, inn: 1, maxOvers: 10, lv: false, fn: false, uploadedImages: [], matchType: 'league' },
                 bball: { t1: { k: '', s: 0, p: {} }, t2: { k: '', s: 0, p: {} }, pd: '1st Quarter', lv: false, fn: false, uploadedImages: [], matchType: 'league' },
-                badmin: { t1: { k: '', p: '' }, t2: { k: '', p: '' }, sets: [[0, 0]], cg: 0, w1: 0, w2: 0, lv: false, fn: false, uploadedImages: [], matchType: 'league' },
+                badmin: { t1: { k: '', p: '' }, t2: { k: '', p: '' }, sets: [[0, 0]], cg: 0, w1: 0, w2: 0, singleSet: false, lv: false, fn: false, uploadedImages: [], matchType: 'league' },
                 vl: { t1: { k: '' }, t2: { k: '' }, sets: [[0, 0]], cg: 0, w1: 0, w2: 0, lv: false, fn: false, uploadedImages: [], matchType: 'league' },
                 th: { t1: { k: '' }, t2: { k: '' }, sets: [[0, 0]], cg: 0, w1: 0, w2: 0, lv: false, fn: false, uploadedImages: [], matchType: 'league' }
             };
@@ -2605,6 +2608,8 @@
             if (v1 && v2) {
                 let b = st.bball;
                 if (!b.currentMatchId) b.currentMatchId = buildMatchId('bball', v1, v2);
+                if (b.t1.k && b.t1.k !== v1) { b.t1.p = {}; b.t1.s = 0; }
+                if (b.t2.k && b.t2.k !== v2) { b.t2.p = {}; b.t2.s = 0; }
                 b.t1.k = v1; b.t2.k = v2;
                 const roster = genderState.bb === 'B' ? basketballRostersBoys : basketballRostersGirls;
                 let d1 = el('bbP1Sel'), d2 = el('bbP2Sel'); d1.innerHTML = ''; d2.innerHTML = '';
@@ -2630,6 +2635,7 @@
 
         window.scBB = function (side, pts) {
             let b = st.bball;
+            if (b.fn) return;
             let p = el(side === 1 ? 'bbP1Sel' : 'bbP2Sel').value;
             let t = side === 1 ? b.t1 : b.t2; t.p[p] = (t.p[p] || 0) + pts;
             b.t1.s = Object.values(b.t1.p).reduce((x, y) => x + y, 0);
@@ -2896,8 +2902,19 @@
             let b = st.badmin;
             if (b.fn) return;
             let s = b.sets[b.cg];
-            if (s[0] === s[1]) { alert('Scores are tied. One side must be leading to end the game.'); return; }
+            if (s[0] === s[1]) { alert('Scores are tied. One side must be leading to end the set.'); return; }
             processSetWinBD();
+            updUI(); saveToStorage();
+            if (b.currentMatchId && !b._isFresh) saveMatchToFirebase(b.currentMatchId, JSON.parse(JSON.stringify(b)), b.lv);
+        };
+
+        window.instEndMatchBD = function () {
+            let b = st.badmin;
+            if (b.fn) return;
+            let s = b.sets[b.cg];
+            if (s[0] === s[1]) { alert('Scores are tied. One side must be leading to end the game.'); return; }
+            b.singleSet = true;
+            settleMatch(b, true);
             updUI(); saveToStorage();
             if (b.currentMatchId && !b._isFresh) saveMatchToFirebase(b.currentMatchId, JSON.parse(JSON.stringify(b)), b.lv);
         };
@@ -2962,15 +2979,20 @@
             }
             b.w1 = w1; b.w2 = w2;
 
-            if (doneAt !== -1) {
+            if (b.singleSet && upto >= 1 && (w1 > 0 || w2 > 0)) {
+                // single-set badminton match ended via "End Game"
+                b.sets = b.sets.slice(0, upto);
+                b.cg = upto - 1;
+                b.fn = true;
+            } else if (doneAt !== -1) {
                 // someone won 2 sets -> match over, any later set is removed
                 b.sets = b.sets.slice(0, doneAt + 1);
                 b.cg = doneAt;
                 b.fn = true;
             } else if (upto >= 3) {
-                // all 3 sets played
+                // all 3 sets played without 2 wins (e.g. tied set edited in Man) -> keep Set 3 open
                 b.cg = 2;
-                b.fn = true;
+                b.fn = false;
             } else {
                 // match continues, next set is open for scoring
                 b.fn = false;
@@ -3469,6 +3491,7 @@
                     const w = (rec.gamesWon || '0-0').split('-');
                     st.badmin.w1 = parseInt(w[0]) || 0;
                     st.badmin.w2 = parseInt(w[1]) || 0;
+                    st.badmin.singleSet = (st.badmin.fn && st.badmin.sets.length === 1);
                 } else {
                     st[sportKey].sets = rec.sets || [[0, 0]];
                     st[sportKey].cg = (rec.sets || []).length - 1;
