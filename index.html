@@ -8820,18 +8820,23 @@ body.perf-mode .page-refresh-btn {
             el('badmintonPlayer1Sub').textContent = rec.team1Player || '--';
             el('badmintonPlayer2Sub').textContent = rec.team2Player || '--';
             setStatusBadge('badmintonStatusBadge', rec.status);
+            const isFinished = isFinal || rec.fn === true || rec.fn === 'true';
             const sets = rec.sets || [[0, 0]];
+            const cg = sets.length - 1, curSet = sets[cg] || [0, 0];
             let w1 = 0, w2 = 0;
-            sets.forEach(s => {
-                if (s[0] > s[1]) w1++;
-                else if (s[1] > s[0]) w2++;
+            sets.forEach((s, i) => {
+                if (i < cg || isFinished) {
+                    if (s[0] > s[1]) w1++;
+                    else if (s[1] > s[0]) w2++;
+                }
             });
             if (rec.gamesWon) {
                 const p = String(rec.gamesWon).split('-');
-                w1 = parseInt(p[0]) || w1;
-                w2 = parseInt(p[1]) || w2;
+                const p1 = parseInt(p[0], 10);
+                const p2 = parseInt(p[1], 10);
+                if (!isNaN(p1)) w1 = p1;
+                if (!isNaN(p2)) w2 = p2;
             }
-            const cg = sets.length - 1, curSet = sets[cg] || [0, 0];
             el('badmintonTeam1Score').textContent = curSet[0];
             el('badmintonTeam2Score').textContent = curSet[1];
             el('badmintonPeriodText').textContent = `Game ${cg + 1}`;
@@ -8842,7 +8847,7 @@ body.perf-mode .page-refresh-btn {
                 bdBadge.className = 'match-type-badge' + (mt === 'grand_final' ? ' grand-final' : mt === 'semi_final' ? ' semi-final' : '');
             }
             el('badmintonInsightText').textContent = `Games won: ${w1} - ${w2}`;
-            const matchOver = (w1 >= 2 || w2 >= 2) || isFinal;
+            const matchOver = (w1 >= 2 || w2 >= 2) || isFinished;
             const banner = el('badmintonWinnerBanner');
             if (matchOver) {
                 const wt = w1 > w2 ? t1 : t2;
@@ -8888,10 +8893,23 @@ body.perf-mode .page-refresh-btn {
             el(`${sport}Team1Logo`).src = getLogo(t1, rec); el(`${sport}Team2Logo`).src = getLogo(t2, rec);
             el(`${sport}Team1Name`).textContent = t1; el(`${sport}Team2Name`).textContent = t2;
             setStatusBadge(`${sport}StatusBadge`, rec.status);
-            const sets = rec.sets || [[0, 0]]; let w1 = 0, w2 = 0;
-            sets.forEach(s => { if (s[0] > s[1]) w1++; else if (s[1] > s[0]) w2++; });
-            if (rec.setsWon) { const p = String(rec.setsWon).split('-'); w1 = parseInt(p[0]) || w1; w2 = parseInt(p[1]) || w2; }
+            const isFinished = isFinal || rec.fn === true || rec.fn === 'true';
+            const sets = rec.sets || [[0, 0]];
             const cg = sets.length - 1, curSet = sets[cg] || [0, 0];
+            let w1 = 0, w2 = 0;
+            sets.forEach((s, i) => {
+                if (i < cg || isFinished) {
+                    if (s[0] > s[1]) w1++;
+                    else if (s[1] > s[0]) w2++;
+                }
+            });
+            if (rec.setsWon) {
+                const p = String(rec.setsWon).split('-');
+                const p1 = parseInt(p[0], 10);
+                const p2 = parseInt(p[1], 10);
+                if (!isNaN(p1)) w1 = p1;
+                if (!isNaN(p2)) w2 = p2;
+            }
             el(`${sport}Team1Score`).textContent = curSet[0]; el(`${sport}Team2Score`).textContent = curSet[1];
             el(`${sport}PeriodText`).textContent = `Set ${cg + 1}`;
             const courtBadge = el(`${sport}MatchTypeBadge`);
@@ -8901,7 +8919,7 @@ body.perf-mode .page-refresh-btn {
                 courtBadge.className = 'match-type-badge' + (mt === 'grand_final' ? ' grand-final' : mt === 'semi_final' ? ' semi-final' : '');
             }
             el(`${sport}InsightText`).textContent = `Sets won: ${w1} - ${w2}`;
-            const matchOver = (w1 >= 2 || w2 >= 2) || isFinal;
+            const matchOver = (w1 >= 2 || w2 >= 2) || isFinished;
             const banner = el(`${sport}WinnerBanner`);
             if (matchOver) { const winner = w1 > w2 ? t1 : t2; banner.textContent = `${winner} won the match ${w1}-${w2}`; banner.classList.add('visible'); }
             else { banner.textContent = ''; banner.classList.remove('visible'); }
