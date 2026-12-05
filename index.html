@@ -2627,7 +2627,7 @@
         #standings .sport-box[data-sport="throwball"] .param-row,
         #standings .sport-box[data-sport="throwball"] .team-row {
             display: grid;
-            grid-template-columns: 28px 1fr 36px 36px 54px;
+            grid-template-columns: 28px 1fr 36px 36px 39px 54px;
             align-items: center;
         }
 
@@ -6887,7 +6887,7 @@ body.perf-mode .page-refresh-btn {
                                             <span class="sport-name">Volleyball</span>
                                         </div>
                                         <div class="param-row">
-                                            <span>#</span><span>TEAM</span><span>W</span><span>L</span><span>SETS</span>
+                                            <span>#</span><span>TEAM</span><span>W</span><span>L</span><span>PTS</span><span>SETS</span>
                                         </div>
                                         <div class="single-grid" id="volleyball-all"></div>
                                     </div>
@@ -6898,7 +6898,7 @@ body.perf-mode .page-refresh-btn {
                                             <span class="sport-name">Throwball</span>
                                         </div>
                                         <div class="param-row">
-                                            <span>#</span><span>TEAM</span><span>W</span><span>L</span><span>SETS</span>
+                                            <span>#</span><span>TEAM</span><span>W</span><span>L</span><span>PTS</span><span>SETS</span>
                                         </div>
                                         <div class="single-grid" id="throwball-all"></div>
                                     </div>
@@ -9072,7 +9072,7 @@ body.perf-mode .page-refresh-btn {
             const base = { w: 0, l: 0 };
             if (sport === 'cricket') return { ...base, runsScored: 0, oversFaced: 0, runsConceded: 0, oversBowled: 0 };
             if (sport === 'basketball') return { ...base, ptsFor: 0, ptsAgainst: 0 };
-            return { ...base, setsWon: 0, setsLost: 0 };
+            return { ...base, pts: 0, setsWon: 0, setsLost: 0, ptsScored: 0, ptsConceded: 0, h2h: {} };
         }
 
         function buildTable(sport) {
@@ -9174,16 +9174,26 @@ body.perf-mode .page-refresh-btn {
                 const t2 = normalizeTeamCode(match.team2);
                 if (!t1 || !t2 || !table[t1] || !table[t2]) return;
 
-                const sets = match.sets || [];
+                const rawSets = Array.isArray(match.sets)
+                    ? match.sets
+                    : (match.sets && typeof match.sets === 'object' ? Object.values(match.sets) : []);
                 let t1sets = 0, t2sets = 0;
+                let t1rallyPts = 0, t2rallyPts = 0;
 
-                if (Array.isArray(sets) && sets.length > 0) {
-                    sets.forEach(set => {
+                if (rawSets.length > 0) {
+                    rawSets.forEach(set => {
+                        if (!set) return;
                         const s1 = Number(set[0]) || 0;
                         const s2 = Number(set[1]) || 0;
+                        t1rallyPts += s1;
+                        t2rallyPts += s2;
                         if (s1 > s2) t1sets++;
                         else if (s2 > s1) t2sets++;
                     });
+                } else if (match.setsWon) {
+                    const p = String(match.setsWon).split('-');
+                    t1sets = parseInt(p[0], 10) || 0;
+                    t2sets = parseInt(p[1], 10) || 0;
                 } else if (match.resultOnly === true || (match.team1Score !== undefined && match.team2Score !== undefined)) {
                     t1sets = parseInt(match.team1Score, 10) || 0;
                     t2sets = parseInt(match.team2Score, 10) || 0;
@@ -9191,19 +9201,66 @@ body.perf-mode .page-refresh-btn {
 
                 table[t1].setsWon += t1sets;
                 table[t1].setsLost += t2sets;
+                table[t1].ptsScored += t1rallyPts;
+                table[t1].ptsConceded += t2rallyPts;
+
                 table[t2].setsWon += t2sets;
                 table[t2].setsLost += t1sets;
+                table[t2].ptsScored += t2rallyPts;
+                table[t2].ptsConceded += t1rallyPts;
 
-                if (t1sets > t2sets) { table[t1].w++; table[t2].l++; }
-                else if (t2sets > t1sets) { table[t2].w++; table[t1].l++; }
+                if (t1sets === t2sets) return;
+
+                const t1Won = t1sets > t2sets;
+                const winner = t1Won ? t1 : t2;
+                const loser = t1Won ? t2 : t1;
+                const winSets = t1Won ? t1sets : t2sets;
+                const loseSets = t1Won ? t2sets : t1sets;
+
+                // Official FIVB points system:
+                // Best of 3: 2-0 -> 3 / 0 pts | 2-1 -> 2 / 1 pts
+                // Best of 5: 3-0 or 3-1 -> 3 / 0 pts | 3-2 -> 2 / 1 pts
+                const isDecidingSet = (winSets === 2 && loseSets === 1) || (winSets >= 3 && loseSets >= winSets - 1);
+                const winPts = isDecidingSet ? 2 : 3;
+                const losePts = isDecidingSet ? 1 : 0;
+
+                table[winner].w++;
+                table[loser].l++;
+                table[winner].pts += winPts;
+                table[loser].pts += losePts;
+
+                table[winner].h2h[loser] = (table[winner].h2h[loser] || 0) + 1;
+                table[loser].h2h[winner] = (table[loser].h2h[winner] || 0) - 1;
             });
+
+            const calcRatio = (num, den) => {
+                if (den > 0) return num / den;
+                return num > 0 ? Infinity : 0;
+            };
 
             return TEAM_CODES.map(code => {
                 const s = table[code];
-                const pts = s.w * 2;
-                const diff = s.setsWon - s.setsLost;
-                return { code, name: TEAMS[code].name, w: s.w, l: s.l, pts, setsWon: s.setsWon, setsLost: s.setsLost, diff };
-            }).sort((a, b) => b.pts - a.pts || b.diff - a.diff);
+                const setRatio = calcRatio(s.setsWon, s.setsLost);
+                const pointRatio = calcRatio(s.ptsScored, s.ptsConceded);
+                return {
+                    code,
+                    name: TEAMS[code].name,
+                    w: s.w,
+                    l: s.l,
+                    pts: s.pts,
+                    setsWon: s.setsWon,
+                    setsLost: s.setsLost,
+                    setRatio,
+                    pointRatio,
+                    h2h: s.h2h
+                };
+            }).sort((a, b) => {
+                if (b.w !== a.w) return b.w - a.w;                                   // 1. Matches Won (Victories)
+                if (b.pts !== a.pts) return b.pts - a.pts;                           // 2. FIVB Match Points
+                if (b.setRatio !== a.setRatio) return b.setRatio - a.setRatio;       // 3. Set Ratio (Won / Lost)
+                if (b.pointRatio !== a.pointRatio) return b.pointRatio - a.pointRatio; // 4. Points Ratio (Scored / Conceded)
+                return (b.h2h[a.code] || 0) - (a.h2h[b.code] || 0);                  // 5. Head-to-Head
+            });
         }
 
         function renderCricketTable(rows, gridId) {
@@ -9242,6 +9299,7 @@ body.perf-mode .page-refresh-btn {
                     <span class="t-name">${r.name}</span>
                     <span class="t-stat">${r.w}</span>
                     <span class="t-stat">${r.l}</span>
+                    <span class="t-stat accent">${r.pts}</span>
                     <span class="t-stat accent">${r.setsWon}-${r.setsLost}</span>
                 </div>`).join('');
         }
