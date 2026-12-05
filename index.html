@@ -8808,6 +8808,7 @@ body.perf-mode .page-refresh-btn {
             c1.innerHTML = ''; c2.innerHTML = '';
             if (rec.playerStats) {
                 Object.values(rec.playerStats).forEach(p => {
+                    if (!p || (Number(p.pts) || 0) <= 0) return;
                     const row = document.createElement('div'); row.className = 'tracker-player-row';
                     row.innerHTML = `<span class="tracker-player-name">${p.name}</span><span class="tracker-player-points">${p.pts}</span>`;
                     if (p.team === t1) c1.appendChild(row); else c2.appendChild(row);
@@ -9508,6 +9509,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
             let t2PlayersHTML = '';
             if (rec.playerStats) {
                 Object.values(rec.playerStats).forEach(p => {
+                    if (!p || (Number(p.pts) || 0) <= 0) return;
                     const row = `
         <div class="tracker-player-row">
             <span class="tracker-player-name">${p.name}</span>
