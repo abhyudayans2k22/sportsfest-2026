@@ -11,7 +11,7 @@
     <title>Lakshya Sports Fest</title>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://sports-week-26-default-rtdb.asia-southeast1.firebasedatabase.app" crossorigin>
-    <link rel="dns-prefetch" href="https://i.ibb.co">
+    <link rel="dns-prefetch" href="https://raw.githubusercontent.com">
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="dns-prefetch" href="https://wsrv.nl">
     <link rel="dns-prefetch" href="https://api.github.com">
@@ -9859,12 +9859,14 @@ ${matchTypeBadgeHTML(rec.matchType)}
         let shareRegistry = {};   // cardId -> { sport, rec }, refilled on every render
 
         // one template per team: background image + its position/size + accent colour
+        const CDN_POSTERS = 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/posters/';
+
         const SHARE_THEMES = {
-            ABH: { img: 'https://i.ibb.co/KjsQnB7s/Gemini-Generated-Image-xyi6b2xyi6b2xyi6.png', size: '190%', x: '26%', y: '59%', accent: '#ffb3b3', glow: '163,23,27' },
-            VYV: { img: 'https://i.ibb.co/Z1cpyP1H/Gemini-Generated-Image-h2lnheh2lnheh2ln.png', size: '200%', x: '8%',  y: '60%', accent: '#8ec5ff', glow: '28,63,158' },
-            ADH: { img: 'https://i.ibb.co/ks5sSF1p/Gemini-Generated-Image-5xjbxn5xjbxn5xjb.png', size: '200%', x: '2%',  y: '60%', accent: '#ffc83d', glow: '176,125,0' },
-            PRJ: { img: 'https://i.ibb.co/NdRhpR4r/Gemini-Generated-Image-e16ynce16ynce16y.png', size: '200%', x: '28%', y: '60%', accent: '#ffb36b', glow: '27,138,11' },
-            SHO: { img: 'https://i.ibb.co/Gv4s5gQ3/Gemini-Generated-Image-x0iypzx0iypzx0iy.png', size: '170%', x: '-18%', y: '60%', accent: '#ffffff', glow: '255,255,255' }
+            ABH: { img: CDN_POSTERS + 'ABH.webp', size: '190%', x: '26%',  y: '59%', accent: '#ffb3b3', glow: '163,23,27' },
+            VYV: { img: CDN_POSTERS + 'VYV.webp', size: '200%', x: '8%',   y: '60%', accent: '#8ec5ff', glow: '28,63,158' },
+            ADH: { img: CDN_POSTERS + 'ADH.webp', size: '200%', x: '2%',   y: '60%', accent: '#ffc83d', glow: '176,125,0' },
+            PRJ: { img: CDN_POSTERS + 'PRJ.webp', size: '200%', x: '28%',  y: '60%', accent: '#ffb36b', glow: '27,138,11' },
+            SHO: { img: CDN_POSTERS + 'SHO.webp', size: '170%', x: '-18%', y: '60%', accent: '#ffffff', glow: '255,255,255' }
         };
 
         const SHARE_MATCH_TYPE = { league: 'LEAGUE MATCH', semi_final: 'SEMI FINAL', grand_final: 'FINAL' };
@@ -10025,41 +10027,76 @@ ${matchTypeBadgeHTML(rec.matchType)}
 </div>`;
         }
 
+        // builds fallback URLs: jsDelivr <-> raw.githubusercontent -> wsrv.nl CORS proxy
+        function getShareFetchCandidates(url) {
+            if (!url) return [];
+            const CDN_PREFIX = 'https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/';
+            const RAW_PREFIX = 'https://raw.githubusercontent.com/abhyudayans2k22/sportsfest-2026/main/';
+            const out = [];
+            const add = u => { if (u && !out.includes(u)) out.push(u); };
+
+            // if jsDelivr already failed for this asset during initial load, try raw first
+            if (window.__cdnToRaw && window.__cdnToRaw[url]) add(window.__cdnToRaw[url]);
+            add(url);
+            if (url.startsWith(CDN_PREFIX)) add(RAW_PREFIX + url.slice(CDN_PREFIX.length));
+            if (!url.startsWith('data:') && !url.includes('wsrv.nl')) {
+                add(`https://wsrv.nl/?url=${encodeURIComponent(url)}&we`);
+            }
+            return out;
+        }
+
         // downloads & decodes an image into a cached Data URL so html2canvas never renders a blank background
         const shareDataUrlCache = {};
         const shareInflightCache = {};
 
-        function fetchImageAsDataURL(url, timeoutMs = 30000) {
+        async function fetchSingleDataURL(url, timeoutMs) {
+            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, timeoutMs);
+            try {
+                const res = await fetch(url, { mode: 'cors', signal: ctrl ? ctrl.signal : undefined });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const blob = await res.blob();
+                if (blob.type && !blob.type.startsWith('image/')) throw new Error('Not an image: ' + blob.type);
+                const dataUrl = await new Promise((resolve, reject) => {
+                    const fr = new FileReader();
+                    fr.onload = () => resolve(fr.result);
+                    fr.onerror = () => reject(new Error('Read error'));
+                    fr.readAsDataURL(blob);
+                });
+                await new Promise((resolve, reject) => {
+                    const im = new Image();
+                    im.onload = () => (im.naturalWidth > 0 ? resolve() : reject(new Error('Empty image')));
+                    im.onerror = () => reject(new Error('Decode error'));
+                    im.src = dataUrl;
+                });
+                return dataUrl;
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        function fetchImageAsDataURL(url, timeoutMs = 12000) {
             if (!url) return Promise.reject(new Error('No image URL'));
+            if (url.startsWith('data:')) return Promise.resolve(url);
             if (shareDataUrlCache[url]) return Promise.resolve(shareDataUrlCache[url]);
             if (shareInflightCache[url]) return shareInflightCache[url];
 
             const job = (async () => {
-                const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, timeoutMs);
-                try {
-                    const res = await fetch(url, { mode: 'cors', signal: ctrl ? ctrl.signal : undefined });
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    const blob = await res.blob();
-                    const dataUrl = await new Promise((resolve, reject) => {
-                        const fr = new FileReader();
-                        fr.onload = () => resolve(fr.result);
-                        fr.onerror = () => reject(new Error('Read error'));
-                        fr.readAsDataURL(blob);
-                    });
-                    await new Promise((resolve, reject) => {
-                        const im = new Image();
-                        im.onload = () => (im.naturalWidth > 0 ? resolve() : reject(new Error('Empty image')));
-                        im.onerror = () => reject(new Error('Decode error'));
-                        im.src = dataUrl;
-                    });
-                    shareDataUrlCache[url] = dataUrl;
-                    return dataUrl;
-                } finally {
-                    clearTimeout(timer);
-                    delete shareInflightCache[url];
+                const candidates = getShareFetchCandidates(url);
+                let lastErr = new Error('All image sources failed');
+                for (const candidate of candidates) {
+                    try {
+                        const dataUrl = await fetchSingleDataURL(candidate, timeoutMs);
+                        shareDataUrlCache[url] = dataUrl;
+                        return dataUrl;
+                    } catch (e) {
+                        lastErr = e;
+                    }
                 }
-            })();
+                throw lastErr;
+            })().finally(() => {
+                delete shareInflightCache[url];
+            });
 
             shareInflightCache[url] = job;
             return job;
@@ -10069,18 +10106,9 @@ ${matchTypeBadgeHTML(rec.matchType)}
         async function warmShareBackgrounds() {
             if (shareWarmStarted) return;
             shareWarmStarted = true;
-            for (const t of Object.values(SHARE_THEMES)) {
-                try { await fetchImageAsDataURL(t.img, 30000); } catch (e) {}
-            }
-        }
-
-        function preloadShareImages(urls) {
-            return Promise.all(urls.filter(Boolean).map(u => new Promise(res => {
-                const im = new Image();
-                im.crossOrigin = 'anonymous';
-                im.onload = im.onerror = () => res();
-                im.src = u;
-            })));
+            await Promise.allSettled(
+                Object.values(SHARE_THEMES).map(t => fetchImageAsDataURL(t.img, 12000))
+            );
         }
 
         function fitSharePreview() {
@@ -10091,23 +10119,31 @@ ${matchTypeBadgeHTML(rec.matchType)}
         let shareToken = 0;   // stops a late-loading poster from appearing after the popup was closed
 
         let html2CanvasPromise = null;
+        function loadScriptUrl(src) {
+            return new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = src;
+                s.crossOrigin = 'anonymous';
+                s.onload = resolve;
+                s.onerror = () => { s.remove(); reject(new Error('Failed: ' + src)); };
+                document.head.appendChild(s);
+            });
+        }
         function ensureHtml2Canvas() {
             if (typeof html2canvas === 'function') return Promise.resolve();
             if (!html2CanvasPromise) {
-                html2CanvasPromise = new Promise((resolve, reject) => {
-                    const s = document.createElement('script');
-                    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
-                    s.crossOrigin = 'anonymous';
-                    s.onload = resolve;
-                    s.onerror = reject;
-                    document.head.appendChild(s);
-                });
+                html2CanvasPromise = loadScriptUrl('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js')
+                    .catch(() => loadScriptUrl('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'))
+                    .catch(err => {
+                        html2CanvasPromise = null;   // reset so next click can retry
+                        throw err;
+                    });
             }
             return html2CanvasPromise;
         }
 
         async function openResultShare(cardId) {
-            ensureHtml2Canvas();
+            ensureHtml2Canvas().catch(() => {});
             const entry = shareRegistry[cardId];
             if (!entry) return;
             const d = getShareMatchData(entry.sport, entry.rec);
@@ -10124,12 +10160,11 @@ ${matchTypeBadgeHTML(rec.matchType)}
             fitSharePreview();
 
             try {
-                // 2) strictly wait until winning team background is fully fetched & decoded (no early timeout)
+                // 2) fetch winning team background + both logos with fallbacks (no hanging preloadShareImages)
                 const [bgDataUrl, l1, l2] = await Promise.all([
-                    fetchImageAsDataURL(theme.img, 30000),
-                    fetchImageAsDataURL(d.logo1, 12000).catch(() => d.logo1),
-                    fetchImageAsDataURL(d.logo2, 12000).catch(() => d.logo2),
-                    preloadShareImages([d.logo1, d.logo2])
+                    fetchImageAsDataURL(theme.img, 12000),
+                    fetchImageAsDataURL(d.logo1, 8000).catch(() => ''),
+                    fetchImageAsDataURL(d.logo2, 8000).catch(() => '')
                 ]);
                 if (myToken !== shareToken) return;
 
@@ -10146,6 +10181,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
                     el('shareDownloadBtn').disabled = false;
                 });
             } catch (err) {
+                console.error('openResultShare failed:', err);
                 if (myToken !== shareToken) return;
                 el('shareDownloadBtn').disabled = true;
                 el('shareMount').innerHTML = '';
@@ -10185,16 +10221,20 @@ ${matchTypeBadgeHTML(rec.matchType)}
             clone.style.left = '0px';
             clone.style.top = '0px';
             clone.style.zIndex = '-1';
+            clone.style.pointerEvents = 'none';
             clone.style.transform = 'none';
             document.body.appendChild(clone);
 
             try {
                 if (document.fonts && document.fonts.load) {
-                    await Promise.all(['400', '500', '700'].map(w => document.fonts.load(`${w} 26px Oswald`)));
-                    await document.fonts.ready;
+                    await Promise.race([
+                        Promise.all(['400', '500', '700'].map(w => document.fonts.load(`${w} 26px Oswald`)))
+                            .then(() => document.fonts.ready),
+                        new Promise(r => setTimeout(r, 3000))
+                    ]);
                 }
-                // highest quality first; if the phone can't handle it, it falls back to a smaller size automatically
-                const EXPORT_SCALES = [3, 2, 1.08];   // 3 = 3000x3000 px, 2 = 2000x2000 px, 1.08 = 1080x1080 px
+                // 2000x2000 first (fast & mobile-safe), falls back to 1080x1080 on low-RAM devices
+                const EXPORT_SCALES = [2, 1.08];
                 let blob = null;
                 for (const sc of EXPORT_SCALES) {
                     try {
@@ -10205,6 +10245,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
                             backgroundColor: '#000000',
                             width: 1000, height: 1000,
                             windowWidth: 1000, windowHeight: 1000,
+                            scrollX: 0, scrollY: 0,
                             logging: false
                         });
                         blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
@@ -11266,7 +11307,7 @@ body.perf-mode #teams .tr-switch {
                 ],
                 basketball: [ '[W]',
                     'ADITYA [C]', 'AMAN', 'AVINASH', 'DEEKSHIT', 'HEMANTH',
-                    'PRASANTH', 'RAHUL', 'NITIN', 'VISHWA', 'DANNY'
+                    'PRASANTH', 'RAHUL', 'NITIN', 'SHANKAR', 'DANNY'
                 ],
                 volleyball: [ '[W]',
                     'MASTAN [C]', 'AVINASH', 'RAYUDU', 'SRIHITH CR', 'DEEKSHITH',
