@@ -1282,10 +1282,12 @@
                     onclick="sc(1,1)">+1</button><button class="act-btn" onclick="sc(2,1)">+2</button><button
                     class="act-btn" onclick="sc(3,1)">+3</button><button class="act-btn" onclick="sc(4,1)">+4</button>
                 <button class="act-btn" onclick="sc(6,1)">+6</button><button class="act-btn wk"
-                    onclick="sc(0,1,1)">Wkt</button><button class="act-btn" onclick="sc(1,0)">Ext</button><button
-                    class="act-btn wk" onclick="sc(1,0,1)">Wd+Out</button><button class="act-btn mn"
+                    onclick="sc(0,1,1)">Wkt</button><button class="act-btn" onclick="sc(1,0)">Ext</button><button class="act-btn wk" onclick="sc(1,0,1)">Wd+Out</button><button class="act-btn mn"
                     onclick="opMd()">Man</button>
             </div>
+            <button type="button" class="bd-eg-btn" id="crByeBtn"
+                style="display:none;margin-top:8px;background:rgba(255,204,0,0.1);border-color:rgba(255,204,0,0.35);color:#ffcc00;"
+                onclick="openByeModal('crick')">BYE</button>
             <div class="panel-media-box"
                 style="display:flex;flex-direction:column;gap:10px;padding:14px;background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.12);border-radius:8px;margin:20px 0 12px 0;width:100%;box-sizing:border-box;">
                 <div style="display:flex;align-items:center;justify-content:space-between;">
@@ -1381,6 +1383,9 @@
                             onclick="scBB(2,3)">+3</button></div>
                 </div>
                 <button class="act-btn mn" style="width:100%;margin-top:4px;" onclick="opMdBB()">Man</button>
+                <button type="button" class="bd-eg-btn" id="bbByeBtn"
+                    style="margin-top:4px;background:rgba(255,204,0,0.1);border-color:rgba(255,204,0,0.35);color:#ffcc00;"
+                    onclick="openByeModal('bball')">BYE</button>
             </div>
             <div class="panel-media-box"
                 style="display:flex;flex-direction:column;gap:10px;padding:14px;background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.12);border-radius:8px;margin:20px 0 12px 0;width:100%;box-sizing:border-box;">
@@ -1476,6 +1481,9 @@
                         <button class="bd-eg-btn" id="bdEsBtn" style="margin-top:0;" onclick="instEndGameBD()">End Set</button>
                         <button class="bd-eg-btn" id="bdEgBtn" style="margin-top:0;" onclick="instEndMatchBD()">End Game</button>
                     </div>
+                    <button type="button" class="bd-eg-btn" id="bdByeBtn"
+                        style="margin-top:6px;background:rgba(255,204,0,0.1);border-color:rgba(255,204,0,0.35);color:#ffcc00;"
+                        onclick="openByeModal('badmin')">BYE</button>
                 </div>
                 <div class="panel-media-box"
                     style="display:flex;flex-direction:column;gap:10px;padding:14px;background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.12);border-radius:8px;margin:20px 0 12px 0;width:100%;box-sizing:border-box;">
@@ -1619,6 +1627,9 @@
                 </div>
                 <button class="act-btn mn" style="width:100%;margin-top:6px;" onclick="opMdCourt('vl')">Man</button>
                 <button class="bd-eg-btn" id="vlEgBtn" onclick="instEndSetCourt('vl')">End Set</button>
+                <button type="button" class="bd-eg-btn" id="vlByeBtn"
+                    style="margin-top:6px;background:rgba(255,204,0,0.1);border-color:rgba(255,204,0,0.35);color:#ffcc00;"
+                    onclick="openByeModal('vl')">BYE</button>
             </div>
             <div class="panel-media-box"
                 style="display:flex;flex-direction:column;gap:10px;padding:14px;background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.12);border-radius:8px;margin:20px 0 12px 0;width:100%;box-sizing:border-box;">
@@ -1700,6 +1711,9 @@
                 </div>
                 <button class="act-btn mn" style="width:100%;margin-top:6px;" onclick="opMdCourt('th')">Man</button>
                 <button class="bd-eg-btn" id="thEgBtn" onclick="instEndSetCourt('th')">End Set</button>
+                <button type="button" class="bd-eg-btn" id="thByeBtn"
+                    style="margin-top:6px;background:rgba(255,204,0,0.1);border-color:rgba(255,204,0,0.35);color:#ffcc00;"
+                    onclick="openByeModal('th')">BYE</button>
             </div>
             <div class="panel-media-box"
                 style="display:flex;flex-direction:column;gap:10px;padding:14px;background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.12);border-radius:8px;margin:20px 0 12px 0;width:100%;box-sizing:border-box;">
@@ -1870,6 +1884,41 @@
             </div>
             <div class="md-acts"><button class="md-btn cc" onclick="clMdCourt()">Cancel</button><button
                     class="md-btn ap" onclick="svMdCourt()">Apply</button></div>
+        </div>
+    </div>
+    <div class="md-ov" id="byeMd" style="z-index:1150;">
+        <div class="md-bx">
+            <div class="md-ttl" style="color:#ffcc00;">Record Match BYE</div>
+            <label class="md-lbl">BYE Given By (Losing Team)</label>
+            <div class="sel-wp" style="margin-bottom:12px;">
+                <select id="byeGiverSel" onchange="onByeGiverChange()"></select>
+            </div>
+            <label class="md-lbl">BYE Received By (Winning Team)</label>
+            <div id="byeReceiverBox"
+                style="background:#13151a;border:1px solid #1f232e;color:#00ffcc;padding:10px;border-radius:6px;font-size:0.95rem;font-weight:800;text-align:center;margin-bottom:10px;">
+                --
+            </div>
+            <div id="byePreviewLine"
+                style="font-size:0.78rem;font-weight:700;color:#a0aec0;text-align:center;margin-bottom:14px;"></div>
+            <div class="md-acts">
+                <button class="md-btn cc" onclick="closeByeModal()">Cancel</button>
+                <button class="md-btn ap" style="background:#ffcc00;color:#0d0e12;" onclick="applyBye()">Apply BYE</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="md-ov" id="delConfirmMd" style="z-index:1200;">
+        <div class="md-bx">
+            <div class="md-ttl" style="color:#ef4444;">Delete Match</div>
+            <div id="delConfirmMsg"
+                style="font-size:0.85rem;font-weight:700;color:#e2e8f0;text-align:center;margin-bottom:16px;line-height:1.4;">
+                Permanently delete this match from the database?
+            </div>
+            <div class="md-acts">
+                <button type="button" class="md-btn cc" id="delCancelBtn" onclick="closeDelConfirmModal()">Cancel</button>
+                <button type="button" class="md-btn ap" id="delConfirmBtn"
+                    style="background:#ef4444;color:#ffffff;" onclick="confirmDeleteMatchArchive()">Delete</button>
+            </div>
         </div>
     </div>
 
@@ -2111,6 +2160,7 @@
                 if (tossDecSel) { tossDecSel.selectedIndex = 0; tossDecSel.disabled = true; tossDecSel.style.opacity = '0.5'; }
                 document.getElementById('sbCard').style.display = 'none';
                 document.getElementById('ctrlCont').style.display = 'none';
+                document.getElementById('crByeBtn').style.display = 'none';
                 document.getElementById('lvBtn').style.display = 'none';
             } else if (sport === 'bb') {
                 populateTeamDropdown('bbT1Sel', gender);
@@ -2150,7 +2200,7 @@
             'SHO-B': ['KRISHNA CHAITANYA', 'RAIYAN', 'ROHAN', 'VARSHIT', 'SRIKAR', 'LIKHITH', 'PRASANTH']
         };
         const basketballRostersGirls = {
-            'ABH-G': ['NIKITHA', 'LAVANYA', 'YAASMEEN', 'ASRITHA', 'MONIKA', 'NEERAJA', 'SRIYANTHI', 'HEMA'],
+            'ABH-G': ['NIKITHA', 'LAVANYA', 'YAASMEEN', 'ASRITHA', 'MONIKA', 'NEERAJA', 'SRIYANTHI', 'NEHA SRI'],
             'VYV-G': ['ADITI', 'SUSHMITHA', 'VINUSHA', 'KANISHKA', 'HARIKA', 'CHANDANA', 'SANGYA', 'KUNDANIKA', 'KHUSHI'],
             'ADH-G': ['GAYATRI', 'KUMKUM', 'NEHA', 'PUJITHA.A', 'DHANYATHA', 'SPANDANA', 'HEMASREE'],
             'PRJ-G': ['PAVANI', 'YOGESWARI', 'SIRISHA', 'JAHNAVI', 'HIMA BINDU', 'BHARGAVI', 'LIANA', 'RACHANA', 'PUJITHA', 'AASRITHA'],
@@ -2242,11 +2292,11 @@
         function initMatchState() {
             st = {
                 sport: activeSport, id: Date.now(),
-                crick: { t1: { k: '', r: 0, w: 0, b: 0 }, t2: { k: '', r: 0, w: 0, b: 0 }, inn: 1, maxOvers: 10, lv: false, fn: false, uploadedImages: [], matchType: 'league' },
-                bball: { t1: { k: '', s: 0, p: {} }, t2: { k: '', s: 0, p: {} }, pd: '1st Quarter', lv: false, fn: false, uploadedImages: [], matchType: 'league' },
-                badmin: { t1: { k: '', p: '' }, t2: { k: '', p: '' }, sets: [[0, 0]], cg: 0, w1: 0, w2: 0, singleSet: false, lv: false, fn: false, uploadedImages: [], matchType: 'league' },
-                vl: { t1: { k: '' }, t2: { k: '' }, sets: [[0, 0]], cg: 0, w1: 0, w2: 0, lv: false, fn: false, uploadedImages: [], matchType: 'league' },
-                th: { t1: { k: '' }, t2: { k: '' }, sets: [[0, 0]], cg: 0, w1: 0, w2: 0, lv: false, fn: false, uploadedImages: [], matchType: 'league' }
+                crick: { t1: { k: '', r: 0, w: 0, b: 0 }, t2: { k: '', r: 0, w: 0, b: 0 }, inn: 1, maxOvers: 10, lv: false, fn: false, bye: false, byeGivenBy: '', byeGivenTo: '', uploadedImages: [], matchType: 'league' },
+                bball: { t1: { k: '', s: 0, p: {} }, t2: { k: '', s: 0, p: {} }, pd: '1st Quarter', lv: false, fn: false, bye: false, byeGivenBy: '', byeGivenTo: '', uploadedImages: [], matchType: 'league' },
+                badmin: { t1: { k: '', p: '' }, t2: { k: '', p: '' }, sets: [[0, 0]], cg: 0, w1: 0, w2: 0, singleSet: false, lv: false, fn: false, bye: false, byeGivenBy: '', byeGivenTo: '', uploadedImages: [], matchType: 'league' },
+                vl: { t1: { k: '' }, t2: { k: '' }, sets: [[0, 0]], cg: 0, w1: 0, w2: 0, lv: false, fn: false, bye: false, byeGivenBy: '', byeGivenTo: '', uploadedImages: [], matchType: 'league' },
+                th: { t1: { k: '' }, t2: { k: '' }, sets: [[0, 0]], cg: 0, w1: 0, w2: 0, lv: false, fn: false, bye: false, byeGivenBy: '', byeGivenTo: '', uploadedImages: [], matchType: 'league' }
             };
         }
         initMatchState();
@@ -2326,8 +2376,11 @@
                     matchType: matchData.matchType || 'league',
                     createdAt,
                     lastUpdated: new Date().toISOString(),
-                    status: matchData.lv ? 'LIVE' : '',
+                    status: matchData.lv ? 'LIVE' : (matchData.fn ? 'FINAL' : ''),
                     fn: matchData.fn || false,
+                    bye: matchData.bye || false,
+                    byeGivenBy: matchData.byeGivenBy || '',
+                    byeGivenTo: matchData.byeGivenTo || '',
                     team1: matchData.t1?.k || '',
                     team2: matchData.t2?.k || '',
                     team1Logo: logos[matchData.t1?.k] || '',
@@ -2376,6 +2429,96 @@
                 console.error("Firebase Save Error:", err);
             }
         }
+        // ─── BYE POPUP HANDLER ──────────────────────────────────────────────────
+        let byeTargetSport = null;
+        let byeTeamPair = ['', ''];
+
+        window.openByeModal = function (sportKey) {
+            let t1 = '', t2 = '';
+            if (sportKey === 'crick') { t1 = el('t1Sel').value; t2 = el('t2Sel').value; }
+            else if (sportKey === 'bball') { t1 = el('bbT1Sel').value; t2 = el('bbT2Sel').value; }
+            else if (sportKey === 'badmin') { t1 = el('bdT1Sel').value; t2 = el('bdT2Sel').value; }
+            else if (sportKey === 'vl') { t1 = el('vlT1Sel').value; t2 = el('vlT2Sel').value; }
+            else if (sportKey === 'th') { t1 = el('thT1Sel').value; t2 = el('thT2Sel').value; }
+
+            if (!t1 || !t2) { alert('Please select both teams first.'); return; }
+            if (t1 === t2) { alert('BYE requires two different teams.'); return; }
+
+            byeTargetSport = sportKey;
+            byeTeamPair = [t1, t2];
+
+            const giverSel = el('byeGiverSel');
+            giverSel.innerHTML = '';
+            giverSel.options[0] = new Option(t1, t1);
+            giverSel.options[1] = new Option(t2, t2);
+            onByeGiverChange();
+            el('byeMd').style.display = 'flex';
+        };
+
+        window.closeByeModal = function () {
+            el('byeMd').style.display = 'none';
+            byeTargetSport = null;
+        };
+
+        window.onByeGiverChange = function () {
+            const giver = el('byeGiverSel').value;
+            const receiver = (giver === byeTeamPair[0]) ? byeTeamPair[1] : byeTeamPair[0];
+            el('byeReceiverBox').textContent = receiver;
+            el('byePreviewLine').textContent = `${giver} gave BYE to ${receiver}`;
+        };
+
+        window.applyBye = async function () {
+            if (!byeTargetSport) return;
+            const sportKey = byeTargetSport;
+            const s = st[sportKey];
+            const t1 = byeTeamPair[0];
+            const t2 = byeTeamPair[1];
+            const giver = el('byeGiverSel').value;
+            const receiver = (giver === t1) ? t2 : t1;
+
+            s.t1.k = t1;
+            s.t2.k = t2;
+            if (!s.currentMatchId) s.currentMatchId = buildMatchId(sportKey, t1, t2);
+
+            if (sportKey === 'crick') {
+                s.t1.r = 0; s.t1.w = 0; s.t1.b = 0;
+                s.t2.r = 0; s.t2.w = 0; s.t2.b = 0;
+                s.inn = 1; s.toss = ''; s.tossDecision = '';
+                el('t1Lbl').textContent = teamLabel(t1); el('t2Lbl').textContent = teamLabel(t2);
+                el('t1Lg').src = logos[t1] || ''; el('t1Lg').style.display = 'inline-block';
+                el('t2Lg').src = logos[t2] || ''; el('t2Lg').style.display = 'inline-block';
+                el('sbCard').style.display = 'flex';
+                el('ctrlCont').style.display = 'grid';
+                el('crByeBtn').style.display = 'none';
+            } else if (sportKey === 'bball') {
+                s.t1.s = 0; s.t2.s = 0; s.t1.p = {}; s.t2.p = {};
+                s.pd = 'Full Time';
+            } else {
+                s.sets = [[0, 0]];
+                s.cg = 0; s.w1 = 0; s.w2 = 0;
+            }
+
+            s.bye = true;
+            s.byeGivenBy = giver;
+            s.byeGivenTo = receiver;
+            s.fn = true;
+            s.lv = false;
+            s._isFresh = false;
+
+            const folderMap = { crick: 'cricket', bball: 'basketball', badmin: 'badminton', vl: 'volleyball', th: 'throwball' };
+            const sportFolder = folderMap[sportKey];
+
+            updUI();
+            saveToStorage();
+            await saveMatchToFirebase(s.currentMatchId, JSON.parse(JSON.stringify(s)), false);
+            try {
+                await set(ref(db, `matches/${sportFolder}/current`), null);
+                syncLiveToCloudflare(sportFolder, "clear");
+            } catch (e) {}
+
+            closeByeModal();
+            alert(`BYE recorded: ${giver} gave BYE to ${receiver}`);
+        };
 
         // ─── NAV ──────────────────────────────────────────────────────────────────
         window.nav = function (p) {
@@ -2476,6 +2619,7 @@
             el('t2Lg').src = logos[batSecond]; el('t2Lg').style.display = 'inline-block';
             el('sbCard').style.display = 'flex';
             el('ctrlCont').style.display = 'grid';
+            el('crByeBtn').style.display = s.fn ? 'none' : 'block';
             el('lvBtn').style.display = 'flex';
             updUI(); saveToStorage();
         }
@@ -2511,9 +2655,12 @@
                 tossDecSel.selectedIndex = 0;
                 tossDecSel.disabled = true; tossDecSel.style.opacity = "0.5";
                 el('sbCard').style.display = 'none'; el('ctrlCont').style.display = 'none';
+                el('crByeBtn').style.display = 'none';
                 el('lvBtn').style.display = 'none';
                 return;
             }
+
+            el('crByeBtn').style.display = st.crick.fn ? 'none' : 'block';
 
             let toss = tossSel.value;
             let dec = tossDecSel.value;
@@ -3093,6 +3240,7 @@
                 let bd = el('cardSt'); bd.className = 'badge';
                 if (c.fn) { bd.textContent = 'FINISHED'; bd.classList.add('st-fn'); el('ctrlCont').classList.add('m-ov'); }
                 else { el('ctrlCont').classList.remove('m-ov'); if (c.lv) { bd.textContent = 'LIVE'; bd.classList.add('st-lv'); } else bd.textContent = ''; }
+                if (el('crByeBtn')) el('crByeBtn').style.display = (!c.fn && c.t1.k && c.t2.k) ? 'block' : 'none';
                 el('lvBtn').classList.toggle('is-live', c.lv);
             }
 
@@ -3152,19 +3300,60 @@
         }
 
         // ─── DELETE ───────────────────────────────────────────────────────────────
-        window.deleteMatchArchive = function (dbFolder, matchId) {
-            if (!confirm(`Permanently delete this match from the database?`)) return;
-            set(ref(db, `matches_archive/${dbFolder}/${matchId}`), null)
-                .then(() => {
-                    return get(ref(db, `matches/${dbFolder}/current/matchId`)).then(snap => {
-                        if (snap.exists() && snap.val() === matchId) {
-                            syncLiveToCloudflare(dbFolder, "clear");
-                            return set(ref(db, `matches/${dbFolder}/current`), null);
-                        }
-                    });
-                })
-                .then(() => { alert("Match deleted."); window.renderHistory(); })
-                .catch(e => alert("Error deleting: " + e.message));
+        let pendingDeleteTarget = null;
+
+        window.deleteMatchArchive = function (dbFolder, matchId, labelText = '') {
+            pendingDeleteTarget = { dbFolder, matchId };
+            const msgEl = el('delConfirmMsg');
+            if (msgEl) {
+                msgEl.textContent = labelText
+                    ? `Permanently delete "${labelText}" from the database?`
+                    : 'Permanently delete this match from the database?';
+            }
+            const btn = el('delConfirmBtn');
+            if (btn) { btn.disabled = false; btn.textContent = 'Delete'; }
+            el('delConfirmMd').style.display = 'flex';
+        };
+
+        window.closeDelConfirmModal = function () {
+            el('delConfirmMd').style.display = 'none';
+            pendingDeleteTarget = null;
+        };
+
+        window.confirmDeleteMatchArchive = async function () {
+            if (!pendingDeleteTarget) return;
+            const { dbFolder, matchId } = pendingDeleteTarget;
+            const btn = el('delConfirmBtn');
+            if (btn) { btn.disabled = true; btn.textContent = 'Deleting...'; }
+
+            try {
+                await set(ref(db, `matches_archive/${dbFolder}/${matchId}`), null);
+
+                try {
+                    const snap = await get(ref(db, `matches/${dbFolder}/current/matchId`));
+                    if (snap.exists() && snap.val() === matchId) {
+                        syncLiveToCloudflare(dbFolder, "clear");
+                        await set(ref(db, `matches/${dbFolder}/current`), null);
+                    }
+                } catch (liveErr) {
+                    console.warn("Live cleanup skipped:", liveErr);
+                }
+
+                // Remove stale match from localStorage caches as well
+                try {
+                    const ph = JSON.parse(localStorage.getItem('portal_hist') || '[]')
+                        .filter(m => !(m && m[activeSport]?.currentMatchId === matchId) && !Object.values(m || {}).some(v => v && v.currentMatchId === matchId));
+                    localStorage.setItem('portal_hist', JSON.stringify(ph));
+                    completedResults = completedResults.filter(m => m && m.currentMatchId !== matchId);
+                    localStorage.setItem('tournamentResults', JSON.stringify(completedResults));
+                } catch (lsErr) {}
+
+                closeDelConfirmModal();
+                window.renderHistory();
+            } catch (e) {
+                if (btn) { btn.disabled = false; btn.textContent = 'Delete'; }
+                alert("Error deleting: " + e.message);
+            }
         };
 
         // ─── RESET TO HOME ────────────────────────────────────────────────────────
@@ -3232,6 +3421,7 @@
                 resetEl('bbT1Lbl', 'TEAM 1'); resetEl('bbT2Lbl', 'TEAM 2');
                 if (el('scorecardLink')) { el('scorecardLink').value = ''; el('scorecardLink').disabled = false; }
 
+                if (el('crByeBtn')) el('crByeBtn').style.display = 'none';
                 ['sbCard', 'bbSbCard', 'bdSbCard', 'vlSbCard', 'thSbCard'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
                 ['ctrlCont', 'bbCtrlCont', 'bdCtrlCont', 'vlCtrlCont', 'thCtrlCont'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
                 ['lvBtn', 'bbLvBtn', 'bdLvBtn', 'vlLvBtn', 'thLvBtn'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
@@ -3432,6 +3622,9 @@
                 st[sportKey].t2.k = rec.team2 || '';
                 st[sportKey].lv = false;
                 st[sportKey].fn = rec.fn === true || rec.status === 'FINAL';
+                st[sportKey].bye = rec.bye === true;
+                st[sportKey].byeGivenBy = rec.byeGivenBy || '';
+                st[sportKey].byeGivenTo = rec.byeGivenTo || '';
                 st[sportKey].currentMatchId = matchId;
                 st[sportKey]._isFresh = false;
                 st[sportKey].uploadedImages = rec.uploadedImages || [];
@@ -3615,7 +3808,9 @@
                         : `<span style="font-size:0.6rem;background:rgba(237,100,166,0.15);border:1px solid rgba(237,100,166,0.3);color:#ed64a6;padding:1px 5px;border-radius:4px;margin-left:4px;">♀ Girls</span>`;
 
                     let scoreLine = '';
-                    if (rec.resultOnly) {
+                    if (rec.bye) {
+                        scoreLine = `BYE · ${rec.byeGivenBy || '?'} gave BYE to ${rec.byeGivenTo || '?'}`;
+                    } else if (rec.resultOnly) {
                         scoreLine = `${rec.team1Score ?? 0} — ${rec.team2Score ?? 0}`;
                         if (rec.sets && rec.sets.length) scoreLine += ' (' + rec.sets.map(s => `${s[0]}-${s[1]}`).join(', ') + ')';
                         if (rec.remarks) scoreLine += ` · ${rec.remarks}`;
@@ -3661,10 +3856,18 @@
                         ${timeStr ? `<div style="font-size:0.68rem;color:#4a5568;margin-top:1px;">${timeStr}</div>` : ''}
                     </div>
                     <div style="display:flex;gap:6px;flex-shrink:0;">
-                        <button onclick="editMatchFromHistory('${sportFolder}','${matchId}')"
+                        <button type="button" class="hist-edit-btn"
                             style="background:rgba(66,153,225,0.1);border:1px solid rgba(66,153,225,0.3);color:#4299e1;font-size:0.7rem;font-weight:700;padding:6px 10px;border-radius:6px;cursor:pointer;">Edit</button>
-                        <button onclick="deleteMatchArchive('${sportFolder}','${matchId}')" class="hist-del-btn">Del</button>
+                        <button type="button" class="hist-del-btn">Del</button>
                     </div>`;
+                    item.querySelector('.hist-edit-btn').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        window.editMatchFromHistory(sportFolder, matchId);
+                    });
+                    item.querySelector('.hist-del-btn').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        window.deleteMatchArchive(sportFolder, matchId, `${sportFolder.replace('_', ' ').toUpperCase()} · ${t1} vs ${t2}`);
+                    });
                     histBox.appendChild(item);
                 });
             }).catch(err => {
