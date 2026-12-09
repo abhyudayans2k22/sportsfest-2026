@@ -5584,196 +5584,7 @@ body.perf-mode .page-refresh-btn {
 #appLoader .ld-sil  { filter: brightness(0); }                                   /* full black silhouette */
 #appLoader .ld-fill { clip-path: inset(100% 0 0 0); -webkit-clip-path: inset(100% 0 0 0); }  /* real logo, revealed bottom to top */
 
-        /* ============================================================
-           LOW-END NAV ROW (Live + Fixtures side by side)
-        ============================================================ */
-        body.perf-mode .perf-nav-row {
-            display: flex;
-            flex-direction: row;
-            gap: 8px;
-            flex: 1 1 0;
-            min-height: 0;
-            width: 100%;
-        }
-
-        body.perf-mode .perf-nav-row .perf-nav-box {
-            width: auto;
-            height: 100%;
-        }
-
-        /* ============================================================
-           FIXTURES PAGE STYLES
-        ============================================================ */
-        #fixtures {
-            background: #000000;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
-
-        #fixtures * {
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-
-        #fixtures *::-webkit-scrollbar {
-            display: none !important;
-            width: 0 !important;
-            height: 0 !important;
-        }
-
-        #fixtures .fixtures-head {
-            flex: 0 0 auto;
-            width: 100%;
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 15px 20px 6px 20px;
-            z-index: 5;
-        }
-
-        #fixtures .fixtures-big-title {
-            font-family: 'Archivo', 'Arial Black', Impact, sans-serif;
-            font-style: italic;
-            font-weight: 900;
-            font-stretch: 125%;
-            font-size: clamp(22px, 6.8vw, 44px);
-            letter-spacing: -0.02em;
-            line-height: 0.88;
-            color: #e9e6d6;
-            text-transform: uppercase;
-            text-align: left;
-            white-space: nowrap;
-            min-height: 59px;
-            display: flex;
-            align-items: center;
-            transform: skewX(-3deg);
-            transform-origin: left center;
-            user-select: none;
-            pointer-events: none;
-        }
-
-        #fixtures .fx-date-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 46px;
-            margin-top: 12px;
-            padding: 0 6px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            -webkit-backdrop-filter: blur(18px) saturate(140%);
-            backdrop-filter: blur(18px) saturate(140%);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-        }
-
-        body.perf-mode #fixtures .fx-date-bar {
-            -webkit-backdrop-filter: none !important;
-            backdrop-filter: none !important;
-            background: rgba(255, 255, 255, 0.09);
-        }
-
-        #fixtures .fx-date-btn {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: none;
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            touch-action: manipulation;
-            transition: opacity 0.2s ease, transform 0.12s ease, background 0.2s ease;
-        }
-
-        #fixtures .fx-date-btn:active {
-            transform: scale(0.9);
-            background: rgba(255, 255, 255, 0.24);
-        }
-
-        #fixtures .fx-date-btn:disabled {
-            opacity: 0.24;
-            pointer-events: none;
-        }
-
-        #fixtures .fx-date-btn svg {
-            width: 18px;
-            height: 18px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2.4;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        #fixtures .fx-date-label {
-            font-family: 'Oswald', 'Impact', 'Arial Narrow', sans-serif;
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #ffffff;
-            user-select: none;
-        }
-
-        #fixtures .fixtures-scroll {
-            position: relative;
-            flex: 1 1 0;
-            min-height: 0;
-            width: 100%;
-            overflow-y: auto;
-            overflow-x: hidden;
-            -webkit-overflow-scrolling: touch;
-            padding: 12px 20px 20px 20px;
-        }
-
-        #fixtures .fx-stack-list {
-            width: 100%;
-            max-width: 560px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            padding-bottom: 24px;
-        }
-
-        #fixtures .fx-photo-card {
-            position: -webkit-sticky;
-            position: sticky;
-            top: calc(8px + var(--fx-idx, 0) * 26px);
-            z-index: calc(var(--fx-idx, 0) + 1);
-            width: 100%;
-            border-radius: 22px;
-            overflow: hidden;
-            background: #0d0d10;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.85), 0 18px 40px rgba(0, 0, 0, 0.75);
-            transform-origin: center top;
-            will-change: transform, filter;
-        }
-
-        #fixtures .fx-photo-card img {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-        }
-
-        #fixtures .fx-empty-msg {
-            text-align: center;
-            margin-top: 90px;
-            font-size: 14px;
-            font-weight: 500;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.32);
-        }
+        
     </style>
 
     <script defer src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
@@ -5969,7 +5780,7 @@ body.perf-mode .page-refresh-btn {
         // Android is included even in full mode, because the speed test can switch it to perf mode later.
         var needNav = perf || /Android/i.test(navigator.userAgent);
         if (needNav) {
-            ['background/HOME.jpg', 'background/LIVE.jpg', 'background/FIXTURE.jpg',
+            ['background/HOME.jpg', 'background/LIVE.jpg',
              'background/RESULT.jpg', 'background/STANDINGS.jpg',
              'background/TEAMS.jpg', 'background/GALLERY.jpg'
             ].forEach(function (p) { addImg(p, 1, true); });
@@ -6157,37 +5968,31 @@ body.perf-mode .page-refresh-btn {
             <ul class="menu-list">
                 <li class="menu-item active-link" data-target="home" data-index="0">Home</li>
                 <li class="menu-item" data-target="live" data-index="1">Live</li>
-                <li class="menu-item" data-target="fixtures" data-index="2">Fixtures</li>
-                <li class="menu-item" data-target="results" data-index="3">Results</li>
-                <li class="menu-item" data-target="standings" data-index="4">Standings</li>
-                <li class="menu-item" data-target="teams" data-index="5">Teams</li>
-                <li class="menu-item" data-target="gallery" data-index="6">Gallery</li>
+                <li class="menu-item" data-target="results" data-index="2">Results</li>
+                <li class="menu-item" data-target="standings" data-index="3">Standings</li>
+                <li class="menu-item" data-target="teams" data-index="4">Teams</li>
+                <li class="menu-item" data-target="gallery" data-index="5">Gallery</li>
             </ul>
         </nav>
 
-                <!-- ── LOW-END MODE navigation (circular reveal). Not visible in normal mode ── -->
+        <!-- ── LOW-END MODE navigation (circular reveal). Not visible in normal mode ── -->
         <div class="perf-nav" id="perfNav">
             <button type="button" class="perf-nav-box active" data-index="0" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/HOME.jpg');">
                 <span class="perf-nav-label">Home</span>
             </button>
-            <div class="perf-nav-row">
-                <button type="button" class="perf-nav-box" data-index="1" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/LIVE.jpg');">
-                    <span class="perf-nav-label">Live</span>
-                </button>
-                <button type="button" class="perf-nav-box" data-index="2" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/FIXTURE.jpg');">
-                    <span class="perf-nav-label">Fixtures</span>
-                </button>
-            </div>
-            <button type="button" class="perf-nav-box" data-index="3" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/RESULT.jpg');">
+            <button type="button" class="perf-nav-box" data-index="1" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/LIVE.jpg');">
+                <span class="perf-nav-label">Live</span>
+            </button>
+            <button type="button" class="perf-nav-box" data-index="2" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/RESULT.jpg');">
                 <span class="perf-nav-label">Results</span>
             </button>
-            <button type="button" class="perf-nav-box" data-index="4" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/STANDINGS.jpg');">
+            <button type="button" class="perf-nav-box" data-index="3" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/STANDINGS.jpg');">
                 <span class="perf-nav-label">Standings</span>
             </button>
-            <button type="button" class="perf-nav-box" data-index="5" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/TEAMS.jpg');">
+            <button type="button" class="perf-nav-box" data-index="4" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/TEAMS.jpg');">
                 <span class="perf-nav-label">Teams</span>
             </button>
-            <button type="button" class="perf-nav-box" data-index="6" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/GALLERY.jpg');">
+            <button type="button" class="perf-nav-box" data-index="5" style="--nav-img: url('https://cdn.jsdelivr.net/gh/abhyudayans2k22/sportsfest-2026@main/assets/background/GALLERY.jpg');">
                 <span class="perf-nav-label">Gallery</span>
             </button>
         </div>
@@ -6743,29 +6548,7 @@ body.perf-mode .page-refresh-btn {
 
                 </section><!-- /live -->
 
-                <!-- ================================================
-                     PAGE 2 — FIXTURES
-                ================================================ -->
-                <section class="page-view" id="fixtures">
-                    <div class="fixtures-head">
-                        <h1 class="fixtures-big-title">FIXTURES</h1>
-                        <div class="fx-date-bar">
-                            <button type="button" class="fx-date-btn" id="fxPrevDateBtn" aria-label="Previous date">
-                                <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
-                            </button>
-                            <span class="fx-date-label" id="fxDateLabel">4th Dec</span>
-                            <button type="button" class="fx-date-btn" id="fxNextDateBtn" aria-label="Next date">
-                                <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="fixtures-scroll" id="fixturesScroll">
-                        <div class="fx-stack-list" id="fixturesStackList">
-                            <div class="fx-empty-msg">Loading fixtures...</div>
-                        </div>
-                    </div>
-                </section><!-- /fixtures -->
+                
 
                 <!-- ================================================
                      PAGE 3 — INTEGRATED RESULTS
@@ -7109,7 +6892,7 @@ body.perf-mode .page-refresh-btn {
 
             const pageTitleLabel = document.getElementById('pageTitleLabel');
             if (pageTitleLabel) {
-                const titles = ['', '', '', '', '', '', 'Gallery'];
+                const titles = ['', '', '', '', '', 'Gallery'];
                 const title = titles[targetIndex] || '';
                 pageTitleLabel.textContent = title;
                 if (title) {
@@ -7151,14 +6934,14 @@ body.perf-mode .page-refresh-btn {
                 appWrapper.classList.remove('menu-open');
             }
 
-            if (targetIndex === 5) {
+            if (targetIndex === 4) {
                 window.dispatchEvent(new Event('resize'));
                 if (typeof window.resetTeamsIntro === 'function') {
                     window.resetTeamsIntro();
                 }
             }
 
-            if (targetIndex === 4) {
+            if (targetIndex === 3) {
                 setTimeout(() => {
                     if (typeof window.centerStandingsOnTitle === 'function') {
                         window.centerStandingsOnTitle();
@@ -7166,7 +6949,7 @@ body.perf-mode .page-refresh-btn {
                 }, 50);
             }
 
-            if (targetIndex === 6) {
+            if (targetIndex === 5) {
                 if (typeof window.startGalleryIntro === 'function') {
                     window.startGalleryIntro();
                 }
@@ -7874,7 +7657,7 @@ body.perf-mode .page-refresh-btn {
 
             // Also check for new uploads when navigating back to the Gallery tab (30s cooldown)
             window.addEventListener('appPageChanged', async (e) => {
-                if (e.detail.index !== 6 || Date.now() - lastGalleryCheck < 30000) return;
+                if (e.detail.index !== 5 || Date.now() - lastGalleryCheck < 30000) return;
                 lastGalleryCheck = Date.now();
                 try {
                     const files = await getFileList();
@@ -8453,7 +8236,7 @@ body.perf-mode .page-refresh-btn {
     /* when you leave the Teams page, reset it after the page-slide finished */
     let leftAt = 0;
     setInterval(() => {
-        const here = (typeof currentIndex === 'undefined') ? true : currentIndex === 5;
+        const here = (typeof currentIndex === 'undefined') ? true : currentIndex === 4;
         if (here) { leftAt = 0; return; }
         if (!leftAt) { leftAt = Date.now(); return; }
         if (Date.now() - leftAt > 1700 && (jerseyTop || rosterOpen)) resetHub();
@@ -8703,12 +8486,24 @@ body.perf-mode .page-refresh-btn {
             el('team1TossCoin').style.display = (toss === t1) ? 'inline-block' : 'none';
             el('team2TossCoin').style.display = (toss === t2) ? 'inline-block' : 'none';
             setStatusBadge('cricketStatusBadge', rec.status);
-            const maxBalls = 60, maxWkts = 10;
+            const rawOversLimit = rec.totalOvers ?? rec.maxOvers ?? rec.oversLimit ?? rec.matchOvers ?? rec.overs ?? rec.oversPerInnings;
+            let maxBalls = 60;
+            if (rawOversLimit !== undefined && rawOversLimit !== null && String(rawOversLimit).trim() !== '') {
+                const sLim = String(rawOversLimit).trim();
+                const parsedBalls = sLim.includes('.') ? parseOvers(sLim) : Math.round((parseFloat(sLim) || 0) * 6);
+                if (parsedBalls > 0) maxBalls = parsedBalls;
+            } else if ((inn === 2 || isFinal) && s1.w < 10 && b1 > 0 && b1 % 6 === 0) {
+                // If no overs-limit field is saved in Firebase, use 1st-innings completed overs (e.g. 8.0 -> 48 balls)
+                maxBalls = b1;
+            }
+            const maxWkts = 10;
             let matchFinished = isFinal, winnerMsg = '';
             if (inn === 2) {
                 const target = s1.r + 1;
                 if (s2.r >= target) { matchFinished = true; const wl = maxWkts - s2.w; winnerMsg = `${t2} won by ${wl} wicket${wl !== 1 ? 's' : ''}`; }
-                else if (b2 >= maxBalls || s2.w >= maxWkts) { matchFinished = true; winnerMsg = s2.r < s1.r ? `${t1} won by ${s1.r - s2.r} run${(s1.r - s2.r) !== 1 ? 's' : ''}` : 'Match Tied!'; }
+                else if (isFinal || b2 >= maxBalls || s2.w >= maxWkts) { matchFinished = true; winnerMsg = s2.r < s1.r ? `${t1} won by ${s1.r - s2.r} run${(s1.r - s2.r) !== 1 ? 's' : ''}` : 'Match Tied!'; }
+            } else if (isFinal) {
+                winnerMsg = s1.r > s2.r ? `${t1} won!` : (s2.r > s1.r ? `${t2} won!` : 'Match Tied!');
             }
             const banner = el('cricketWinnerBanner');
             if (winnerMsg) { banner.textContent = winnerMsg; banner.classList.add('visible'); } else { banner.textContent = ''; banner.classList.remove('visible'); }
@@ -9420,7 +9215,7 @@ body.perf-mode .page-refresh-btn {
                 if (s2.r >= target) {
                     const wktsLeft = 10 - s2.w;
                     winnerMsg = `${t2} won by ${wktsLeft} wicket${wktsLeft !== 1 ? 's' : ''}`;
-                } else if (b2 >= 60 || s2.w >= 10) {
+                } else {
                     winnerMsg = s2.r < s1.r ? `${t1} won by ${s1.r - s2.r} run${(s1.r - s2.r) !== 1 ? 's' : ''}` : 'Match Tied!';
                 }
             } else {
@@ -10325,9 +10120,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
                         const inn = rec.innings || 1;
                         if (inn === 2) {
                             if (s2.r >= s1.r + 1) winnerTeam = t2;
-                            else if (b2 >= 60 || s2.w >= 10) {
-                                if (s2.r < s1.r) winnerTeam = t1;
-                            }
+                            else if (s2.r < s1.r) winnerTeam = t1;
                         } else {
                             winnerTeam = s1.r > s2.r ? t1 : (s2.r > s1.r ? t2 : null);
                         }
@@ -10607,10 +10400,10 @@ window.setResultsDefaultBg = function (on) {
         });
 
         window.addEventListener('appPageChanged', (e) => {
-            if (e.detail.index === 3 || e.detail.index === 4) {
+            if (e.detail.index === 2 || e.detail.index === 3) {
                 loadArchiveOnce(false);
             }
-            if (e.detail.index === 3) {
+            if (e.detail.index === 2) {
                 warmShareBackgrounds();
             }
         });
@@ -11328,7 +11121,7 @@ body.perf-mode #teams .tr-switch {
                     ['NITIN', 'NIKHIL'],
                     ['DINESH', 'POOJITH'],
                     ['ESHWAR', 'HAWA'],
-                    ['RAHUL', 'PRANAV'],
+                    ['RAHUL', 'BENDI'],
                     ['TARUN', 'ADITYA'],
                     ['VAMSI', 'DANNY']
                 ],
@@ -11802,244 +11595,6 @@ body.perf-mode #teams .tr-switch {
     if (enter) enter.addEventListener('click', () => { paintVisible(); setTimeout(paintVisible, 150); });
 })();
 </script>
-
-<!-- ============================================================
-         FIXTURES PAGE SCRIPT
-    ============================================================ -->
-    <script>
-    (function () {
-        const OWNER = 'abhyudayans2k22';
-        const REPO = 'sportsfest-2026';
-        const FOLDER = 'assets/fixtures';
-        const BRANCH = 'main';
-        const API_URL = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FOLDER}?ref=${BRANCH}`;
-        const CACHE_KEY = 'fixtures_file_cache_v1';
-        const VALID_EXT = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
-
-        const dateLabel = document.getElementById('fxDateLabel');
-        const prevBtn = document.getElementById('fxPrevDateBtn');
-        const nextBtn = document.getElementById('fxNextDateBtn');
-        const scrollEl = document.getElementById('fixturesScroll');
-        const listEl = document.getElementById('fixturesStackList');
-        if (!dateLabel || !prevBtn || !nextBtn || !scrollEl || !listEl) return;
-
-        let byDay = {};
-        let availableDays = [4];
-        let activeDay = 4;
-        let lastFetch = 0;
-        let stackTicking = false;
-
-        function formatDecDate(day) {
-            const m100 = day % 100;
-            let suf = 'th';
-            if (m100 < 11 || m100 > 13) {
-                if (day % 10 === 1) suf = 'st';
-                else if (day % 10 === 2) suf = 'nd';
-                else if (day % 10 === 3) suf = 'rd';
-            }
-            return `${day}${suf} Dec`;
-        }
-
-        function syncFixturesStackPadding() {
-            const cards = listEl.querySelectorAll('.fx-photo-card');
-            if (cards.length <= 1) {
-                listEl.style.paddingBottom = '24px';
-                return;
-            }
-            const lastCard = cards[cards.length - 1];
-            const lastIdx = Math.min(cards.length - 1, 5);
-            const lastTop = 8 + lastIdx * 26;
-            const usableH = Math.max(0, scrollEl.clientHeight - 20);
-            const needed = Math.max(24, Math.ceil(usableH - (lastTop + lastCard.offsetHeight)));
-            listEl.style.paddingBottom = needed + 'px';
-        }
-
-        function updateStackDepth() {
-            stackTicking = false;
-            const cards = Array.from(listEl.querySelectorAll('.fx-photo-card'));
-            if (!cards.length) return;
-
-            const baseTop = scrollEl.getBoundingClientRect().top;
-            const isPerf = document.body.classList.contains('perf-mode');
-
-            const pairCover = new Array(cards.length).fill(0);
-            for (let i = 0; i < cards.length - 1; i++) {
-                const cur = cards[i];
-                const next = cards[i + 1];
-                const curTop = cur.getBoundingClientRect().top - baseTop;
-                const nextTop = next.getBoundingClientRect().top - baseTop;
-                const restGap = (Math.min(i + 1, 5) - Math.min(i, 5)) * 26;
-                const startGap = Math.max(cur.offsetHeight * 0.75, restGap + 1);
-                pairCover[i] = Math.max(0, Math.min(1, 1 - (nextTop - curTop - restGap) / (startGap - restGap)));
-            }
-
-            let depth = 0;
-            for (let i = cards.length - 1; i >= 0; i--) {
-                if (i < cards.length - 1) depth += pairCover[i];
-                const cappedDepth = Math.min(depth, 4);
-                const sc = 1 - cappedDepth * 0.035;
-                cards[i].style.transform = `scale(${sc.toFixed(4)})`;
-                if (isPerf) {
-                    cards[i].style.filter = '';
-                } else {
-                    const br = 1 - Math.min(cappedDepth * 0.18, 0.55);
-                    cards[i].style.filter = `brightness(${br.toFixed(3)})`;
-                }
-            }
-        }
-
-        scrollEl.addEventListener('scroll', () => {
-            if (!stackTicking) {
-                stackTicking = true;
-                requestAnimationFrame(updateStackDepth);
-            }
-        }, { passive: true });
-
-        function renderDateBar() {
-            const idx = availableDays.indexOf(activeDay);
-            dateLabel.textContent = formatDecDate(activeDay);
-            prevBtn.disabled = idx <= 0;
-            nextBtn.disabled = idx === -1 || idx >= availableDays.length - 1;
-        }
-
-        function renderDayFixtures() {
-            renderDateBar();
-            const files = byDay[activeDay] || [];
-            scrollEl.scrollTop = 0;
-
-            if (!files.length) {
-                listEl.style.paddingBottom = '24px';
-                listEl.innerHTML = '<div class="fx-empty-msg">Dropping soon</div>';
-                return;
-            }
-
-            listEl.innerHTML = '';
-
-            files.forEach((file, idx) => {
-                const name = encodeURIComponent(file.name);
-                const cdnUrl = `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${FOLDER}/${name}`;
-                const rawUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}@${BRANCH}/${FOLDER}/${name}`;
-
-                const card = document.createElement('div');
-                card.className = 'fx-photo-card';
-                card.style.setProperty('--fx-idx', Math.min(idx, 5));
-
-                const img = document.createElement('img');
-                img.alt = `${formatDecDate(activeDay)} Fixture ${idx + 1}`;
-                img.draggable = false;
-                img.src = cdnUrl;
-                img.onerror = function () {
-                    if (this.src !== rawUrl) this.src = rawUrl;
-                };
-                img.onload = function () {
-                    syncFixturesStackPadding();
-                    requestAnimationFrame(updateStackDepth);
-                };
-
-                card.appendChild(img);
-                listEl.appendChild(card);
-            });
-
-            syncFixturesStackPadding();
-            requestAnimationFrame(updateStackDepth);
-        }
-
-        async function fetchFixtureFiles() {
-            let cached = null;
-            try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
-
-            try {
-                const res = await fetch(API_URL);
-                if (!res.ok) throw new Error('GitHub ' + res.status);
-                const data = await res.json();
-                const files = Array.isArray(data)
-                    ? data.filter(f => f && f.name).map(f => ({ name: f.name }))
-                    : [];
-                try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), files })); } catch (e) {}
-                return files;
-            } catch (err) {
-                if (cached && Array.isArray(cached.files)) return cached.files;
-                return [];
-            }
-        }
-
-        async function loadFixtures(force) {
-            const now = Date.now();
-            if (!force && now - lastFetch < 15000) return;
-            lastFetch = now;
-
-            const files = await fetchFixtureFiles();
-            const imageFiles = files.filter(file => {
-                const dot = file.name.lastIndexOf('.');
-                return dot > -1 && VALID_EXT.includes(file.name.substring(dot).toLowerCase());
-            });
-
-            // Ascending natural sort: 1 before 2 before 10, a before b
-            imageFiles.sort((a, b) =>
-                a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' })
-            );
-
-            byDay = {};
-            let maxDay = 4;
-            let hasAnyDated = false;
-
-            imageFiles.forEach(file => {
-                const m = file.name.match(/^(\d{2})/);
-                if (!m) return;
-                const d = parseInt(m[1], 10);
-                if (d < 4 || d > 31) return;
-                hasAnyDated = true;
-                if (d > maxDay) maxDay = d;
-                if (!byDay[d]) byDay[d] = [];
-                byDay[d].push(file);
-            });
-
-            availableDays = [];
-            const endDay = hasAnyDated ? maxDay : 4;
-            for (let d = 4; d <= endDay; d++) {
-                availableDays.push(d);
-            }
-
-            if (!availableDays.includes(activeDay)) {
-                activeDay = 4;
-            }
-            renderDayFixtures();
-        }
-
-        prevBtn.addEventListener('click', () => {
-            const idx = availableDays.indexOf(activeDay);
-            if (idx > 0) {
-                activeDay = availableDays[idx - 1];
-                renderDayFixtures();
-            }
-        });
-
-        nextBtn.addEventListener('click', () => {
-            const idx = availableDays.indexOf(activeDay);
-            if (idx > -1 && idx < availableDays.length - 1) {
-                activeDay = availableDays[idx + 1];
-                renderDayFixtures();
-            }
-        });
-
-        window.addEventListener('appPageChanged', (e) => {
-            if (e.detail.index === 2) {
-                loadFixtures(false);
-                requestAnimationFrame(() => {
-                    syncFixturesStackPadding();
-                    updateStackDepth();
-                });
-            }
-        });
-
-        window.addEventListener('resize', () => {
-            syncFixturesStackPadding();
-            requestAnimationFrame(updateStackDepth);
-        });
-
-        loadFixtures(true);
-    })();
-    </script>
 
 </body>
 
