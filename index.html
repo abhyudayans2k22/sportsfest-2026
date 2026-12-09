@@ -2446,7 +2446,7 @@
         #standings .intro-box,
         #standings .blue-spacer,
         #standings .standings-wrapper {
-            width: 92%;
+            width: 95%;
             max-width: 520px;
         }
 
@@ -2572,7 +2572,8 @@
 
         #standings .sport-box {
             background-color: #000000;
-            padding: 16px 14px 18px 14px;
+            padding: 14px clamp(8px, 3vw, 14px) 16px;
+            container-type: inline-size;
         }
 
         #standings .sport-header {
@@ -2611,14 +2612,14 @@
         #standings .sport-box[data-sport="cricket"] .param-row,
         #standings .sport-box[data-sport="cricket"] .team-row {
             display: grid;
-            grid-template-columns: 28px 1fr 36px 36px 39px 56px;
+            grid-template-columns: clamp(16px, 5.4cqw, 25px) 1fr clamp(24px, 8cqw, 36px) clamp(24px, 8cqw, 36px) clamp(28px, 9.2cqw, 40px) clamp(44px, 14.5cqw, 58px);
             align-items: center;
         }
 
         #standings .sport-box[data-sport="basketball"] .param-row,
         #standings .sport-box[data-sport="basketball"] .team-row {
             display: grid;
-            grid-template-columns: 28px 1fr 36px 36px 54px;
+            grid-template-columns: clamp(16px, 5.4cqw, 25px) 1fr clamp(24px, 8cqw, 36px) clamp(24px, 8cqw, 36px) clamp(42px, 14cqw, 56px);
             align-items: center;
         }
 
@@ -2627,20 +2628,20 @@
         #standings .sport-box[data-sport="throwball"] .param-row,
         #standings .sport-box[data-sport="throwball"] .team-row {
             display: grid;
-            grid-template-columns: 28px 1fr 36px 36px 39px 54px;
+            grid-template-columns: clamp(16px, 5.4cqw, 25px) 1fr clamp(24px, 8cqw, 36px) clamp(24px, 8cqw, 36px) clamp(28px, 9.2cqw, 40px) clamp(42px, 14cqw, 56px);
             align-items: center;
         }
 
         #standings .param-row {
-            padding: 3px 10px;
+            padding: 3px clamp(6px, 2.2cqw, 10px);
             margin-bottom: 8px;
         }
 
         #standings .param-row>* {
             color: rgba(255, 255, 255, 0.38);
             font-family: 'Oswald', 'Impact', 'Arial Narrow', sans-serif;
-            font-size: 12px;
-            letter-spacing: 0.08em;
+            font-size: clamp(10.5px, 3.2cqw, 12px);
+            letter-spacing: 0.06em;
             text-transform: uppercase;
         }
 
@@ -2701,7 +2702,7 @@
 
         #standings .team-row {
             border: 1.5px solid #ffffff;
-            padding: 9px 10px;
+            padding: 9px clamp(6px, 2.2cqw, 10px);
         }
 
         #standings .girls-grid .team-row {
@@ -2710,25 +2711,40 @@
 
         #standings .team-row .t-rank {
             color: #ffffff;
-            font-size: 16px;
+            font-size: clamp(13.5px, 4.75cqw, 16px);
             text-align: left;
         }
 
         #standings .team-row .t-name {
             color: #ffffff;
-            font-size: 16px;
-            letter-spacing: 0.03em;
+            font-size: clamp(13.5px, 4.75cqw, 16px);
+            letter-spacing: 0.02em;
             text-transform: uppercase;
             text-align: left;
             padding-right: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        #standings .team-row .t-name-txt {
             overflow: hidden;
             white-space: nowrap;
             text-overflow: ellipsis;
         }
 
+        #standings .st-trophy {
+            width: 0.95em;
+            height: 0.95em;
+            flex-shrink: 0;
+            display: inline-block;
+            filter: drop-shadow(0 0 6px rgba(245, 197, 24, 0.6));
+        }
+
         #standings .team-row .t-stat {
             color: #ffffff;
-            font-size: 16px;
+            font-size: clamp(13.5px, 4.75cqw, 16px);
             text-align: center;
         }
 
@@ -5128,14 +5144,38 @@ body.perf-mode #teams .th-roster { transition: none !important; }
             color: rgba(255, 255, 255, 0.35);
         }
 
+        .sp-bye-sub {
+            margin-top: calc(2.4 * var(--u));
+            text-align: center;
+            font-size: calc(2.15 * var(--u));
+            font-weight: 400;
+            letter-spacing: calc(0.18 * var(--u));
+            text-transform: uppercase;
+            color: rgba(var(--sp-fg-rgb, 255, 255, 255), 0.62);
+        }
+
         .sp-winner {
             margin-top: calc(3.5 * var(--u));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: calc(1 * var(--u));
             text-align: center;
             font-size: calc(3.1 * var(--u));
             font-weight: 500;
             letter-spacing: calc(0.22 * var(--u));
             text-transform: uppercase;
             color: #ffffff;
+        }
+
+        .sp-bye-sub + .sp-winner {
+            margin-top: calc(1.2 * var(--u));
+        }
+
+        .sp-winner svg {
+            width: calc(3.2 * var(--u));
+            height: calc(3.2 * var(--u));
+            flex-shrink: 0;
         }
 
         .sp-footer {
@@ -8881,8 +8921,16 @@ body.perf-mode .page-refresh-btn {
             return match && (match.fn === true || match.fn === "true" || match.status === "FINAL");
         }
 
+        const STANDINGS_TROPHY_SVG = `<svg class="st-trophy" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f5c518" d="M19 4h-2V3a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1H5a1 1 0 0 0-1 1v2.5c0 2.4 1.6 4.4 3.8 5A5.02 5.02 0 0 0 11 15.9V19H8.5a.5.5 0 0 0-.5.5V21h8v-1.5a.5.5 0 0 0-.5-.5H13v-3.1a5.02 5.02 0 0 0 3.2-3.4c2.2-.6 3.8-2.6 3.8-5V5a1 1 0 0 0-1-1zM5.5 7.5V5.5H7v5.2A3.5 3.5 0 0 1 5.5 7.5zm13 0A3.5 3.5 0 0 1 17 10.7V5.5h1.5v2z"/><path fill="#fff3b0" d="M9.2 4.5h1.6v6.2c0 1.1.3 2 .8 2.6-.9-.6-2.4-1.8-2.4-4V4.5z"/></svg>`;
+
+        function isFinalMatch(match) {
+            return match && (match.matchType === 'grand_final' || match.matchType === 'final');
+        }
+
         function computeCricket(matches, gender) {
             const table = buildTable('cricket');
+            let championCode = null;
+
             Object.values(matches).forEach(match => {
                 if (!isMatchFinished(match)) return;
                 if (match.gender && String(match.gender).toLowerCase() !== String(gender).toLowerCase()) return;
@@ -8893,6 +8941,26 @@ body.perf-mode .page-refresh-btn {
 
                 const t1runs = parseCricketRuns(match.team1Score);
                 const t2runs = parseCricketRuns(match.team2Score);
+
+                if (isFinalMatch(match)) {
+                    if (match.bye === true) {
+                        championCode = normalizeTeamCode(match.byeGivenTo);
+                    } else if (t1runs !== t2runs) {
+                        championCode = t1runs > t2runs ? t1 : t2;
+                    }
+                    return;
+                }
+
+                if (match.bye === true) {
+                    const winner = normalizeTeamCode(match.byeGivenTo);
+                    const loser = normalizeTeamCode(match.byeGivenBy);
+                    if (winner && loser && table[winner] && table[loser]) {
+                        table[winner].w++;
+                        table[loser].l++;
+                    }
+                    return;
+                }
+
                 const t1overs = parseOversDecimal(match.team1Overs);
                 const t2overs = parseOversDecimal(match.team2Overs);
 
@@ -8923,12 +8991,20 @@ body.perf-mode .page-refresh-btn {
                 const scoredRate = s.oversFaced > 0 ? (s.runsScored / s.oversFaced) : 0;
                 const concededRate = s.oversBowled > 0 ? (s.runsConceded / s.oversBowled) : 0;
                 const nrr = scoredRate - concededRate;
-                return { code, name: TEAMS[code].name, w: s.w, l: s.l, pts, nrr };
-            }).sort((a, b) => b.pts - a.pts || b.nrr - a.nrr);
+                return { code, name: TEAMS[code].name, w: s.w, l: s.l, pts, nrr, isChampion: code === championCode };
+            }).sort((a, b) => {
+                if (a.isChampion !== b.isChampion) return a.isChampion ? -1 : 1;
+                return b.pts - a.pts || b.nrr - a.nrr;
+            });
         }
 
         function computeBasketball(matches, gender) {
+            const activeCodes = String(gender).toLowerCase() === 'girls'
+                ? TEAM_CODES.filter(c => c !== 'SHO')
+                : TEAM_CODES;
             const table = buildTable('basketball');
+            let championCode = null;
+
             Object.values(matches).forEach(match => {
                 if (!isMatchFinished(match)) return;
                 if (match.gender && String(match.gender).toLowerCase() !== String(gender).toLowerCase()) return;
@@ -8939,6 +9015,25 @@ body.perf-mode .page-refresh-btn {
 
                 const t1score = Number(match.team1Score) || 0;
                 const t2score = Number(match.team2Score) || 0;
+
+                if (isFinalMatch(match)) {
+                    if (match.bye === true) {
+                        championCode = normalizeTeamCode(match.byeGivenTo);
+                    } else if (t1score !== t2score) {
+                        championCode = t1score > t2score ? t1 : t2;
+                    }
+                    return;
+                }
+
+                if (match.bye === true) {
+                    const winner = normalizeTeamCode(match.byeGivenTo);
+                    const loser = normalizeTeamCode(match.byeGivenBy);
+                    if (winner && loser && table[winner] && table[loser]) {
+                        table[winner].w++;
+                        table[loser].l++;
+                    }
+                    return;
+                }
 
                 table[t1].ptsFor += t1score;
                 table[t1].ptsAgainst += t2score;
@@ -8953,16 +9048,21 @@ body.perf-mode .page-refresh-btn {
                 table[loser].l++;
             });
 
-            return TEAM_CODES.map(code => {
+            return activeCodes.map(code => {
                 const s = table[code];
                 const pts = s.w * 2;
                 const diff = s.ptsFor - s.ptsAgainst;
-                return { code, name: TEAMS[code].name, w: s.w, l: s.l, pts, diff };
-            }).sort((a, b) => b.pts - a.pts || b.diff - a.diff);
+                return { code, name: TEAMS[code].name, w: s.w, l: s.l, pts, diff, isChampion: code === championCode };
+            }).sort((a, b) => {
+                if (a.isChampion !== b.isChampion) return a.isChampion ? -1 : 1;
+                return b.pts - a.pts || b.diff - a.diff;
+            });
         }
 
         function computeSets(matches, sport) {
             const table = buildTable(sport);
+            let championCode = null;
+
             Object.values(matches).forEach(match => {
                 if (!isMatchFinished(match)) return;
 
@@ -8995,6 +9095,25 @@ body.perf-mode .page-refresh-btn {
                     t2sets = parseInt(match.team2Score, 10) || 0;
                 }
 
+                if (isFinalMatch(match)) {
+                    if (match.bye === true) {
+                        championCode = normalizeTeamCode(match.byeGivenTo);
+                    } else if (t1sets !== t2sets) {
+                        championCode = t1sets > t2sets ? t1 : t2;
+                    }
+                    return;
+                }
+
+                if (match.bye === true) {
+                    const winner = normalizeTeamCode(match.byeGivenTo);
+                    const loser = normalizeTeamCode(match.byeGivenBy);
+                    if (winner && loser && table[winner] && table[loser]) {
+                        table[winner].w++;
+                        table[loser].l++;
+                    }
+                    return;
+                }
+
                 table[t1].setsWon += t1sets;
                 table[t1].setsLost += t2sets;
                 table[t1].ptsScored += t1rallyPts;
@@ -9013,9 +9132,6 @@ body.perf-mode .page-refresh-btn {
                 const winSets = t1Won ? t1sets : t2sets;
                 const loseSets = t1Won ? t2sets : t1sets;
 
-                // Official FIVB points system:
-                // Best of 3: 2-0 -> 3 / 0 pts | 2-1 -> 2 / 1 pts
-                // Best of 5: 3-0 or 3-1 -> 3 / 0 pts | 3-2 -> 2 / 1 pts
                 const isDecidingSet = (winSets === 2 && loseSets === 1) || (winSets >= 3 && loseSets >= winSets - 1);
                 const winPts = isDecidingSet ? 2 : 3;
                 const losePts = isDecidingSet ? 1 : 0;
@@ -9048,14 +9164,16 @@ body.perf-mode .page-refresh-btn {
                     setsLost: s.setsLost,
                     setRatio,
                     pointRatio,
-                    h2h: s.h2h
+                    h2h: s.h2h,
+                    isChampion: code === championCode
                 };
             }).sort((a, b) => {
-                if (b.w !== a.w) return b.w - a.w;                                   // 1. Matches Won (Victories)
-                if (b.pts !== a.pts) return b.pts - a.pts;                           // 2. FIVB Match Points
-                if (b.setRatio !== a.setRatio) return b.setRatio - a.setRatio;       // 3. Set Ratio (Won / Lost)
-                if (b.pointRatio !== a.pointRatio) return b.pointRatio - a.pointRatio; // 4. Points Ratio (Scored / Conceded)
-                return (b.h2h[a.code] || 0) - (a.h2h[b.code] || 0);                  // 5. Head-to-Head
+                if (a.isChampion !== b.isChampion) return a.isChampion ? -1 : 1;
+                if (b.w !== a.w) return b.w - a.w;
+                if (b.pts !== a.pts) return b.pts - a.pts;
+                if (b.setRatio !== a.setRatio) return b.setRatio - a.setRatio;
+                if (b.pointRatio !== a.pointRatio) return b.pointRatio - a.pointRatio;
+                return (b.h2h[a.code] || 0) - (a.h2h[b.code] || 0);
             });
         }
 
@@ -9065,7 +9183,7 @@ body.perf-mode .page-refresh-btn {
             grid.innerHTML = rows.map((r, i) => `
                 <div class="team-row">
                     <span class="t-rank">${i + 1}</span>
-                    <span class="t-name">${r.name}</span>
+                    <span class="t-name"><span class="t-name-txt">${r.name}</span>${r.isChampion ? STANDINGS_TROPHY_SVG : ''}</span>
                     <span class="t-stat">${r.w}</span>
                     <span class="t-stat">${r.l}</span>
                     <span class="t-stat accent">${r.pts}</span>
@@ -9079,7 +9197,7 @@ body.perf-mode .page-refresh-btn {
             grid.innerHTML = rows.map((r, i) => `
                 <div class="team-row">
                     <span class="t-rank">${i + 1}</span>
-                    <span class="t-name">${r.name}</span>
+                    <span class="t-name"><span class="t-name-txt">${r.name}</span>${r.isChampion ? STANDINGS_TROPHY_SVG : ''}</span>
                     <span class="t-stat">${r.w}</span>
                     <span class="t-stat">${r.l}</span>
                     <span class="t-stat accent">${r.diff > 0 ? '+' : ''}${r.diff}</span>
@@ -9092,7 +9210,7 @@ body.perf-mode .page-refresh-btn {
             grid.innerHTML = rows.map((r, i) => `
                 <div class="team-row">
                     <span class="t-rank">${i + 1}</span>
-                    <span class="t-name">${r.name}</span>
+                    <span class="t-name"><span class="t-name-txt">${r.name}</span>${r.isChampion ? STANDINGS_TROPHY_SVG : ''}</span>
                     <span class="t-stat">${r.w}</span>
                     <span class="t-stat">${r.l}</span>
                     <span class="t-stat accent">${r.pts}</span>
@@ -9192,6 +9310,18 @@ body.perf-mode .page-refresh-btn {
             return '<div class="carousel-section-box"></div>';
         }
 
+        const RESULT_TROPHY_SVG = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="display:inline-block;vertical-align:-0.18em;margin-right:6px;"><path fill="#f5c518" d="M19 4h-2V3a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1H5a1 1 0 0 0-1 1v2.5c0 2.4 1.6 4.4 3.8 5A5.02 5.02 0 0 0 11 15.9V19H8.5a.5.5 0 0 0-.5.5V21h8v-1.5a.5.5 0 0 0-.5-.5H13v-3.1a5.02 5.02 0 0 0 3.2-3.4c2.2-.6 3.8-2.6 3.8-5V5a1 1 0 0 0-1-1zM5.5 7.5V5.5H7v5.2A3.5 3.5 0 0 1 5.5 7.5zm13 0A3.5 3.5 0 0 1 17 10.7V5.5h1.5v2z"/><path fill="#fff3b0" d="M9.2 4.5h1.6v6.2c0 1.1.3 2 .8 2.6-.9-.6-2.4-1.8-2.4-4V4.5z"/></svg>`;
+
+        function championTeamLabel(code) {
+            const raw = String(code || '').trim();
+            const base = normalizeTeamCode(raw);
+            if (base && TEAMS[base]) {
+                const g = /-B$/i.test(raw) ? ' Boys' : /-G$/i.test(raw) ? ' Girls' : '';
+                return TEAMS[base].name + g;
+            }
+            return raw || 'Team';
+        }
+
         function getCricketCardHTML(rec, cardId) {
             const t1 = rec.team1 || '--', t2 = rec.team2 || '--';
             const logo1 = getLogo(t1, rec), logo2 = getLogo(t2, rec);
@@ -9205,27 +9335,56 @@ body.perf-mode .page-refresh-btn {
             const b1 = parseOvers(rec.team1Overs);
             const b2 = parseOvers(rec.team2Overs);
             const inn = rec.innings || 1;
-            const toss = rec.toss || '';
+            const isBye = rec.bye === true;
+            const isFinal = rec.matchType === 'grand_final' || rec.matchType === 'final';
+            const toss = isBye ? '' : (rec.toss || '');
             const showCoin1 = (toss === t1) ? 'inline-block' : 'none';
             const showCoin2 = (toss === t2) ? 'inline-block' : 'none';
 
+            let winnerTeam = null;
             let winnerMsg = '';
-            if (inn === 2) {
-                const target = s1.r + 1;
-                if (s2.r >= target) {
-                    const wktsLeft = 10 - s2.w;
-                    winnerMsg = `${t2} won by ${wktsLeft} wicket${wktsLeft !== 1 ? 's' : ''}`;
+            let insight = '';
+            let score1HTML = `<span class="live-score-value">${s1.r}/${s1.w}</span><span class="live-overs-value">(${formatOvers(b1)})</span>`;
+            let score2HTML = `<span class="live-score-value">${s2.r}/${s2.w}</span><span class="live-overs-value">(${formatOvers(b2)})</span>`;
+
+            if (isBye) {
+                winnerTeam = rec.byeGivenTo || t2;
+                const byeLine = `${rec.byeGivenBy || '--'} gave BYE to ${rec.byeGivenTo || '--'}`;
+                score1HTML = `<span class="live-score-value">-</span>`;
+                score2HTML = `<span class="live-score-value">-</span>`;
+                if (isFinal) {
+                    insight = byeLine;
+                    winnerMsg = `${RESULT_TROPHY_SVG}${championTeamLabel(winnerTeam)} are champions`;
                 } else {
-                    winnerMsg = s2.r < s1.r ? `${t1} won by ${s1.r - s2.r} run${(s1.r - s2.r) !== 1 ? 's' : ''}` : 'Match Tied!';
+                    winnerMsg = byeLine;
                 }
             } else {
-                winnerMsg = s1.r > s2.r ? `${t1} won!` : (s2.r > s1.r ? `${t2} won!` : 'Match Tied!');
+                if (inn === 2) {
+                    const target = s1.r + 1;
+                    if (s2.r >= target) {
+                        winnerTeam = t2;
+                        const wktsLeft = 10 - s2.w;
+                        winnerMsg = `${t2} won by ${wktsLeft} wicket${wktsLeft !== 1 ? 's' : ''}`;
+                    } else if (s2.r < s1.r) {
+                        winnerTeam = t1;
+                        winnerMsg = `${t1} won by ${s1.r - s2.r} run${(s1.r - s2.r) !== 1 ? 's' : ''}`;
+                    } else {
+                        winnerMsg = 'Match Tied!';
+                    }
+                } else {
+                    if (s1.r > s2.r) { winnerTeam = t1; winnerMsg = `${t1} won!`; }
+                    else if (s2.r > s1.r) { winnerTeam = t2; winnerMsg = `${t2} won!`; }
+                    else { winnerMsg = 'Match Tied!'; }
+                }
+                if (isFinal && winnerTeam) {
+                    winnerMsg = `${RESULT_TROPHY_SVG}${championTeamLabel(winnerTeam)} are champions`;
+                }
+                insight = toss ? (toss === t1 ? `${t1} won the toss` : `${t2} won the toss`) : '';
             }
 
             const bannerClass = winnerMsg ? 'winner-banner visible' : 'winner-banner';
-            const insight = toss ? (toss === t1 ? `${t1} won the toss` : `${t2} won the toss`) : '';
             const carouselHTML = getCarouselHTML(rec.uploadedImages);
-            const linkBtnHTML = (rec.scorecardLink && rec.scorecardLink.trim() !== '') ? `
+            const linkBtnHTML = (!isBye && rec.scorecardLink && rec.scorecardLink.trim() !== '') ? `
                 <div style="margin-top:12px;">
                     <a href="${rec.scorecardLink.trim()}" target="_blank"
                        style="display:block; width:100%; text-align:center; padding:11px;
@@ -9244,11 +9403,9 @@ body.perf-mode .page-refresh-btn {
                         <div class="sport-brand-identity">
                             <span class="sport-label-text">Cricket</span>
                         </div>
-                        <div class="innings-status-badge">
-    <span>${inn === 1 ? '1st Innings' : '2nd Innings'}</span>
-</div>
-<span class="result-date-badge">${getMatchDateLabel(rec)}</span>
-${matchTypeBadgeHTML(rec.matchType)}
+                        ${isBye ? '' : `<div class="innings-status-badge"><span>${inn === 1 ? '1st Innings' : '2nd Innings'}</span></div>`}
+                        <span class="result-date-badge">${getMatchDateLabel(rec)}</span>
+                        ${matchTypeBadgeHTML(rec.matchType)}
                         <div class="finished-broadcast-indicator">
                             <span class="finished-tag-text">FINISHED</span>
                         </div>
@@ -9262,15 +9419,9 @@ ${matchTypeBadgeHTML(rec.matchType)}
                                 <span style="display:${showCoin1}; font-size:13px; filter:drop-shadow(0px 0px 5px rgba(255,215,0,0.8)); line-height:1;">🪙</span>
                             </div>
                         </div>
-                        <div class="scoreline-block left-align">
-                            <span class="live-score-value">${s1.r}/${s1.w}</span>
-                            <span class="live-overs-value">(${formatOvers(b1)})</span>
-                        </div>
+                        <div class="scoreline-block left-align">${score1HTML}</div>
                         <div class="match-mid-split"><span class="vs-middle-text">VS</span></div>
-                        <div class="scoreline-block right-align">
-                            <span class="live-score-value">${s2.r}/${s2.w}</span>
-                            <span class="live-overs-value">(${formatOvers(b2)})</span>
-                        </div>
+                        <div class="scoreline-block right-align">${score2HTML}</div>
                         <div class="team-block-identity">
                             <img class="team-logo-shield" src="${logo2}" alt="">
                             <div class="team-name-tag" style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:4px;">
@@ -9280,7 +9431,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
                         </div>
                     </div>
                     <div class="match-insight-ticker">
-                        <span class="match-insight-text">${insight}</span>
+                        <span class="match-insight-text" style="${isBye && isFinal ? 'opacity:0.6;font-weight:500;' : ''}">${insight}</span>
                     </div>
                     <div class="${bannerClass}">${winnerMsg}</div>
                     <div class="card-below-victory">
@@ -9294,15 +9445,40 @@ ${matchTypeBadgeHTML(rec.matchType)}
         function getBasketballCardHTML(rec, cardId) {
             const t1 = rec.team1 || '--', t2 = rec.team2 || '--';
             const logo1 = getLogo(t1, rec), logo2 = getLogo(t2, rec);
-            const sc1 = rec.team1Score ?? 0, sc2 = rec.team2Score ?? 0;
-            const period = rec.period || '';
+            const isBye = rec.bye === true;
+            const isFinal = rec.matchType === 'grand_final' || rec.matchType === 'final';
+            const sc1 = isBye ? '-' : (rec.team1Score ?? 0);
+            const sc2 = isBye ? '-' : (rec.team2Score ?? 0);
+            const period = isBye ? 'BYE' : (rec.period || '');
 
-            let winnerMsg = sc1 !== sc2 ? `${sc1 > sc2 ? t1 : t2} won by ${Math.abs(sc1 - sc2)} point${Math.abs(sc1 - sc2) !== 1 ? 's' : ''}` : 'Match Tied!';
+            let winnerTeam = null;
+            let winnerMsg = '';
+            let insightHTML = '';
+
+            if (isBye) {
+                winnerTeam = rec.byeGivenTo || t2;
+                const byeLine = `${rec.byeGivenBy || '--'} gave BYE to ${rec.byeGivenTo || '--'}`;
+                if (isFinal) {
+                    insightHTML = `<div class="match-insight-ticker"><span class="match-insight-text" style="opacity:0.6;font-weight:500;">${byeLine}</span></div>`;
+                    winnerMsg = `${RESULT_TROPHY_SVG}${championTeamLabel(winnerTeam)} are champions`;
+                } else {
+                    winnerMsg = byeLine;
+                }
+            } else {
+                if (sc1 !== sc2) {
+                    winnerTeam = sc1 > sc2 ? t1 : t2;
+                    winnerMsg = isFinal
+                        ? `${RESULT_TROPHY_SVG}${championTeamLabel(winnerTeam)} are champions`
+                        : `${winnerTeam} won by ${Math.abs(sc1 - sc2)} point${Math.abs(sc1 - sc2) !== 1 ? 's' : ''}`;
+                } else {
+                    winnerMsg = 'Match Tied!';
+                }
+            }
             const bannerClass = winnerMsg ? 'winner-banner visible' : 'winner-banner';
 
             let t1PlayersHTML = '';
             let t2PlayersHTML = '';
-            if (rec.playerStats) {
+            if (!isBye && rec.playerStats) {
                 Object.values(rec.playerStats).forEach(p => {
                     if (!p || (Number(p.pts) || 0) <= 0) return;
                     const row = `
@@ -9315,6 +9491,19 @@ ${matchTypeBadgeHTML(rec.matchType)}
                 });
             }
 
+            const trackerSectionHTML = isBye ? '' : `
+                <div class="scorecard-header-divider" style="margin-top:24px; margin-bottom:16px;"></div>
+                <div class="individual-tracker-wrapper">
+                    <div class="tracker-column left-side">
+                        <div class="tracker-column-header">${t1}</div>
+                        <div style="display:flex;flex-direction:column;gap:6px;width:100%;">${t1PlayersHTML || ''}</div>
+                    </div>
+                    <div class="tracker-column right-side">
+                        <div class="tracker-column-header">${t2}</div>
+                        <div style="display:flex;flex-direction:column;gap:6px;width:100%;">${t2PlayersHTML || ''}</div>
+                    </div>
+                </div>`;
+
             const carouselHTML = getCarouselHTML(rec.uploadedImages);
 
             return `
@@ -9324,11 +9513,9 @@ ${matchTypeBadgeHTML(rec.matchType)}
                         <div class="sport-brand-identity">
                             <span class="sport-label-text">Basketball</span>
                         </div>
-                        <div class="innings-status-badge">
-    <span>${period}</span>
-</div>
-<span class="result-date-badge">${getMatchDateLabel(rec)}</span>
-${matchTypeBadgeHTML(rec.matchType)}
+                        ${isBye ? '' : `<div class="innings-status-badge"><span>${period}</span></div>`}
+                        <span class="result-date-badge">${getMatchDateLabel(rec)}</span>
+                        ${matchTypeBadgeHTML(rec.matchType)}
                         <div class="finished-broadcast-indicator">
                             <span class="finished-tag-text">FINISHED</span>
                         </div>
@@ -9351,19 +9538,10 @@ ${matchTypeBadgeHTML(rec.matchType)}
                             <div class="team-name-tag"><span>${t2}</span></div>
                         </div>
                     </div>
+                    ${insightHTML}
                     <div class="${bannerClass}">${winnerMsg}</div>
                     <div class="card-below-victory">
-                        <div class="scorecard-header-divider" style="margin-top:24px; margin-bottom:16px;"></div>
-                        <div class="individual-tracker-wrapper">
-                            <div class="tracker-column left-side">
-                                <div class="tracker-column-header">${t1}</div>
-                                <div style="display:flex;flex-direction:column;gap:6px;width:100%;">${t1PlayersHTML || ''}</div>
-                            </div>
-                            <div class="tracker-column right-side">
-                                <div class="tracker-column-header">${t2}</div>
-                                <div style="display:flex;flex-direction:column;gap:6px;width:100%;">${t2PlayersHTML || ''}</div>
-                            </div>
-                        </div>
+                        ${trackerSectionHTML}
                         ${carouselHTML}
                     </div>
                 </div>
@@ -9374,33 +9552,67 @@ ${matchTypeBadgeHTML(rec.matchType)}
             const t1 = rec.team1 || '--', t2 = rec.team2 || '--';
             const logo1 = getLogo(t1, rec), logo2 = getLogo(t2, rec);
             const player1 = rec.team1Player || '--', player2 = rec.team2Player || '--';
+            const isBye = rec.bye === true;
+            const isFinal = rec.matchType === 'grand_final' || rec.matchType === 'final';
 
             const sets = rec.sets || [[0, 0]];
             let w1 = 0, w2 = 0;
-            sets.forEach(s => { if (s[0] > s[1]) w1++; else if (s[1] > s[0]) w2++; });
-            if (rec.gamesWon) {
-                const parts = String(rec.gamesWon).split('-');
-                w1 = parseInt(parts[0]) || w1; w2 = parseInt(parts[1]) || w2;
+            if (!isBye) {
+                sets.forEach(s => { if (s[0] > s[1]) w1++; else if (s[1] > s[0]) w2++; });
+                if (rec.gamesWon) {
+                    const parts = String(rec.gamesWon).split('-');
+                    w1 = parseInt(parts[0]) || w1; w2 = parseInt(parts[1]) || w2;
+                }
             }
-            const cg = sets.length - 1, curSet = sets[cg] || [0, 0];
+            const cg = Math.max(0, sets.length - 1);
 
-            const winnerTeam = w1 > w2 ? t1 : t2;
-            const winnerPlayer = w1 > w2 ? player1 : player2;
-            const winnerLabel = (winnerPlayer && winnerPlayer !== '--') ? `${winnerTeam} - ${winnerPlayer}` : winnerTeam;
-            const winnerMsg = `${winnerLabel} won the match ${w1}-${w2}`;
+            const disp1 = isBye ? '-' : w1;
+            const disp2 = isBye ? '-' : w2;
+            let winnerMsg = '';
+            let insightHTML = '';
+
+            if (isBye) {
+                const winnerTeam = rec.byeGivenTo || t2;
+                const byeLine = `${rec.byeGivenBy || '--'} gave BYE to ${rec.byeGivenTo || '--'}`;
+                if (isFinal) {
+                    insightHTML = `<div class="match-insight-ticker"><span class="match-insight-text" style="opacity:0.6;font-weight:500;">${byeLine}</span></div>`;
+                    winnerMsg = `${RESULT_TROPHY_SVG}${championTeamLabel(winnerTeam)} are champions`;
+                } else {
+                    winnerMsg = byeLine;
+                }
+            } else {
+                const winnerTeam = w1 > w2 ? t1 : t2;
+                const winnerPlayer = w1 > w2 ? player1 : player2;
+                const winnerLabel = (winnerPlayer && winnerPlayer !== '--') ? `${winnerTeam} - ${winnerPlayer}` : winnerTeam;
+                winnerMsg = isFinal
+                    ? `${RESULT_TROPHY_SVG}${championTeamLabel(winnerTeam)} are champions`
+                    : `${winnerLabel} won the match ${w1}-${w2}`;
+            }
             const bannerClass = winnerMsg ? 'winner-banner visible' : 'winner-banner';
 
-            let setsLaneHTML = '';
-            const totalCells = Math.max(3, sets.length);
-            for (let i = 0; i < totalCells; i++) {
-                const s = sets[i];
-                if (!s) {
-                    setsLaneHTML += `<div class="sets-vertical-box-pair"><div class="set-score-outcome-box">-</div><div class="set-score-outcome-box">-</div></div>`;
-                } else {
-                    const c1 = s[0] > s[1] ? 'win-highlight' : (s[0] < s[1] ? 'loss-highlight' : '');
-                    const c2 = s[1] > s[0] ? 'win-highlight' : (s[1] < s[0] ? 'loss-highlight' : '');
-                    setsLaneHTML += `<div class="sets-vertical-box-pair"><div class="set-score-outcome-box ${c1}">${s[0]}</div><div class="set-score-outcome-box ${c2}">${s[1]}</div></div>`;
+            let setsSectionHTML = '';
+            if (!isBye) {
+                let setsLaneHTML = '';
+                const totalCells = Math.max(3, sets.length);
+                for (let i = 0; i < totalCells; i++) {
+                    const s = sets[i];
+                    if (!s) {
+                        setsLaneHTML += `<div class="sets-vertical-box-pair"><div class="set-score-outcome-box">-</div><div class="set-score-outcome-box">-</div></div>`;
+                    } else {
+                        const c1 = s[0] > s[1] ? 'win-highlight' : (s[0] < s[1] ? 'loss-highlight' : '');
+                        const c2 = s[1] > s[0] ? 'win-highlight' : (s[1] < s[0] ? 'loss-highlight' : '');
+                        setsLaneHTML += `<div class="sets-vertical-box-pair"><div class="set-score-outcome-box ${c1}">${s[0]}</div><div class="set-score-outcome-box ${c2}">${s[1]}</div></div>`;
+                    }
                 }
+                setsSectionHTML = `
+                    <div class="scorecard-header-divider" style="margin-top:16px; margin-bottom:16px;"></div>
+                    <div class="sets-tracker-wrapper">
+                        <div class="sets-teams-label-column">
+                            <div class="sets-team-label-name">${t1}</div>
+                            <div class="sets-team-label-name">${t2}</div>
+                        </div>
+                        <div class="sets-boxes-scroll-lane">${setsLaneHTML}</div>
+                    </div>`;
             }
 
             const carouselHTML = getCarouselHTML(rec.uploadedImages);
@@ -9412,11 +9624,9 @@ ${matchTypeBadgeHTML(rec.matchType)}
                         <div class="sport-brand-identity">
                             <span class="sport-label-text">Badminton</span>
                         </div>
-                        <div class="innings-status-badge">
-    <span>Game ${cg + 1}</span>
-</div>
-<span class="result-date-badge">${getMatchDateLabel(rec)}</span>
-${matchTypeBadgeHTML(rec.matchType, true)}
+                        ${isBye ? '' : `<div class="innings-status-badge"><span>Game ${cg + 1}</span></div>`}
+                        <span class="result-date-badge">${getMatchDateLabel(rec)}</span>
+                        ${matchTypeBadgeHTML(rec.matchType, true)}
                         <div class="finished-broadcast-indicator">
                             <span class="finished-tag-text">FINISHED</span>
                         </div>
@@ -9429,11 +9639,11 @@ ${matchTypeBadgeHTML(rec.matchType, true)}
                             <div class="player-glow-subtext"><span>${player1}</span></div>
                         </div>
                         <div class="scoreline-block left-align">
-                            <span class="live-score-value">${w1}</span>
+                            <span class="live-score-value">${disp1}</span>
                         </div>
                         <div class="match-mid-split"><span class="vs-middle-text">VS</span></div>
                         <div class="scoreline-block right-align">
-                            <span class="live-score-value">${w2}</span>
+                            <span class="live-score-value">${disp2}</span>
                         </div>
                         <div class="team-block-identity">
                             <img class="team-logo-shield" src="${logo2}" alt="">
@@ -9441,16 +9651,10 @@ ${matchTypeBadgeHTML(rec.matchType, true)}
                             <div class="player-glow-subtext"><span>${player2}</span></div>
                         </div>
                     </div>
+                    ${insightHTML}
                     <div class="${bannerClass}">${winnerMsg}</div>
                     <div class="card-below-victory">
-                        <div class="scorecard-header-divider" style="margin-top:16px; margin-bottom:16px;"></div>
-                        <div class="sets-tracker-wrapper">
-                            <div class="sets-teams-label-column">
-                                <div class="sets-team-label-name">${t1}</div>
-                                <div class="sets-team-label-name">${t2}</div>
-                            </div>
-                            <div class="sets-boxes-scroll-lane">${setsLaneHTML}</div>
-                        </div>
+                        ${setsSectionHTML}
                         ${carouselHTML}
                     </div>
                 </div>
@@ -9461,30 +9665,65 @@ ${matchTypeBadgeHTML(rec.matchType, true)}
             const t1 = rec.team1 || '--', t2 = rec.team2 || '--';
             const logo1 = getLogo(t1, rec), logo2 = getLogo(t2, rec);
             const sportLabel = sport.charAt(0).toUpperCase() + sport.slice(1);
+            const isBye = rec.bye === true;
+            const isFinal = rec.matchType === 'grand_final' || rec.matchType === 'final';
 
             const sets = rec.sets || [[0, 0]];
             let w1 = 0, w2 = 0;
-            sets.forEach(s => { if (s[0] > s[1]) w1++; else if (s[1] > s[0]) w2++; });
-            if (rec.setsWon) {
-                const parts = String(rec.setsWon).split('-');
-                w1 = parseInt(parts[0]) || w1; w2 = parseInt(parts[1]) || w2;
+            if (!isBye) {
+                sets.forEach(s => { if (s[0] > s[1]) w1++; else if (s[1] > s[0]) w2++; });
+                if (rec.setsWon) {
+                    const parts = String(rec.setsWon).split('-');
+                    w1 = parseInt(parts[0]) || w1; w2 = parseInt(parts[1]) || w2;
+                }
             }
-            const cg = sets.length - 1, curSet = sets[cg] || [0, 0];
+            const cg = Math.max(0, sets.length - 1);
 
-            const winnerMsg = `${w1 > w2 ? t1 : t2} won the match ${w1}-${w2}`;
+            const disp1 = isBye ? '-' : w1;
+            const disp2 = isBye ? '-' : w2;
+            let winnerMsg = '';
+            let insightHTML = '';
+
+            if (isBye) {
+                const winnerTeam = rec.byeGivenTo || t2;
+                const byeLine = `${rec.byeGivenBy || '--'} gave BYE to ${rec.byeGivenTo || '--'}`;
+                if (isFinal) {
+                    insightHTML = `<div class="match-insight-ticker"><span class="match-insight-text" style="opacity:0.6;font-weight:500;">${byeLine}</span></div>`;
+                    winnerMsg = `${RESULT_TROPHY_SVG}${championTeamLabel(winnerTeam)} are champions`;
+                } else {
+                    winnerMsg = byeLine;
+                }
+            } else {
+                const winnerTeam = w1 > w2 ? t1 : t2;
+                winnerMsg = isFinal
+                    ? `${RESULT_TROPHY_SVG}${championTeamLabel(winnerTeam)} are champions`
+                    : `${winnerTeam} won the match ${w1}-${w2}`;
+            }
             const bannerClass = winnerMsg ? 'winner-banner visible' : 'winner-banner';
 
-            let setsLaneHTML = '';
-            const totalCells = Math.max(3, sets.length);
-            for (let i = 0; i < totalCells; i++) {
-                const s = sets[i];
-                if (!s) {
-                    setsLaneHTML += `<div class="sets-vertical-box-pair"><div class="set-score-outcome-box">-</div><div class="set-score-outcome-box">-</div></div>`;
-                } else {
-                    const c1 = s[0] > s[1] ? 'win-highlight' : (s[0] < s[1] ? 'loss-highlight' : '');
-                    const c2 = s[1] > s[0] ? 'win-highlight' : (s[1] < s[0] ? 'loss-highlight' : '');
-                    setsLaneHTML += `<div class="sets-vertical-box-pair"><div class="set-score-outcome-box ${c1}">${s[0]}</div><div class="set-score-outcome-box ${c2}">${s[1]}</div></div>`;
+            let setsSectionHTML = '';
+            if (!isBye) {
+                let setsLaneHTML = '';
+                const totalCells = Math.max(3, sets.length);
+                for (let i = 0; i < totalCells; i++) {
+                    const s = sets[i];
+                    if (!s) {
+                        setsLaneHTML += `<div class="sets-vertical-box-pair"><div class="set-score-outcome-box">-</div><div class="set-score-outcome-box">-</div></div>`;
+                    } else {
+                        const c1 = s[0] > s[1] ? 'win-highlight' : (s[0] < s[1] ? 'loss-highlight' : '');
+                        const c2 = s[1] > s[0] ? 'win-highlight' : (s[1] < s[0] ? 'loss-highlight' : '');
+                        setsLaneHTML += `<div class="sets-vertical-box-pair"><div class="set-score-outcome-box ${c1}">${s[0]}</div><div class="set-score-outcome-box ${c2}">${s[1]}</div></div>`;
+                    }
                 }
+                setsSectionHTML = `
+                    <div class="scorecard-header-divider" style="margin-top:16px; margin-bottom:16px;"></div>
+                    <div class="sets-tracker-wrapper">
+                        <div class="sets-teams-label-column">
+                            <div class="sets-team-label-name">${t1}</div>
+                            <div class="sets-team-label-name">${t2}</div>
+                        </div>
+                        <div class="sets-boxes-scroll-lane">${setsLaneHTML}</div>
+                    </div>`;
             }
 
             const carouselHTML = getCarouselHTML(rec.uploadedImages);
@@ -9496,11 +9735,9 @@ ${matchTypeBadgeHTML(rec.matchType, true)}
                         <div class="sport-brand-identity">
                             <span class="sport-label-text">${sportLabel}</span>
                         </div>
-                        <div class="innings-status-badge">
-    <span>Set ${cg + 1}</span>
-</div>
-<span class="result-date-badge">${getMatchDateLabel(rec)}</span>
-${matchTypeBadgeHTML(rec.matchType)}
+                        ${isBye ? '' : `<div class="innings-status-badge"><span>Set ${cg + 1}</span></div>`}
+                        <span class="result-date-badge">${getMatchDateLabel(rec)}</span>
+                        ${matchTypeBadgeHTML(rec.matchType)}
                         <div class="finished-broadcast-indicator">
                             <span class="finished-tag-text">FINISHED</span>
                         </div>
@@ -9512,27 +9749,21 @@ ${matchTypeBadgeHTML(rec.matchType)}
                             <div class="team-name-tag"><span>${t1}</span></div>
                         </div>
                         <div class="scoreline-block left-align">
-                            <span class="live-score-value">${w1}</span>
+                            <span class="live-score-value">${disp1}</span>
                         </div>
                         <div class="match-mid-split"><span class="vs-middle-text">VS</span></div>
                         <div class="scoreline-block right-align">
-                            <span class="live-score-value">${w2}</span>
+                            <span class="live-score-value">${disp2}</span>
                         </div>
                         <div class="team-block-identity">
                             <img class="team-logo-shield" src="${logo2}" alt="">
                             <div class="team-name-tag"><span>${t2}</span></div>
                         </div>
                     </div>
+                    ${insightHTML}
                     <div class="${bannerClass}">${winnerMsg}</div>
                     <div class="card-below-victory">
-                        <div class="scorecard-header-divider" style="margin-top:16px; margin-bottom:16px;"></div>
-                        <div class="sets-tracker-wrapper">
-                            <div class="sets-teams-label-column">
-                                <div class="sets-team-label-name">${t1}</div>
-                                <div class="sets-team-label-name">${t2}</div>
-                            </div>
-                            <div class="sets-boxes-scroll-lane">${setsLaneHTML}</div>
-                        </div>
+                        ${setsSectionHTML}
                         ${carouselHTML}
                     </div>
                 </div>
@@ -9546,8 +9777,10 @@ ${matchTypeBadgeHTML(rec.matchType)}
             const t2 = rec.team2DisplayName ? `${t2Base} ${rec.team2DisplayName}` : t2Base;
             const logo1 = rec.team1Logo || getLogo(t1Base, rec);
             const logo2 = rec.team2Logo || getLogo(t2Base, rec);
-            const sc1 = rec.team1Score ?? '0';
-            const sc2 = rec.team2Score ?? '0';
+            const isBye = rec.bye === true;
+            const isFinal = rec.matchType === 'grand_final' || rec.matchType === 'final';
+            const sc1 = isBye ? '-' : (rec.team1Score ?? '0');
+            const sc2 = isBye ? '-' : (rec.team2Score ?? '0');
             const sportLabel = rec.sport
                 ? rec.sport.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
                 : 'Sport';
@@ -9555,9 +9788,26 @@ ${matchTypeBadgeHTML(rec.matchType)}
             const n1 = parseFloat(sc1) || 0;
             const n2 = parseFloat(sc2) || 0;
             let winnerMsg = '';
-            if (n1 > n2) winnerMsg = `${t1} won!`;
-            else if (n2 > n1) winnerMsg = `${t2} won!`;
-            else winnerMsg = 'Draw!';
+            let insightHTML = '';
+
+            if (isBye) {
+                const winnerTeam = rec.byeGivenTo || t2Base;
+                const byeLine = `${rec.byeGivenBy || '--'} gave BYE to ${rec.byeGivenTo || '--'}`;
+                if (isFinal) {
+                    insightHTML = `<div class="match-insight-ticker"><span class="match-insight-text" style="opacity:0.6;font-weight:500;">${byeLine}</span></div>`;
+                    winnerMsg = `${RESULT_TROPHY_SVG}${championTeamLabel(winnerTeam)} are champions`;
+                } else {
+                    winnerMsg = byeLine;
+                }
+            } else {
+                if (n1 > n2) {
+                    winnerMsg = isFinal ? `${RESULT_TROPHY_SVG}${championTeamLabel(t1Base)} are champions` : `${t1} won!`;
+                } else if (n2 > n1) {
+                    winnerMsg = isFinal ? `${RESULT_TROPHY_SVG}${championTeamLabel(t2Base)} are champions` : `${t2} won!`;
+                } else {
+                    winnerMsg = 'Draw!';
+                }
+            }
 
             const bannerClass = 'winner-banner visible';
             const remarksHTML = rec.remarks
@@ -9597,6 +9847,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
           <div class="team-name-tag"><span>${t2}</span></div>
         </div>
       </div>
+      ${insightHTML}
       <div class="${bannerClass}">${winnerMsg}</div>
       <div class="card-below-victory">
         ${remarksHTML}
@@ -9683,17 +9934,22 @@ ${matchTypeBadgeHTML(rec.matchType)}
         function getShareMatchData(sport, rec) {
             const t1 = rec.team1 || '', t2 = rec.team2 || '';
             const clean = v => { const s = String(v ?? '').trim(); return s === '--' ? '' : s; };
-            let score1 = '0', score2 = '0', small = false, side = 0;   // side: 1 = team1 won, 2 = team2 won, 0 = tie
+            const isBye = rec.bye === true;
+            const isFinal = rec.matchType === 'grand_final' || rec.matchType === 'final';
+            let score1 = '0', score2 = '0', small = false, side = 0;
 
-            if (rec.resultOnly === true) {
-                // tug of war, ball badminton, custom sports: scores exactly as typed
+            if (isBye) {
+                score1 = '-';
+                score2 = '-';
+                small = false;
+                side = (rec.byeGivenTo && rec.byeGivenTo === t2) ? 2 : 1;
+            } else if (rec.resultOnly === true) {
                 const r1 = rec.team1Score ?? '0', r2 = rec.team2Score ?? '0';
                 score1 = shEsc(r1); score2 = shEsc(r2);
                 small = Math.max(String(r1).length, String(r2).length) > 4;
                 const n1 = parseFloat(r1) || 0, n2 = parseFloat(r2) || 0;
                 side = n1 > n2 ? 1 : n2 > n1 ? 2 : 0;
             } else if (sport === 'cricket') {
-                // runs/wickets(overs)  e.g. 60/9(10)  -  61/5(8.5)
                 const ps = s => { const p = String(s || '0/0').split('/'); return { r: parseInt(p[0]) || 0, w: parseInt(p[1]) || 0 }; };
                 const fo = o => { const v = String(o || '0.0'); return v.endsWith('.0') ? v.slice(0, -2) : v; };
                 const a = ps(rec.team1Score), b = ps(rec.team2Score);
@@ -9706,7 +9962,6 @@ ${matchTypeBadgeHTML(rec.matchType)}
                 score1 = String(n1); score2 = String(n2);
                 side = n1 > n2 ? 1 : n2 > n1 ? 2 : 0;
             } else {
-                // badminton / volleyball / throwball: show sets (games) WON
                 const sets = rec.sets || [];
                 let w1 = 0, w2 = 0;
                 sets.forEach(s => { if (s[0] > s[1]) w1++; else if (s[1] > s[0]) w2++; });
@@ -9723,9 +9978,25 @@ ${matchTypeBadgeHTML(rec.matchType)}
             const sub1 = '';
             const sub2 = '';
 
+            const wCode = isBye ? (rec.byeGivenTo || (side === 2 ? t2 : t1)) : (side === 1 ? t1 : side === 2 ? t2 : null);
             const wName = side === 1 ? name1 : side === 2 ? name2 : null;
             let winnerText = wName ? `${wName} WON THE GAME` : 'MATCH TIED';
-            if (sport === 'cricket' && wName && rec.resultOnly !== true) {
+            let byeSubText = '';
+            let isChampionPost = false;
+
+            if (isBye) {
+                const byeLine = `${rec.byeGivenBy || '--'} GAVE BYE TO ${rec.byeGivenTo || '--'}`;
+                if (isFinal) {
+                    byeSubText = byeLine;
+                    winnerText = `${championTeamLabel(wCode)} ARE CHAMPIONS`;
+                    isChampionPost = true;
+                } else {
+                    winnerText = byeLine;
+                }
+            } else if (isFinal && wCode) {
+                winnerText = `${championTeamLabel(wCode)} ARE CHAMPIONS`;
+                isChampionPost = true;
+            } else if (sport === 'cricket' && wName && rec.resultOnly !== true) {
                 const cp = s => { const p = String(s || '0/0').split('/'); return { r: parseInt(p[0]) || 0, w: parseInt(p[1]) || 0 }; };
                 const cr1 = cp(rec.team1Score), cr2 = cp(rec.team2Score);
                 const runsMargin = cr1.r - cr2.r;
@@ -9736,10 +10007,10 @@ ${matchTypeBadgeHTML(rec.matchType)}
                 winnerText = `${wName} WON BY ${margin}`;
             }
 
-            const themeCode = normalizeTeamCode(side === 2 ? t2 : t1) || normalizeTeamCode(t1) || normalizeTeamCode(t2) || 'PRJ';
+            const themeCode = normalizeTeamCode(wCode) || normalizeTeamCode(t1) || normalizeTeamCode(t2) || 'PRJ';
             const sportLabel = String(rec.sport || sport).replace(/_/g, ' ').toUpperCase();
             const rawSets = Array.isArray(rec.sets) ? rec.sets : (rec.sets && typeof rec.sets === 'object' ? Object.values(rec.sets) : []);
-            const sets = (rec.resultOnly !== true && (sport === 'volleyball' || sport === 'throwball' || sport === 'badminton'))
+            const sets = (!isBye && rec.resultOnly !== true && (sport === 'volleyball' || sport === 'throwball' || sport === 'badminton'))
                 ? rawSets.filter(s => s && ((Number(s[0]) || 0) > 0 || (Number(s[1]) || 0) > 0))
                 : null;
 
@@ -9752,11 +10023,12 @@ ${matchTypeBadgeHTML(rec.matchType)}
                 sportTitle: `${sportLabel} SCORECARD`,
                 matchDate: getMatchDateLabel(rec),
                 matchType: shareMatchType,
-                period: sport === 'basketball' ? String(rec.period || 'Full Time').toUpperCase() : 'FINISHED',
+                period: isBye ? 'FINISHED' : (sport === 'basketball' ? String(rec.period || 'Full Time').toUpperCase() : 'FINISHED'),
                 t1Code: t1 || '--', t2Code: t2 || '--',
                 name1, name2, sub1, sub2,
                 logo1: getLogo(t1, rec), logo2: getLogo(t2, rec),
-                score1, score2, small, sets, winnerText, themeCode,
+                score1, score2, small, sets, isBye,
+                byeSubText, winnerText, isChampionPost, themeCode,
                 hashtag: '#' + TEAMS[themeCode].name.toUpperCase(),
                 fileName: `Lakshya26_${sportLabel}_${t1}_vs_${t2}`.replace(/[^A-Za-z0-9_-]+/g, '_')
             };
@@ -9783,6 +10055,12 @@ ${matchTypeBadgeHTML(rec.matchType)}
                 }
                 setsHTML = `<div class="sp-sets-box"><div class="sp-sets-teams"><div class="sp-sets-tname">${shEsc(d.t1Code)}</div><div class="sp-sets-tname">${shEsc(d.t2Code)}</div></div><div class="sp-sets-lanes">${colsHTML}</div></div>`;
             }
+            const trophySVG = d.isChampionPost
+                ? `<svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="#f5c518" d="M19 4h-2V3a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1H5a1 1 0 0 0-1 1v2.5c0 2.4 1.6 4.4 3.8 5A5.02 5.02 0 0 0 11 15.9V19H8.5a.5.5 0 0 0-.5.5V21h8v-1.5a.5.5 0 0 0-.5-.5H13v-3.1a5.02 5.02 0 0 0 3.2-3.4c2.2-.6 3.8-2.6 3.8-5V5a1 1 0 0 0-1-1zM5.5 7.5V5.5H7v5.2A3.5 3.5 0 0 1 5.5 7.5zm13 0A3.5 3.5 0 0 1 17 10.7V5.5h1.5v2z"/><path fill="#fff3b0" d="M9.2 4.5h1.6v6.2c0 1.1.3 2 .8 2.6-.9-.6-2.4-1.8-2.4-4V4.5z"/></svg>`
+                : '';
+            const byeSubHTML = d.byeSubText ? `<div class="sp-bye-sub">${shEsc(d.byeSubText)}</div>` : '';
+            const midDash = d.isBye ? 'VS' : '-';
+
             return `
 <div class="sp-poster${setsHTML ? ' has-sets' : ''}" id="spPoster" data-bg-ready="1" style="background-image:url('${theme.img}');background-size:${theme.size} auto;background-position:${theme.x} ${theme.y};--sp-accent:${theme.accent};--sp-glow-rgb:${theme.glow};">
   <div class="sp-main">
@@ -9810,12 +10088,13 @@ ${matchTypeBadgeHTML(rec.matchType)}
         <div class="sp-team"><div class="sp-team-name">${twoLine(d.name2)}</div>${sub(d.sub2)}</div>
 
         <div class="sp-score${sm}">${d.score1}</div>
-        <div class="sp-dash">-</div>
+        <div class="sp-dash" style="${d.isBye ? 'font-size:calc(3.2 * var(--u));font-weight:700;' : ''}">${midDash}</div>
         <div class="sp-score${sm}">${d.score2}</div>
       </div>
       <div class="sp-divider"></div>
       ${setsHTML}
-      <div class="sp-winner">${shEsc(d.winnerText)}</div>
+      ${byeSubHTML}
+      <div class="sp-winner">${trophySVG}<span>${shEsc(d.winnerText)}</span></div>
     </div>
     <div class="sp-footer"><span>${shEsc(d.hashtag)}</span><span>#LAKSHYA26</span></div>
   </div>
@@ -10108,7 +10387,9 @@ ${matchTypeBadgeHTML(rec.matchType)}
                     shareRegistry[cardId] = { sport, rec };
 
                     let winnerTeam = null;
-                    if (sport === 'cricket') {
+                    if (rec.bye === true) {
+                        winnerTeam = rec.byeGivenTo || null;
+                    } else if (sport === 'cricket') {
                         const parseScore = s => {
                             if (!s) return { r: 0, w: 0 };
                             const p = String(s).split('/');
@@ -10144,7 +10425,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
                         }
                     }
 
-                    if (rec.resultOnly === true) {
+                    if (!rec.bye && rec.resultOnly === true) {
                         const n1 = parseFloat(rec.team1Score) || 0;
                         const n2 = parseFloat(rec.team2Score) || 0;
                         winnerTeam = n1 >= n2 ? t1 : t2;
@@ -10171,7 +10452,7 @@ ${matchTypeBadgeHTML(rec.matchType)}
 
                     cardHTML = cardHTML.replace(
                         'class="gyro-3d-box-container card-visible"',
-                        `class="gyro-3d-box-container card-visible" data-sport="${sport}" data-winner-color="${winColor}" data-key="${sport}|${rec.lastUpdated || idx}|${t1}|${t2}"`
+                        `class="gyro-3d-box-container card-visible" data-sport="${sport}" data-match-type="${rec.matchType || 'league'}" data-winner-color="${winColor}" data-key="${sport}|${rec.lastUpdated || idx}|${t1}|${t2}"`
                     );
 
                     renderedCards.push({ ts: String(rec.lastUpdated || ''), html: cardHTML });
@@ -10449,27 +10730,41 @@ if (resultsScrollRow) {
     resizeCelebrateCanvas();
     window.addEventListener('resize', resizeCelebrateCanvas);
 
+    // Pre-render a crisp small gold trophy once for fast 60fps canvas celebration
+    const trophySprite = (() => {
+        const c = document.createElement('canvas');
+        c.width = 40; c.height = 40;
+        const g = c.getContext('2d');
+        g.scale(40 / 24, 40 / 24);
+        g.fillStyle = '#f5c518';
+        g.fill(new Path2D('M19 4h-2V3a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1H5a1 1 0 0 0-1 1v2.5c0 2.4 1.6 4.4 3.8 5A5.02 5.02 0 0 0 11 15.9V19H8.5a.5.5 0 0 0-.5.5V21h8v-1.5a.5.5 0 0 0-.5-.5H13v-3.1a5.02 5.02 0 0 0 3.2-3.4c2.2-.6 3.8-2.6 3.8-5V5a1 1 0 0 0-1-1zM5.5 7.5V5.5H7v5.2A3.5 3.5 0 0 1 5.5 7.5zm13 0A3.5 3.5 0 0 1 17 10.7V5.5h1.5v2z'));
+        g.fillStyle = '#fff3b0';
+        g.fill(new Path2D('M9.2 4.5h1.6v6.2c0 1.1.3 2 .8 2.6-.9-.6-2.4-1.8-2.4-4V4.5z'));
+        return c;
+    })();
+
     function spawnPartyPop(btn, card) {
         if (!celCanvas || !celCtx) return;
         const rect = btn.getBoundingClientRect();
         const originX = rect.left + rect.width / 2;
         const originY = rect.top + rect.height / 2;
 
+        const isFinal = card?.dataset?.matchType === 'grand_final' || card?.dataset?.matchType === 'final';
         const winColor = card?.dataset?.winnerColor;
         const palette = ['#FFCC00', '#00ffcc', '#ff2d55', '#ffffff', '#ff9900', '#38bdf8'];
         if (winColor && /^#[0-9a-f]{6}$/i.test(winColor)) palette.push(winColor, winColor);
 
-        // Trim older particles if user spam-taps rapidly
         if (celParticles.length > 360) celParticles.splice(0, celParticles.length - 360);
 
         const count = 46;
         for (let i = 0; i < count; i++) {
             const isRibbon = i % 2 === 0;
-            const spread = (Math.random() - 0.5) * 1.45; // fan upwards
+            const spread = (Math.random() - 0.5) * 1.45;
             const angle = -Math.PI / 2 + spread;
             const speed = 7 + Math.random() * 11;
 
             celParticles.push({
+                isTrophy: false,
                 isRibbon,
                 x: originX + (Math.random() - 0.5) * 20,
                 y: originY,
@@ -10483,8 +10778,31 @@ if (resultsScrollRow) {
                 wavePhase: Math.random() * Math.PI * 2,
                 waveSpeed: 0.18 + Math.random() * 0.14,
                 life: 0,
-                maxLife: 1150 + Math.random() * 550 // 1.15s – 1.7s
+                maxLife: 1150 + Math.random() * 550
             });
+        }
+
+        if (isFinal) {
+            for (let i = 0; i < 10; i++) {
+                const spread = (Math.random() - 0.5) * 1.35;
+                const angle = -Math.PI / 2 + spread;
+                const speed = 8 + Math.random() * 10;
+                celParticles.push({
+                    isTrophy: true,
+                    isRibbon: false,
+                    size: 16 + Math.random() * 8,
+                    x: originX + (Math.random() - 0.5) * 24,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - Math.random() * 2.5,
+                    rot: (Math.random() - 0.5) * 0.6,
+                    vRot: (Math.random() - 0.5) * 0.12,
+                    wavePhase: Math.random() * Math.PI * 2,
+                    waveSpeed: 0.14,
+                    life: 0,
+                    maxLife: 1350 + Math.random() * 550
+                });
+            }
         }
 
         if (!celRaf) {
@@ -10524,7 +10842,9 @@ if (resultsScrollRow) {
             celCtx.translate(p.x, p.y);
             celCtx.rotate(p.rot);
 
-            if (p.isRibbon) {
+            if (p.isTrophy) {
+                celCtx.drawImage(trophySprite, -p.size / 2, -p.size / 2, p.size, p.size);
+            } else if (p.isRibbon) {
                 // Curling party popper ribbon streamer
                 const curl = Math.sin(p.wavePhase) * 6;
                 celCtx.strokeStyle = p.color;
