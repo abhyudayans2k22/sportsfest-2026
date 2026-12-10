@@ -2414,8 +2414,11 @@
         #standings #standingsScrollStage {
             width: 100%;
             height: 100%;
-            overflow-y: scroll;
+            overflow-y: auto;
             overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+            overscroll-behavior-y: contain;
             position: absolute;
             top: 0;
             left: 0;
@@ -2433,7 +2436,6 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            will-change: transform;
         }
 
         #standings .standings-scroll-segment {
@@ -6987,6 +6989,11 @@ body.perf-mode .page-refresh-btn {
                         window.centerStandingsOnTitle();
                     }
                 }, 50);
+                setTimeout(() => {
+                    if (currentIndex === 3 && typeof window.measureStandings === 'function') {
+                        window.measureStandings(true);
+                    }
+                }, Math.round((transitionDuration + 0.65) * 1000));
             }
 
             if (targetIndex === 5) {
@@ -8317,6 +8324,9 @@ body.perf-mode .page-refresh-btn {
                     el.style.position = 'absolute';
                 }
             });
+            if (typeof window.measureStandings === 'function') {
+                requestAnimationFrame(() => window.measureStandings(false));
+            }
         };
 
         (function () {
@@ -8343,45 +8353,74 @@ body.perf-mode .page-refresh-btn {
             });
 
             let segH = 0;
-            function measure() { segH = segment.offsetHeight; }
+            let _jumping = false;
+            let _userScrolled = false;
 
-            window.centerStandingsOnTitle = function () {
-                measure();
-                if (segH > 0) {
-                    const introBox = segment.querySelector('.intro-box');
-                    const targetScroll = segH - (stage.clientHeight - introBox.offsetHeight) / 2;
-                    stage.scrollTop = targetScroll;
+            window.measureStandings = function (recenterIfIdle) {
+                segH = segment.offsetHeight;
+                if (recenterIfIdle && !_userScrolled && typeof window.centerStandingsOnTitle === 'function') {
+                    window.centerStandingsOnTitle(true);
                 }
             };
 
-            let _jumping = false;
+            window.centerStandingsOnTitle = function (keepIdle) {
+                segH = segment.offsetHeight;
+                if (segH <= 0 || stage.clientHeight <= 0) return;
+
+                const introBox = segment.querySelector('.intro-box');
+                const halfGap = Math.max(0, (stage.clientHeight - introBox.offsetHeight) / 2);
+                const targetScroll = Math.max(0, segH - halfGap);
+
+                _jumping = true;
+                stage.scrollTop = targetScroll;
+                if (!keepIdle) _userScrolled = false;
+                requestAnimationFrame(() => {
+                    _jumping = false;
+                });
+            };
+
+            stage.addEventListener('touchstart', function () {
+                _userScrolled = true;
+            }, { passive: true });
+
+            stage.addEventListener('wheel', function () {
+                _userScrolled = true;
+            }, { passive: true });
+
             stage.addEventListener('scroll', function () {
                 if (_jumping) return;
-                const scrollTop = stage.scrollTop;
-                if (segH > 0) {
-                    if (scrollTop >= 2 * segH) {
-                        _jumping = true;
-                        stage.style.overflow = 'hidden';
-                        stage.scrollTop = scrollTop - segH;
-                        requestAnimationFrame(() => {
-                            stage.style.overflow = '';
-                            _jumping = false;
-                        });
-                    } else if (scrollTop < segH) {
-                        _jumping = true;
-                        stage.style.overflow = 'hidden';
-                        stage.scrollTop = scrollTop + segH;
-                        requestAnimationFrame(() => {
-                            stage.style.overflow = '';
-                            _jumping = false;
-                        });
-                    }
-                }
-            });
+                if (segH <= 0) segH = segment.offsetHeight;
+                const viewH = stage.clientHeight;
+                const maxScroll = stage.scrollHeight - viewH;
 
-            window.addEventListener('load', window.centerStandingsOnTitle);
-            window.addEventListener('resize', window.centerStandingsOnTitle);
-            if (document.readyState === 'complete') { window.centerStandingsOnTitle(); }
+                if (segH <= viewH + 40 || maxScroll <= segH * 2) return;
+
+                const introBox = segment.querySelector('.intro-box');
+                const halfGap = Math.max(0, (viewH - introBox.offsetHeight) / 2);
+                const targetScroll = Math.max(0, segH - halfGap);
+
+                const low = Math.min(segH * 0.25, Math.max(40, targetScroll * 0.4));
+                const high = Math.min(2 * segH, maxScroll - 80);
+                if (high - segH <= low + 20) return;
+
+                const scrollTop = stage.scrollTop;
+                if (scrollTop < low) {
+                    _jumping = true;
+                    stage.scrollTop = scrollTop + segH;
+                    requestAnimationFrame(() => { _jumping = false; });
+                } else if (scrollTop >= high) {
+                    _jumping = true;
+                    stage.scrollTop = scrollTop - segH;
+                    requestAnimationFrame(() => { _jumping = false; });
+                }
+            }, { passive: true });
+
+            window.addEventListener('load', () => window.centerStandingsOnTitle(true));
+            window.addEventListener('resize', () => window.measureStandings(true));
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => window.measureStandings(true));
+            }
+            if (document.readyState === 'complete') { window.centerStandingsOnTitle(true); }
         })();
     </script>
 
@@ -10658,6 +10697,9 @@ window.setResultsDefaultBg = function (on) {
                 };
                 renderSetsTable(computeSets(throwballData, 'throwball'), 'throwball-all');
                 syncClones('throwball');
+                if (typeof window.measureStandings === 'function') {
+                    requestAnimationFrame(() => window.measureStandings(true));
+                }
 
                 // Results cache (all sports including custom result-only sports)
                 Object.keys(allMatchesCache).forEach(k => delete allMatchesCache[k]);
